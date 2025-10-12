@@ -20,7 +20,17 @@ const LINKS: NavLinkDef[] = [
       { name: 'Capacitaciones', to: '/educacion/capacitaciones' },
     ]
   },
-  { name: 'Multimedia', to: '/multimedia' },
+  
+  { 
+    name: 'Multimedia',
+    submenu: [
+      { name: 'Home', to: '/multimedia' },
+      { name: 'Videos', to: '/multimedia/videos' },
+      { name: 'Fotos', to: '/multimedia/fotos' },
+      { name: 'Audios', to: '/multimedia/audios' },
+    ]
+  },
+  
   { name: 'Noticias', to: '/noticias' },
   { name: 'Contacto', to: '/contacto' },
 ];
