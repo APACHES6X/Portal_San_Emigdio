@@ -1,0 +1,518 @@
+/**
+ * ============================================
+ * CUSTOM SELECT STYLES - Radix UI
+ * Portal CEA San Emigdio
+ * Estilos para select dropdown personalizado
+ * Custom select dropdown styles
+ * ============================================
+ */
+
+/* ============================================
+ * SELECT CONTAINER / CONTENEDOR DEL SELECT
+ * ============================================ */
+
+.customSelectGroup {
+  position: relative;
+  margin-bottom: 1.5rem; /* Default spacing same as .registerInputGroup */
+  min-height: 80px;
+}
+
+/* Match responsive behavior of .registerInputGroup: when inside the form's
+   two-column grid (.registerInputRow) the bottom margin is removed so fields
+   align nicely in rows. Apply only at the same breakpoint used in registerForm.css. */
+@media (min-width: 480px) {
+  .registerInputRow .customSelectGroup {
+    margin-bottom: 0;
+  }
+}
+
+/* ============================================
+ * SELECT TRIGGER (CAMPO) / TRIGGER DEL SELECT
+ * Matches registerInputField styling
+ * Coincide con el estilo de registerInputField
+ * ============================================ */
+
+.customSelectTrigger {
+  all: unset; /* Reset all styles / Resetear todos los estilos */
+  box-sizing: border-box;
+  width: 100%;
+  height: 54px;
+  padding: 13px 45px 13px 15px; /* Space for icon / Espacio para ícono */
+  font-size: var(--register-font-size-base);
+  color: transparent; /* Hidden when empty / Oculto cuando está vacío */
+  background-color: var(--register-bg-white);
+  border: var(--register-border-base) solid var(--register-border-primary);
+  border-radius: var(--register-radius-lg);
+  outline: none;
+  transition: all var(--register-transition-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Show text when has value / Mostrar texto cuando tiene valor */
+.customSelectTrigger[data-has-value] {
+  color: var(--register-text-dark);
+}
+
+/* Focus state / Estado de foco */
+.customSelectTrigger:focus,
+.customSelectTrigger[data-state="open"] {
+  border-color: var(--register-border-focus);
+  background-color: var(--register-bg-white);
+  box-shadow: 0 0 0 1px var(--register-border-focus);
+}
+
+/* Error state / Estado de error */
+.customSelectTrigger.error {
+  border-color: var(--register-border-error);
+  box-shadow: 0 0 0 1px var(--register-border-error);
+  background-color: var(--register-error-bg);
+}
+
+.customSelectTrigger.error:focus {
+  box-shadow: 0 0 0 1px var(--register-border-error);
+}
+
+/* Disabled state / Estado deshabilitado */
+.customSelectTrigger:disabled {
+  background-color: var(--register-bg-disabled);
+  color: #9e9e9e;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ============================================
+ * DROPDOWN ICON / ÍCONO DEL DROPDOWN
+ * ============================================ */
+
+.customSelectIcon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+  transition: transform var(--register-transition-base);
+}
+
+/* Rotate icon when open / Rotar ícono cuando está abierto */
+.customSelectTrigger[data-state="open"] .customSelectIcon {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* ============================================
+ * FLOATING LABEL / ETIQUETA FLOTANTE
+ * Matches registerInputLabel behavior
+ * Coincide con comportamiento de registerInputLabel
+ * ============================================ */
+
+.customSelectLabel {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  font-size: var(--register-font-size-base);
+  color: var(--register-text-secondary);
+  pointer-events: none;
+  transition: all var(--register-transition-base);
+  background-color: rgba(255, 255, 255, 0.98);
+  padding: 0;
+  z-index: 1;
+}
+
+/* Float label when has value or focused / Flotar label cuando tiene valor o está enfocado */
+.customSelectLabel.floated,
+.customSelectTrigger:focus + .customSelectLabel,
+.customSelectTrigger[data-state="open"] + .customSelectLabel {
+  top: -9px;
+  left: 12px;
+  font-size: var(--register-font-size-sm);
+  padding: 0 6px;
+  color: var(--register-primary);
+  font-weight: var(--register-font-weight-medium);
+}
+
+/* ============================================
+ * DROPDOWN ICON / ÍCONO DEL DROPDOWN
+ * ============================================ */
+
+.customSelectIcon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+  transition: transform var(--register-transition-base);
+}
+
+/* Rotate icon when open / Rotar ícono cuando está abierto */
+.customSelectTrigger[data-state="open"] .customSelectIcon {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* ============================================
+ * DROPDOWN CONTENT / CONTENIDO DEL DROPDOWN
+ * ¡AQUÍ ES DONDE TIENES CONTROL TOTAL! 🎨
+ * HERE IS WHERE YOU HAVE FULL CONTROL! 🎨
+ * ============================================ */
+
+.customSelectContent {
+  overflow: hidden;
+  background-color: #ffffff;
+  /* 🎨 DISEÑO MEJORADO: Borde más definido */
+  border-radius: 12px;
+  border: 1.5px solid #e0e3e9;
+  /* 🎨 DISEÑO MEJORADO: Sombra elegante multi-capa */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 
+              0 2px 6px rgba(0, 0, 0, 0.04),
+              0 12px 32px rgba(65, 93, 252, 0.06);
+  animation: customSelectSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  /* 🎨 DISEÑO MEJORADO: Margen superior para separar del campo */
+  margin-top: 4px;
+  /* 🎯 Padding inferior del contenedor BALANCEADO para borde limpio sin exceso */
+  padding-bottom: 8px;
+  /* 🎨 Degradado superior elegante como la card de Visitante */
+  background: linear-gradient(
+    to bottom,
+    #f0f2ff 0%,
+    #f8f9ff 8%,
+    #ffffff 15%,
+    #ffffff 100%
+  );
+  /* 🎯 ANCHO COMPACTO: 85% del trigger para dropdown más estrecho y elegante */
+  width: calc(var(--radix-select-trigger-width) * 0.85) !important;
+  min-width: 200px !important; /* Ancho mínimo para legibilidad */
+  max-width: calc(var(--radix-select-trigger-width) * 0.85) !important;
+}
+
+/* 🎨 Animación de apertura suave y elegante */
+@keyframes customSelectSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.customSelectViewport {
+  /* 🎨 Padding superior aumentado para destacar el degradado */
+  /* 🎯 Padding inferior BALANCEADO para evitar corte sin exceso de espacio */
+  padding: 8px 8px 10px 4px;
+  /* 🎯 ALTURA COMPACTA: Reducida para mostrar 5-6 opciones (más compacto) */
+  max-height: 240px;
+  overflow-y: visible;
+  overflow-x: hidden;
+  /* 🎨 SCROLL SUAVE Y SUTIL: Desplazamiento smooth para mejor UX */
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+ * VIEWPORT SIN SCROLL (GÉNERO, ETC.)
+ * 🎨 ANCHO MÁS COMPACTO PARA LISTAS CORTAS
+ * ============================================ */
+
+/* Ancho más compacto para dropdowns sin scroll (pocas opciones) */
+.customSelectContent:has(.customSelectViewport:not(.withScroll)) {
+  /* 🎯 ANCHO EXTRA COMPACTO: 60% del trigger para listas cortas */
+  width: calc(var(--radix-select-trigger-width) * 0.40) !important;
+  min-width: 180px !important; /* Ancho mínimo reducido */
+  max-width: calc(var(--radix-select-trigger-width) * 0.40) !important;
+}
+
+/* ============================================
+ * VIEWPORT CON SCROLL (SOLO PARA EPS)
+ * 🎨 SCROLLBAR ULTRA-PREMIUM - SOLO CUANDO SE NECESITA
+ * ============================================ */
+
+.customSelectViewport.withScroll {
+  padding: 8px 12px 10px 8px !important; /* 🎯 Padding inferior BALANCEADO para evitar corte sin exceso */
+  max-height: 220px !important; /* 🎯 ALTURA COMPACTA: Reducida para lista más corta */
+  /* 🎨 SCROLLBAR PREMIUM: Forzar mostrar scrollbar SIEMPRE */
+  overflow-y: scroll !important; /* scroll en lugar de auto para mostrar siempre */
+  overflow-x: hidden !important;
+  /* 🎨 SCROLL SUAVE Y SUTIL: Desplazamiento smooth para mejor UX */
+  scroll-behavior: smooth !important;
+}
+
+/* ============================================
+ * CUSTOM SCROLLBAR / SCROLLBAR PERSONALIZADO
+ * 🎨 SCROLLBAR ULTRA-PREMIUM Y SIEMPRE VISIBLE - SOLO PARA .withScroll
+ * Diseño elegante, moderno y sofisticado
+ * ============================================ */
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.customSelectViewport.withScroll::-webkit-scrollbar {
+  width: 10px !important; /* Ancho elegante y moderno */
+  height: 10px !important;
+  display: block !important; /* Forzar mostrar */
+}
+
+.customSelectViewport.withScroll::-webkit-scrollbar-track {
+  background: linear-gradient(
+    to right,
+    rgba(248, 249, 255, 1) 0%,
+    rgba(240, 242, 255, 0.95) 50%,
+    rgba(232, 235, 255, 0.9) 100%
+  ) !important;
+  border-radius: 12px !important;
+  margin: 8px 0 !important; /* Espaciado superior e inferior aumentado */
+  box-shadow: 
+    inset 2px 0 4px rgba(74, 107, 252, 0.08),
+    inset -1px 0 3px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(74, 107, 252, 0.12) !important; /* Borde sutil azul */
+}
+
+.customSelectViewport.withScroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 1) 0%,
+    rgba(99, 128, 252, 1) 25%,
+    rgba(74, 107, 252, 0.95) 50%,
+    rgba(99, 128, 252, 1) 75%,
+    rgba(74, 107, 252, 1) 100%
+  ) !important;
+  border-radius: 12px !important;
+  border: 2px solid rgba(255, 255, 255, 1) !important; /* Borde blanco brillante */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 
+    0 2px 8px rgba(74, 107, 252, 0.35),
+    0 1px 3px rgba(74, 107, 252, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important; /* Brillo superior interno */
+  min-height: 40px !important; /* Altura mínima del thumb aumentada */
+  background-size: 200% 200% !important;
+  animation: gradientShift 3s ease infinite !important; /* Animación sutil de gradiente */
+}
+
+/* 🎨 Animación de gradiente en movimiento */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.customSelectViewport.withScroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 128, 252, 1) 0%,
+    rgba(115, 143, 252, 1) 25%,
+    rgba(74, 107, 252, 1) 50%,
+    rgba(99, 128, 252, 1) 75%,
+    rgba(115, 143, 252, 1) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 1) !important;
+  box-shadow: 
+    0 0 16px rgba(74, 107, 252, 0.6),
+    0 4px 12px rgba(74, 107, 252, 0.45),
+    0 2px 6px rgba(74, 107, 252, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important; /* Triple capa de glow */
+  transform: scaleX(1.2) translateX(-1px) !important; /* Ensanchamiento más pronunciado */
+  animation: none !important; /* Detener animación en hover */
+}
+
+.customSelectViewport.withScroll::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(
+    135deg,
+    rgba(65, 93, 252, 1) 0%,
+    rgba(74, 107, 252, 1) 50%,
+    rgba(65, 93, 252, 1) 100%
+  ) !important;
+  box-shadow: 
+    inset 0 2px 8px rgba(0, 0, 0, 0.25),
+    0 1px 4px rgba(74, 107, 252, 0.4) !important;
+  transform: scaleX(1.1) translateX(-1px) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Firefox */
+.customSelectViewport.withScroll {
+  scrollbar-width: thin !important; /* thin para Firefox (más elegante) */
+  scrollbar-color: rgba(74, 107, 252, 1) rgba(240, 242, 255, 1) !important; /* Thumb y track */
+}
+
+/* ============================================
+ * DROPDOWN ITEMS / ELEMENTOS DEL DROPDOWN
+ * Full control over each option
+ * Control total sobre cada opción
+ * ============================================ */
+
+.customSelectItem {
+  all: unset;
+  font-size: var(--register-font-size-base);
+  color: var(--register-text-dark);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 10px 38px 10px 14px;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  line-height: 1.5;
+  min-height: 20px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: 1px 0 -2px 0; /* 🎯 Margen balanceado para espaciado apropiado entre items */
+  /* 🎯 TEXTO TRUNCADO: Manejar opciones largas sin romper layout */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 🎨 Estado hover sutil y agradable */
+.customSelectItem:hover,
+.customSelectItem[data-highlighted] {
+  background-color: #f5f7ff;
+  color: var(--register-primary);
+  font-weight: 500;
+  outline: none;
+  /* 🎨 Transformación más sutil */
+  transform: translateX(1px);
+}
+
+/* 🎨 Estado seleccionado más compacto y sutil */
+.customSelectItem[data-state="checked"] {
+  background: linear-gradient(135deg, #4a6bfc 0%, #6380fc 100%);
+  color: #ffffff;
+  font-weight: 600;
+  /* 🎨 Sombra más suave */
+  box-shadow: 0 1px 4px rgba(65, 93, 252, 0.12);
+  /* 🎨 Escala ligeramente más pequeña para efecto compacto */
+  transform: scale(1);
+}
+
+/* Disabled item / Item deshabilitado */
+.customSelectItem[data-disabled] {
+  color: #9e9e9e;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ============================================
+ * SELECTED INDICATOR / INDICADOR DE SELECCIÓN
+ * Checkmark icon for selected item
+ * Ícono de check para item seleccionado
+ * ============================================ */
+
+.customSelectItemIndicator {
+  position: absolute;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  /* 🎨 Animación más sutil */
+  animation: customSelectCheckmarkPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 🎨 Animación de "pop" para el checkmark */
+@keyframes customSelectCheckmarkPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+ * ERROR MESSAGE / MENSAJE DE ERROR
+ * Matches registerErrorMessage styling
+ * Coincide con el estilo de registerErrorMessage
+ * ============================================ */
+
+.customSelectError {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: var(--login-error-bg);
+  color: var(--login-error-color);
+  border-left: 3px solid var(--login-error-border);
+  border-radius: var(--register-radius-lg);
+  font-size: 12.5px;
+  line-height: 1.2;
+  animation: registerErrorSlideIn var(--register-transition-base);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.customSelectErrorIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@keyframes registerErrorSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN / DISEÑO RESPONSIVO
+ * ============================================ */
+
+@media (min-width: 480px) {
+  .customSelectViewport {
+    max-height: 260px; /* 🎯 Altura compacta en móviles horizontales */
+  }
+  
+  .customSelectViewport.withScroll {
+    max-height: 240px !important; /* 🎯 Altura compacta con scroll */
+  }
+}
+
+@media (min-width: 768px) {
+  .customSelectContent {
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.14), 
+                0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .customSelectViewport.withScroll {
+    max-height: 260px !important; /* 🎯 Altura compacta en tablets y escritorio */
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY / ACCESIBILIDAD
+ * Reduced motion preference
+ * Preferencia de movimiento reducido
+ * ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .customSelectContent {
+    animation-duration: 0.01ms !important;
+  }
+  
+  .customSelectItem,
+  .customSelectIcon {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+ * END OF FILE / FIN DEL ARCHIVO
+ * ============================================ */
