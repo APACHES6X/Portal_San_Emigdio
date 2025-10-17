@@ -18,11 +18,11 @@ export interface RegisterFormData extends LoginFormData {
 
 export interface VisitanteFormData {
   // Paso 1 - Información Personal
-  primerNombre: string;
-  segundoNombre?: string;
-  primerApellido: string;
-  segundoApellido?: string;
+  nombres: string;           // Nombres completos del visitante
+  apellidos: string;         // Apellidos completos del visitante
   genero: string;
+  eps: string;
+  tipoSangre: string;
   
   // Paso 2 - Documentación
   tipoDocumento: string;
@@ -30,11 +30,10 @@ export interface VisitanteFormData {
   fechaNacimiento: string;
   telefono: string;
   
-  // Paso 3 - Ubicación y Salud
+  // Paso 3 - Ubicación
   pais: string;
   ciudad: string;
   direccion: string;
-  eps: string;
   
   // Paso 4 - Motivo de Visita
   motivoVisita: string;

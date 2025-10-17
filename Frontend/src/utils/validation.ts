@@ -23,16 +23,16 @@ export const validatePassword = (password: string): FieldValidationResult => {
     return { isValid: false, message: 'La contraseña es requerida' };
   }
   if (password.length < 8) {
-    return { isValid: false, message: 'La contraseña debe tener al menos 8 caracteres' };
+    return { isValid: false, message: 'Mínimo 8 caracteres' };
   }
   if (!/[A-Z]/.test(password)) {
-    return { isValid: false, message: 'La contraseña debe contener al menos una mayúscula' };
+    return { isValid: false, message: 'Falta una mayúscula' };
   }
   if (!/[a-z]/.test(password)) {
-    return { isValid: false, message: 'La contraseña debe contener al menos una minúscula' };
+    return { isValid: false, message: 'Falta una minúscula' };
   }
   if (!/[0-9]/.test(password)) {
-    return { isValid: false, message: 'La contraseña debe contener al menos un número' };
+    return { isValid: false, message: 'Falta un número' };
   }
   return { isValid: true };
 };
@@ -43,39 +43,39 @@ export const validateName = (name: string): FieldValidationResult => {
     return { isValid: false, message: 'El nombre es requerido' };
   }
   if (name.length < 2) {
-    return { isValid: false, message: 'El nombre debe tener al menos 2 caracteres' };
+    return { isValid: false, message: 'Mínimo 2 caracteres' };
   }
   if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(name)) {
-    return { isValid: false, message: 'El nombre solo puede contener letras' };
+    return { isValid: false, message: 'Solo letras permitidas' };
   }
   return { isValid: true };
 };
 
 // Validación de teléfono
-export const validatePhone = (phone: string): ValidationResult => {
+export const validatePhone = (phone: string): FieldValidationResult=> {
   if (!phone) {
     return { isValid: false, message: 'El teléfono es requerido' };
   }
   if (!/^[0-9]{10}$/.test(phone)) {
-    return { isValid: false, message: 'El teléfono debe tener 10 dígitos' };
+    return { isValid: false, message: 'Debe tener 10 dígitos' };
   }
   return { isValid: true };
 };
 
 // Validación de código de verificación
-export const validateVerificationCode = (code: string): ValidationResult => {
+export const validateVerificationCode = (code: string): FieldValidationResult=> {
   if (!code) {
     return { isValid: false, message: 'El código es requerido' };
   }
   if (!/^[0-9]{6}$/.test(code)) {
-    return { isValid: false, message: 'El código debe tener 6 dígitos' };
+    return { isValid: false, message: 'Debe tener 6 dígitos' };
   }
   return { isValid: true };
 };
 
 // Validación de formulario
-export const validateForm = (fields: Record<string, string>): Record<string, ValidationResult> => {
-  const validations: Record<string, ValidationResult> = {};
+export const validateForm = (fields: Record<string, string>): Record<string, FieldValidationResult> => {
+  const validations: Record<string, FieldValidationResult> = {};
   
   for (const [field, value] of Object.entries(fields)) {
     switch (field) {
