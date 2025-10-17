@@ -1,0 +1,804 @@
+/*
+ * ============================================
+ * USER TYPE SELECT - STYLES
+ * Portal CEA San Emigdio
+ * ============================================
+ */
+
+/* ============================================
+ * DESIGN TOKENS / CSS CUSTOM PROPERTIES
+ * TOKENS DE DISEÑO / PROPIEDADES PERSONALIZADAS CSS
+ * ============================================ */
+
+:root {
+  /* === PRIMARY COLORS / COLORES PRINCIPALES === */
+  --userType-primary: #415dfc;                                      /* Main brand color / Color principal de marca */
+  --userType-primary-hover: #3348d8;                                /* Primary color on hover / Color principal en hover */
+  --userType-primary-light: rgba(65, 93, 252, 0.08);               /* Light primary for backgrounds / Color primario claro para fondos */
+  --userType-primary-light-hover: rgba(65, 93, 252, 0.12);         /* Light primary on hover / Color primario claro en hover */
+  --userType-accent: #4f46e5;                                       /* Accent color for highlights / Color de acento para resaltados */
+  --userType-accent-hover: #4338ca;                                 /* Accent color on hover / Color de acento en hover */
+
+  /* === TEXT COLORS / COLORES DE TEXTO === */
+  --userType-text-primary: #212529;                                 /* Primary text color for main content / Color de texto principal para contenido */
+  --userType-text-secondary: #1a1f36;                               /* Secondary text color for labels / Color de texto secundario para etiquetas */
+  --userType-text-tertiary: #64748b;                                /* Tertiary text color for descriptions / Color de texto terciario para descripciones */
+  --userType-text-dark: #1e293b;                                    /* Text color for dark elements / Color de texto para elementos oscuros */
+  --userType-text-link: #4f46e5;                                    /* Link text color / Color de texto para enlaces */
+  --userType-text-link-hover: #4338ca;                              /* Link hover color / Color de enlace en hover */
+
+  /* === BACKGROUND COLORS / COLORES DE FONDO === */
+  --userType-bg-white: #ffffff;                                     /* Pure white background / Fondo blanco puro */
+  --userType-bg-gray-light: #f8f9fa;                               /* Light gray background / Fondo gris claro */
+  --userType-bg-card: linear-gradient(145deg, #ffffff, #f8f9fa);   /* Card gradient background / Fondo degradado de tarjeta */
+  --userType-bg-card-hover: linear-gradient(145deg, #ffffff, #f0f0ff); /* Card hover gradient / Gradiente de tarjeta en hover */
+  --userType-bg-icon: #f0f0ff;                                      /* Icon background / Fondo de icono */
+  --userType-bg-icon-hover: #4656e5;                                /* Icon background on hover / Fondo de icono en hover */
+  --userType-bg-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05)); /* Overlay gradient for glassmorphism / Gradiente de superposición para glassmorphism */
+
+  /* === SPACING SCALE / ESCALA DE ESPACIADO === */
+  --userType-spacing-xs: 0.5rem;                                    /* Extra small spacing (8px) / Espaciado extra pequeño (8px) */
+  --userType-spacing-sm: 0.75rem;                                   /* Small spacing (12px) / Espaciado pequeño (12px) */
+  --userType-spacing-md: 1rem;                                      /* Medium spacing (16px) / Espaciado medio (16px) */
+  --userType-spacing-ml: 1.25rem;                                   /* Medium-large spacing (20px) / Espaciado medio-grande (20px) */
+  --userType-spacing-lg: 1.5rem;                                    /* Large spacing (24px) / Espaciado grande (24px) */
+  --userType-spacing-xl: 2rem;                                      /* Extra large spacing (32px) / Espaciado extra grande (32px) */
+  --userType-spacing-2xl: 2.5rem;                                   /* 2x extra large spacing (40px) / Espaciado 2x extra grande (40px) */
+  --userType-spacing-3xl: 3rem;                                     /* 3x extra large spacing (48px) / Espaciado 3x extra grande (48px) */
+
+  /* === BORDER RADIUS / RADIO DE BORDE === */
+  --userType-radius-sm: 8px;                                        /* Small border radius (8px) / Radio de borde pequeño (8px) */
+  --userType-radius-md: 12px;                                       /* Medium border radius (12px) / Radio de borde medio (12px) */
+  --userType-radius-lg: 16px;                                       /* Large border radius (16px) / Radio de borde grande (16px) */
+  --userType-radius-xl: 24px;                                       /* Extra large border radius (24px) / Radio de borde extra grande (24px) */
+  --userType-radius-2xl: 30px;                                      /* 2X large border radius (30px) / Radio de borde 2X grande (30px) */
+  --userType-radius-full: 50%;                                      /* Full circular border radius / Radio de borde circular completo */
+
+  /* === SHADOWS / SOMBRAS === */
+  --userType-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);            /* Small subtle shadow / Sombra pequeña y sutil */
+  --userType-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);            /* Medium shadow for cards / Sombra media para tarjetas */
+  --userType-shadow-lg: 0 8px 20px rgba(121, 114, 255, 0.36);     /* Large shadow for prominent elements / Sombra grande para elementos prominentes */
+  --userType-shadow-card: 0 16px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06); /* Combined card shadow / Sombra combinada de tarjeta */
+  --userType-shadow-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.95); /* Inset shadow for depth / Sombra interna para profundidad */
+  --userType-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.7);   /* Border shadow / Sombra de borde */
+  --userType-shadow-focus: 0 0 0 3px rgba(65, 93, 252, 0.15);     /* Focus ring shadow / Sombra de anillo de enfoque */
+  --userType-shadow-icon: 0 2px 4px rgba(79, 70, 229, 0.1);       /* Icon shadow / Sombra de icono */
+  --userType-shadow-icon-hover: 0 4px 8px rgba(79, 70, 229, 0.2); /* Icon hover shadow / Sombra de icono en hover */
+
+  /* === TRANSITIONS / TRANSICIONES === */
+  --userType-transition-fast: 0.15s ease-in-out;                    /* Fast transition (150ms) for immediate feedback / Transición rápida (150ms) para retroalimentación inmediata */
+  --userType-transition-normal: 0.2s ease;                          /* Normal transition (200ms) for standard animations / Transición normal (200ms) para animaciones estándar */
+  --userType-transition-medium: 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* Medium transition (250ms) for smooth interactions / Transición media (250ms) para interacciones suaves */
+  --userType-transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);   /* Slow transition (300ms) for complex animations / Transición lenta (300ms) para animaciones complejas */
+  --userType-transition-entrance: 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Entrance animation timing / Tiempo de animación de entrada */
+
+  /* === TYPOGRAPHY / TIPOGRAFÍA === */
+  --userType-font-family: 'Inter', 'Google Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* System font stack optimized for readability / Pila de fuentes del sistema optimizada para legibilidad */
+  --userType-font-size-xs: 0.813rem;                                /* Extra small font size (13px) / Tamaño de fuente extra pequeño (13px) */
+  --userType-font-size-sm: 0.875rem;                                /* Small font size (14px) / Tamaño de fuente pequeño (14px) */
+  --userType-font-size-base: 1rem;                                  /* Base font size (16px) / Tamaño de fuente base (16px) */
+  --userType-font-size-lg: 1.125rem;                                /* Large font size (18px) / Tamaño de fuente grande (18px) */
+  --userType-font-size-xl: 1.5rem;                                  /* Extra large font size (24px) / Tamaño de fuente extra grande (24px) */
+  --userType-font-size-2xl: 1.75rem;                                /* 2x extra large font size (28px) / Tamaño de fuente 2x extra grande (28px) */
+  --userType-font-weight-normal: 400;                               /* Normal font weight (400) / Peso de fuente normal (400) */
+  --userType-font-weight-medium: 500;                               /* Medium font weight (500) / Peso de fuente medio (500) */
+  --userType-font-weight-semibold: 600;                             /* Semi-bold font weight (600) / Peso de fuente semi-negrita (600) */
+  --userType-font-weight-bold: 700;                                 /* Bold font weight (700) / Peso de fuente negrita (700) */
+  --userType-line-height-tight: 1.2;                                /* Tight line height (1.2) for headings / Altura de línea ajustada (1.2) para encabezados */
+  --userType-line-height-normal: 1.4;                               /* Normal line height (1.4) for comfortable reading / Altura de línea normal (1.4) para lectura cómoda */
+  --userType-line-height-relaxed: 1.5;                              /* Relaxed line height (1.5) for body text / Altura de línea relajada (1.5) para texto del cuerpo */
+
+  /* === LAYOUT / DISEÑO === */
+  --userType-max-width: 800px;                                      /* Maximum container width / Ancho máximo del contenedor */
+  --userType-grid-max-width: 600px;                                 /* Maximum grid width / Ancho máximo de cuadrícula */
+  --userType-card-min-height: 180px;                                /* Card minimum height / Altura mínima de tarjeta */
+  --userType-icon-size: 42px;                                       /* Icon size / Tamaño de icono */
+  --userType-icon-size-lg: 130px;                                   /* Logo/icon size large / Tamaño de logo/icono grande */
+
+  /* === Z-INDEX SCALE / ESCALA DE PROFUNDIDAD === */
+  --userType-z-base: 1;                                             /* Base layer / Capa base */
+  --userType-z-content: 2;                                          /* Content layer / Capa de contenido */
+  --userType-z-button: 3;                                           /* Button layer / Capa de botón */
+}
+
+/* ============================================
+ * MAIN CONTAINER / CONTENEDOR PRINCIPAL
+ * ============================================ */
+
+.userTypeContainer {
+  min-height: 100vh;                                                /* Full viewport height for centering / Altura completa del viewport para centrado */
+  display: flex;                                                    /* Flexbox for perfect vertical and horizontal centering / Flexbox para centrado vertical y horizontal perfecto */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: url('../../assets/images/Parque_San_Emigdio.jpg'); /* Background image / Imagen de fondo */
+  background-size: cover;                                           /* Cover entire container / Cubrir todo el contenedor */
+  background-position: center;                                      /* Center background image / Centrar imagen de fondo */
+  background-repeat: no-repeat;                                     /* No repeat for background / Sin repetición para fondo */
+  padding: var(--userType-spacing-xl);                             /* Padding to prevent edge touching / Padding para prevenir toque de bordes */
+  position: relative;                                               /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
+  overflow: hidden;                                                /* Hide overflow for clean edges / Ocultar desbordamiento para bordes limpios */
+}
+
+/* Glassmorphism overlay effect / Efecto de superposición glassmorphism */
+.userTypeContainer::before {
+  content: '';                                                      /* Empty content required for pseudo-element / Contenido vacío requerido para pseudo-elemento */
+  position: absolute;                                               /* Cover entire container / Cubrir todo el contenedor */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--userType-bg-overlay);                          /* Gradient overlay / Superposición degradada */
+  backdrop-filter: blur(12px);                                      /* Blur effect for glassmorphism / Efecto de desenfoque para glassmorphism */
+  -webkit-backdrop-filter: blur(12px);                             /* Safari/WebKit support / Soporte Safari/WebKit */
+}
+
+/* ============================================
+ * CARD BOX / CAJA DE TARJETA
+ * ============================================ */
+
+.userTypeBox {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.96)); /* Gradient background for card depth / Fondo degradado para profundidad de tarjeta */
+  box-shadow: var(--userType-shadow-card), var(--userType-shadow-inset), var(--userType-shadow-border); /* Layered shadows for realistic depth / Sombras en capas para profundidad realista */
+  border-radius: var(--userType-radius-2xl);                        /* Extra large rounded corners / Esquinas extra redondeadas */
+  padding: 35px 40px;                                               /* Comfortable padding for content / Padding cómodo para contenido */
+  transform: translateZ(0);                                         /* Hardware acceleration for smooth animations / Aceleración de hardware para animaciones suaves */
+  backface-visibility: hidden;                                      /* Prevents flickering during transforms / Previene parpadeo durante transformaciones */
+  perspective: 1000px;                                              /* 3D transform space / Espacio de transformación 3D */
+  transition: transform var(--userType-transition-slow);           /* Smooth transitions for interactions / Transiciones suaves para interacciones */
+  animation: cardEntrance var(--userType-transition-entrance);     /* Entrance animation on mount / Animación de entrada al montar */
+  width: 100%;                                                      /* Full width with max constraint / Ancho completo con restricción máxima */
+  max-width: var(--userType-max-width);
+  margin: 0 auto;                                                   /* Center horizontally / Centrar horizontalmente */
+  position: relative;                                               /* Relative positioning for stacking context / Posicionamiento relativo para contexto de apilamiento */
+  z-index: var(--userType-z-content);                              /* Content layer z-index / Z-index de capa de contenido */
+  backdrop-filter: blur(12px);                                      /* Glassmorphism blur effect / Efecto de desenfoque glassmorphism */
+  -webkit-backdrop-filter: blur(12px);                             /* Safari/WebKit blur support / Soporte de desenfoque Safari/WebKit */
+  height: 90vh;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+/* Card entrance animation keyframes / Fotogramas clave de animación de entrada */
+@keyframes cardEntrance {
+  from {
+    transform: translateY(12px) scale(0.995);                       /* Initial state: slightly below and smaller / Estado inicial: ligeramente abajo y más pequeña */
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);                              /* Final state: normal position and size / Estado final: posición y tamaño normal */
+    opacity: 1;
+  }
+}
+
+/* ============================================
+ * HEADER SECTION / SECCIÓN DE ENCABEZADO
+ * ============================================ */
+
+.userTypeTitle {
+  color: var(--userType-text-primary);                             /* Primary text color / Color de texto primario */
+  font-size: var(--userType-font-size-2xl);                        /* 2x extra large font size / Tamaño de fuente 2x extra grande */
+  font-weight: var(--userType-font-weight-semibold);               /* Semi-bold weight for emphasis / Peso semi-negrita para énfasis */
+  margin-bottom: var(--userType-spacing-md);                       /* Spacing below title / Espaciado debajo del título */
+  text-align: center;                                               /* Centered text / Texto centrado */
+  line-height: var(--userType-line-height-tight);                  /* Tight line height for headings / Altura de línea ajustada para encabezados */
+}
+
+.userTypeSubtitle {
+  color: var(--userType-text-secondary);                           /* Secondary text color / Color de texto secundario */
+  font-size: var(--userType-font-size-base);                       /* Base font size / Tamaño de fuente base */
+  margin-bottom: var(--userType-spacing-2xl);                      /* Spacing below subtitle / Espaciado debajo del subtítulo */
+  text-align: center;                                               /* Centered text / Texto centrado */
+  margin-left: auto;                                                /* Center horizontally with auto margins / Centrar horizontalmente con márgenes automáticos */
+  margin-right: auto;
+  max-width: 600px;                                                 /* Maximum width for readability / Ancho máximo para legibilidad */
+  line-height: var(--userType-line-height-normal);                 /* Normal line height for comfortable reading / Altura de línea normal para lectura cómoda */
+  font-weight: var(--userType-font-weight-normal);                 /* Normal font weight / Peso de fuente normal */
+}
+
+/* ============================================
+ * USER TYPE GRID / CUADRÍCULA DE TIPOS DE USUARIO
+ * ============================================ */
+
+.userTypeGrid {
+  display: grid;                                                    /* CSS Grid layout / Diseño de cuadrícula CSS */
+  grid-template-columns: repeat(2, minmax(180px, 280px));         /* 2 columns with min/max sizing / 2 columnas con dimensionamiento mín/máx */
+  gap: var(--userType-spacing-ml);                                 /* Gap between grid items / Espacio entre elementos de cuadrícula */
+  width: 100%;                                                      /* Full width / Ancho completo */
+  max-width: var(--userType-grid-max-width);                       /* Maximum width constraint / Restricción de ancho máximo */
+  margin: var(--userType-spacing-xl) auto;                         /* Top and bottom margin / Margen superior e inferior */
+  justify-content: center;                                          /* Center grid items / Centrar elementos de cuadrícula */
+}
+
+/* ============================================
+ * USER TYPE CARD / TARJETA DE TIPO DE USUARIO
+ * ============================================ */
+
+.userTypeCard {
+  background: linear-gradient(
+    to bottom,
+    #f0f2ff 0%,    /* Blue light top / Azul claro superior */
+    #f8f9ff 8%,    /* Transition / Transición */
+    #ffffff 15%,   /* White gradual / Blanco gradual */
+    #ffffff 100%   /* Full white / Blanco completo */
+  );                                                                /* Gradient background matching dropdown / Fondo degradado igual al dropdown */
+  border-radius: var(--userType-radius-2xl);                        /* Large rounded corners / Esquinas grandes redondeadas */
+  padding: var(--userType-spacing-ml);                             /* Comfortable padding / Padding cómodo */
+  display: flex;                                                    /* Flexbox column layout / Diseño de columna flexbox */
+  flex-direction: column;
+  align-items: center;
+  text-align: center;                                               /* Centered text / Texto centrado */
+  cursor: pointer;                                                  /* Pointer cursor for interactivity / Cursor de puntero para interactividad */
+  border: 2px solid rgba(226, 232, 240, 0.6);                      /* Subtle border / Borde sutil */
+  box-shadow: 
+    0 -2px 8px rgba(0, 0, 0, 0.03),                                /* Top shadow / Sombra superior */
+    0 4px 6px rgba(0, 0, 0, 0.02),                                 /* Bottom shadow / Sombra inferior */
+    0 1px 3px rgba(0, 0, 0, 0.05),                                 /* Subtle shadow / Sombra sutil */
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);                       /* Inner highlight / Resaltado interno */
+  min-height: var(--userType-card-min-height);                     /* Minimum height for consistency / Altura mínima para consistencia */
+  justify-content: center;                                          /* Center content vertically / Centrar contenido verticalmente */
+  position: relative;                                               /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
+  overflow: hidden;                                                 /* Hidden overflow for pseudo-element / Desbordamiento oculto para pseudo-elemento */
+  transform: translate3d(0, 0, 0);                                 /* Hardware acceleration / Aceleración de hardware */
+  backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-font-smoothing: subpixel-antialiased;                    /* Subpixel antialiasing / Suavizado de subpíxeles */
+  will-change: transform, box-shadow;                               /* Properties that will change for optimization / Propiedades que cambiarán para optimización */
+  transition: all var(--userType-transition-medium);               /* Smooth transitions / Transiciones suaves */
+}
+
+/* Pseudo-element for hover background effect / Pseudo-elemento para efecto de fondo en hover */
+.userTypeCard::after {
+  content: '';                                                      /* Empty content required / Contenido vacío requerido */
+  position: absolute;                                               /* Cover entire card / Cubrir toda la tarjeta */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--userType-bg-card-hover);                       /* Gradient for hover effect / Gradiente para efecto hover */
+  opacity: 0;                                                       /* Initially hidden / Inicialmente oculto */
+  transition: opacity var(--userType-transition-medium);           /* Smooth opacity transition / Transición de opacidad suave */
+  pointer-events: none;                                             /* No pointer events / Sin eventos de puntero */
+  z-index: -1;                                                      /* Behind card content / Detrás del contenido de la tarjeta */
+}
+
+/* Shine effect - Premium touch / Efecto de brillo - Toque premium */
+.userTypeCard::before {
+  content: '';                                                      /* Empty content for shine effect / Contenido vacío para efecto de brillo */
+  position: absolute;                                               /* Absolute positioning / Posicionamiento absoluto */
+  top: 0;
+  left: -100%;                                                      /* Start off-screen left / Iniciar fuera de pantalla a la izquierda */
+  width: 100%;                                                      /* Full card width / Ancho completo de la tarjeta */
+  height: 100%;                                                     /* Full card height / Alto completo de la tarjeta */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,                                     /* Transparent start / Inicio transparente */
+    rgba(255, 255, 255, 0.3) 50%,                                  /* White shine in middle / Brillo blanco en el medio */
+    rgba(255, 255, 255, 0) 100%                                    /* Transparent end / Final transparente */
+  );
+  transform: skewX(-20deg);                                         /* Skew for diagonal shine / Inclinación para brillo diagonal */
+  transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);              /* Smooth animation / Animación suave */
+  pointer-events: none;                                             /* No pointer events / Sin eventos de puntero */
+  z-index: 1;                                                       /* Above card background / Encima del fondo de la tarjeta */
+}
+
+/* Card hover effect / Efecto hover de tarjeta */
+.userTypeCard:hover {
+  transform: translate3d(0, -4px, 0);                              /* Lift card upward / Elevar tarjeta hacia arriba */
+  border-color: rgba(255, 255, 255, 0.95);                         /* White border on hover / Borde blanco en hover */
+  background: var(--userType-bg-card-hover);                       /* Lighter background gradient / Gradiente de fondo más claro */
+  box-shadow: 
+    0 -4px 12px rgba(0, 0, 0, 0.06),                               /* Enhanced top shadow on hover / Sombra superior mejorada en hover */
+    var(--userType-shadow-lg), 
+    0 3px 6px rgba(79, 70, 229, 0.08), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);                       /* Enhanced shadows on hover / Sombras mejoradas en hover */
+}
+
+/* Activate shine effect on hover / Activar efecto de brillo en hover */
+.userTypeCard:hover::before {
+  left: 100%;                                                       /* Move shine across card / Mover brillo a través de la tarjeta */
+}
+
+/* Show pseudo-element on hover / Mostrar pseudo-elemento en hover */
+.userTypeCard:hover::after {
+  opacity: 1;
+}
+
+/* Card focus state for keyboard navigation / Estado de enfoque de tarjeta para navegación por teclado */
+.userTypeCard:focus-visible {
+  outline: 2px solid var(--userType-accent);                       /* Visible outline / Contorno visible */
+  outline-offset: 2px;                                              /* Spacing between element and outline / Espaciado entre elemento y contorno */
+  box-shadow: var(--userType-shadow-focus);                        /* Focus ring shadow / Sombra de anillo de enfoque */
+}
+
+/* ============================================
+ * CARD ICON / ICONO DE TARJETA
+ * ============================================ */
+
+.userTypeIcon {
+  width: var(--userType-icon-size);                                /* Fixed square dimensions / Dimensiones cuadradas fijas */
+  height: var(--userType-icon-size);
+  padding: 10px;                                                    /* Padding for icon spacing / Padding para espaciado de icono */
+  border-radius: var(--userType-radius-full);                      /* Circular shape / Forma circular */
+  background-color: var(--userType-bg-icon);                       /* Light background color / Color de fondo claro */
+  color: var(--userType-accent);                                   /* Accent color for icon / Color de acento para icono */
+  margin-bottom: var(--userType-spacing-sm);                       /* Spacing below icon / Espaciado debajo del icono */
+  display: flex;                                                    /* Flexbox for centering icon / Flexbox para centrar icono */
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--userType-shadow-icon), inset 0 2px 4px rgba(255, 255, 255, 0.9); /* Icon shadow / Sombra de icono */
+  transform: translate3d(0, 0, 0);                                 /* Hardware acceleration / Aceleración de hardware */
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, background-color, color;                  /* Properties that will change / Propiedades que cambiarán */
+  transition: transform var(--userType-transition-normal), background-color var(--userType-transition-normal), color var(--userType-transition-normal); /* Smooth transitions / Transiciones suaves */
+  position: relative;                                               /* Relative positioning for z-index / Posicionamiento relativo para z-index */
+  z-index: 2;                                                       /* Above shine effect / Encima del efecto de brillo */
+}
+
+/* Icon hover effect when card is hovered / Efecto hover de icono cuando la tarjeta está en hover */
+.userTypeCard:hover .userTypeIcon {
+  background-color: var(--userType-bg-icon-hover);                 /* Darker background on hover / Fondo más oscuro en hover */
+  color: var(--userType-bg-white);                                 /* White color for contrast / Color blanco para contraste */
+  transform: translate3d(0, 0, 0) scale(1.05);                     /* Slight scale up / Ligero aumento de escala */
+  box-shadow: var(--userType-shadow-icon-hover);                   /* Enhanced shadow / Sombra mejorada */
+}
+
+/* ============================================
+ * CARD TEXT / TEXTO DE TARJETA
+ * ============================================ */
+
+.userTypeLabel {
+  font-size: var(--userType-font-size-base);                       /* Base font size / Tamaño de fuente base */
+  font-weight: var(--userType-font-weight-semibold);               /* Semi-bold weight / Peso semi-negrita */
+  color: var(--userType-text-dark);                                /* Dark text color / Color de texto oscuro */
+  margin-bottom: var(--userType-spacing-xs);                       /* Spacing below label / Espaciado debajo de etiqueta */
+  transition: color var(--userType-transition-slow);               /* Smooth color transition / Transición de color suave */
+  position: relative;                                               /* Relative positioning for z-index / Posicionamiento relativo para z-index */
+  z-index: 2;                                                       /* Above shine effect / Encima del efecto de brillo */
+}
+
+.userTypeDescription {
+  font-size: var(--userType-font-size-xs);                         /* Extra small font size / Tamaño de fuente extra pequeño */
+  color: var(--userType-text-tertiary);                            /* Tertiary text color / Color de texto terciario */
+  line-height: var(--userType-line-height-normal);                 /* Normal line height for readability / Altura de línea normal para legibilidad */
+  transition: color var(--userType-transition-slow);               /* Smooth color transition / Transición de color suave */
+  position: relative;                                               /* Relative positioning for z-index / Posicionamiento relativo para z-index */
+  z-index: 2;                                                       /* Above shine effect / Encima del efecto de brillo */
+}
+
+/* Text color changes on card hover / Cambios de color de texto en hover de tarjeta */
+.userTypeCard:hover .userTypeLabel {
+  color: var(--userType-accent);                                   /* Accent color on hover / Color de acento en hover */
+}
+
+.userTypeCard:hover .userTypeDescription {
+  color: var(--userType-accent-hover);                             /* Darker accent on hover / Acento más oscuro en hover */
+}
+
+/* ============================================
+ * BACK BUTTON / BOTÓN DE RETROCESO
+ * ============================================ */
+
+.userTypeBackButton {
+  position: absolute;                                               /* Absolute positioning at bottom-left / Posicionamiento absoluto en inferior-izquierda */
+  bottom: 20px;
+  left: var(--userType-spacing-xl);
+  display: flex;                                                    /* Flexbox for icon and text alignment / Flexbox para alineación de icono y texto */
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;                                                 /* Minimum width for comfortable clicking / Ancho mínimo para clic cómodo */
+  gap: 6px;                                                         /* Gap between icon and text / Espacio entre icono y texto */
+  padding: var(--userType-spacing-sm) var(--userType-spacing-md); /* Comfortable padding / Padding cómodo */
+  color: var(--userType-primary);                                  /* Primary color text / Texto de color primario */
+  font-family: var(--userType-font-family);                        /* Modern font stack / Pila de fuentes moderna */
+  font-size: var(--userType-font-size-sm);                         /* Small font size / Tamaño de fuente pequeño */
+  font-weight: 501;                                                 /* Medium font weight / Peso de fuente medio */
+  border-radius: var(--userType-radius-lg);                        /* Rounded corners / Esquinas redondeadas */
+  border: none;                                                     /* No border / Sin borde */
+  cursor: pointer;                                                  /* Pointer cursor for interactivity / Cursor de puntero para interactividad */
+  transition: all var(--userType-transition-normal);               /* Smooth transitions / Transiciones suaves */
+  background: rgba(65, 93, 252, 0.12) !important;                  /* Light primary background / Fondo primario claro */
+  box-shadow: 0 4px 8px rgba(65, 93, 252, 0.12) !important;       /* Subtle shadow / Sombra sutil */
+  transform: translateY(0);                                         /* Normal position / Posición normal */
+  z-index: var(--userType-z-button);                               /* Button layer z-index / Z-index de capa de botón */
+}
+
+/* Back button hover effect / Efecto hover del botón de retroceso */
+.userTypeBackButton:hover:not(:disabled) {
+  background: var(--userType-primary-light-hover);                 /* Darker background on hover / Fondo más oscuro en hover */
+  transform: translateX(-4px);                                      /* Slide left on hover / Deslizar a la izquierda en hover */
+  color: var(--userType-text-primary);                             /* Darker text color / Color de texto más oscuro */
+}
+
+/* Back button focus state for accessibility / Estado de enfoque del botón para accesibilidad */
+.userTypeBackButton:focus-visible {
+  outline: 2px solid var(--userType-primary);                      /* Visible outline for keyboard navigation / Contorno visible para navegación por teclado */
+  outline-offset: 2px;                                              /* Spacing between element and outline / Espaciado entre elemento y contorno */
+  box-shadow: var(--userType-shadow-focus);                        /* Focus ring shadow / Sombra de anillo de enfoque */
+}
+
+/* Back button active state / Estado activo del botón de retroceso */
+.userTypeBackButton:active {
+  transform: translateX(-6px) scale(0.98);                         /* Slightly more movement and scale down / Ligeramente más movimiento y reducción de escala */
+}
+
+/* Disabled button state / Estado de botón deshabilitado */
+.userTypeBackButton:disabled {
+  opacity: 0.6;                                                     /* Reduced opacity for disabled state / Opacidad reducida para estado deshabilitado */
+  cursor: not-allowed;                                              /* Not-allowed cursor / Cursor no permitido */
+}
+
+/* Arrow icon inside button / Icono de flecha dentro del botón */
+.userTypeArrowIcon {
+  width: 20px;                                                      /* Fixed icon size / Tamaño de icono fijo */
+  height: 20px;
+  display: inline-block;                                            /* Inline block for proper alignment / Bloque en línea para alineación adecuada */
+  vertical-align: middle;                                           /* Vertical alignment / Alineación vertical */
+}
+
+/* SVG icon properties / Propiedades de icono SVG */
+.userTypeArrowIcon svg,
+.userTypeArrowIcon [class^="lucide-"],
+.userTypeArrowIcon [class*=" lucide-"] {
+  stroke-width: 2.5;                                               /* SVG stroke thickness (1.5 = thin, 2.5 = medium, 3 = bold) / Grosor de trazo SVG */
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN / DISEÑO RESPONSIVO
+ * ============================================ */
+
+/* Tablet and medium screens / Tabletas y pantallas medianas */
+@media (max-width: 1024px) {
+  .userTypeGrid {
+    grid-template-columns: repeat(2, 1fr);                         /* 2 columns with equal width / 2 columnas con ancho igual */
+    gap: var(--userType-spacing-lg);                               /* Increased gap / Espacio aumentado */
+    max-width: 700px;                                              /* Adjusted max width / Ancho máximo ajustado */
+  }
+}
+
+/* Small tablets and large phones / Tabletas pequeñas y teléfonos grandes */
+@media (max-width: 768px) {
+  .userTypeContainer {
+    padding: var(--userType-spacing-lg);                           /* Reduced padding / Padding reducido */
+  }
+
+  .userTypeBox {
+    padding: var(--userType-spacing-xl);                           /* Reduced padding / Padding reducido */
+    width: 90%;                                                    /* 90% width / Ancho del 90% */
+  }
+
+  .userTypeTitle {
+    font-size: var(--userType-font-size-xl);                       /* Reduced font size / Tamaño de fuente reducido */
+  }
+
+  .userTypeGrid {
+    grid-template-columns: 1fr;                                    /* Single column layout / Diseño de una sola columna */
+    max-width: 400px;                                              /* Reduced max width / Ancho máximo reducido */
+    gap: var(--userType-spacing-ml);                               /* Adjusted gap / Espacio ajustado */
+  }
+
+  .userTypeCard {
+    min-height: 160px;                                             /* Reduced minimum height / Altura mínima reducida */
+  }
+
+  .userTypeBackButton {
+    left: var(--userType-spacing-md);                              /* Adjusted positioning / Posicionamiento ajustado */
+  }
+}
+
+/* Mobile phones / Teléfonos móviles */
+@media (max-width: 480px) {
+  .userTypeContainer {
+    padding: var(--userType-spacing-md);                           /* Further reduced padding / Padding aún más reducido */
+  }
+
+  .userTypeBox {
+    padding: var(--userType-spacing-lg);                           /* Reduced padding for mobile / Padding reducido para móvil */
+  }
+
+  .userTypeTitle {
+    font-size: var(--userType-font-size-lg);                       /* Further reduced font size / Tamaño de fuente aún más reducido */
+  }
+
+  .userTypeSubtitle {
+    font-size: var(--userType-font-size-sm);                       /* Smaller font size / Tamaño de fuente más pequeño */
+  }
+
+  .userTypeBackButton {
+    min-width: 100px;                                              /* Smaller button / Botón más pequeño */
+    padding: 10px var(--userType-spacing-sm);
+    font-size: var(--userType-font-size-xs);
+  }
+
+  .userTypeArrowIcon {
+    width: 16px;                                                   /* Smaller icon / Icono más pequeño */
+    height: 16px;
+  }
+}
+
+/* Extra small mobile devices / Dispositivos móviles extra pequeños */
+@media (max-width: 360px) {
+  .userTypeBox {
+    padding: var(--userType-spacing-md);                           /* Minimal padding / Padding mínimo */
+  }
+
+  .userTypeCard {
+    padding: var(--userType-spacing-md);                           /* Reduced padding / Padding reducido */
+    min-height: 140px;                                             /* Smaller minimum height / Altura mínima más pequeña */
+  }
+
+  .userTypeIcon {
+    width: 36px;                                                   /* Smaller icon container / Contenedor de icono más pequeño */
+    height: 36px;
+    padding: 8px;
+  }
+
+  .userTypeLabel {
+    font-size: var(--userType-font-size-sm);                       /* Smaller label font / Fuente de etiqueta más pequeña */
+  }
+
+  .userTypeDescription {
+    font-size: 0.75rem;                                            /* Smaller description font / Fuente de descripción más pequeña */
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY / ACCESIBILIDAD
+ * ============================================ */
+
+/* Reduce motion for users who prefer it / Reducir movimiento para usuarios que lo prefieren */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;                         /* Disable animations / Deshabilitar animaciones */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;                        /* Instant transitions / Transiciones instantáneas */
+    scroll-behavior: auto !important;                              /* No scrolling animations / Sin animaciones de desplazamiento */
+  }
+}
+
+/* High contrast mode support / Soporte para modo de alto contraste */
+@media (prefers-contrast: high) {
+  /* Enhanced contrast for better visibility / Contraste mejorado para mejor visibilidad */
+  
+  /* Card with visible border / Tarjeta con borde visible */
+  .userTypeBox,
+  .userTypeCard {
+    border: 2px solid var(--userType-text-primary);                /* Visible border / Borde visible */
+  }
+  
+  /* Button with visible border / Botón con borde visible */
+  .userTypeBackButton {
+    border: 2px solid var(--userType-primary);                     /* Visible border / Borde visible */
+  }
+  
+  /* Enhanced text contrast / Contraste de texto mejorado */
+  .userTypeLabel,
+  .userTypeDescription {
+    font-weight: var(--userType-font-weight-semibold);             /* Bolder text / Texto más negrita */
+  }
+}
+
+/* ============================================
+ * SCREEN READER ONLY / SOLO PARA LECTORES DE PANTALLA
+ * Accessible hidden content for screen readers
+ * Contenido oculto accesible para lectores de pantalla
+ * ============================================ */
+.sr-only {
+  position: absolute;                                              /* Absolute positioning / Posicionamiento absoluto */
+  width: 1px;                                                      /* Minimal width / Ancho mínimo */
+  height: 1px;                                                     /* Minimal height / Altura mínima */
+  padding: 0;                                                      /* No padding / Sin relleno */
+  margin: -1px;                                                    /* Negative margin / Margen negativo */
+  overflow: hidden;                                                /* Hide overflow / Ocultar desbordamiento */
+  clip: rect(0, 0, 0, 0);                                          /* Clip content / Recortar contenido */
+  white-space: nowrap;                                             /* No wrap text / No ajustar texto */
+  border-width: 0;                                                 /* No border / Sin borde */
+}
+
+/* ============================================
+ * PRINT STYLES / ESTILOS DE IMPRESIÓN
+ * Hide user type page when printing
+ * Ocultar página de tipo de usuario al imprimir
+ * ============================================ */
+@media print {
+  /* Hide entire container when printing / Ocultar contenedor completo al imprimir */
+  .userTypeContainer {
+    display: none;                                                 /* Hidden for print / Oculto para impresión */
+  }
+}
+
+/* ============================================
+ * HIGH RESOLUTION DISPLAYS / PANTALLAS DE ALTA RESOLUCIÓN
+ * Optimizations for retina/high DPI screens (2x)
+ * Optimizaciones para pantallas retina/alta DPI (2x)
+ * ============================================ */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* === FULL PAGE OPTIMIZATION / OPTIMIZACIÓN DE PÁGINA COMPLETA === */
+  
+  /* Background image optimization / Optimización de imagen de fondo */
+  .userTypeContainer {
+    background-size: cover;                                        /* Ensure full coverage / Asegurar cobertura completa */
+    image-rendering: -webkit-optimize-contrast;                    /* Optimize for webkit / Optimizar para webkit */
+    image-rendering: crisp-edges;                                  /* Crisp edges / Bordes nítidos */
+  }
+  
+  /* Universal font smoothing / Suavizado de fuente universal */
+  * {
+    -webkit-font-smoothing: antialiased;                           /* Smooth fonts on webkit / Suavizar fuentes en webkit */
+    -moz-osx-font-smoothing: grayscale;                            /* Smooth fonts on Firefox macOS / Suavizar fuentes en Firefox macOS */
+    text-rendering: optimizeLegibility;                            /* Optimize text rendering / Optimizar renderizado de texto */
+  }
+  
+  /* Card GPU acceleration / Aceleración GPU de tarjeta */
+  .userTypeBox,
+  .userTypeCard {
+    transform: translateZ(0);                                      /* Force GPU rendering / Forzar renderizado GPU */
+    backface-visibility: hidden;                                   /* Prevent flickering / Prevenir parpadeo */
+    perspective: 1000px;                                           /* Maintain 3D context / Mantener contexto 3D */
+    will-change: transform;                                        /* Optimize transform animations / Optimizar animaciones de transformación */
+  }
+  
+  /* Button high-quality rendering / Renderizado de alta calidad del botón */
+  .userTypeBackButton {
+    transform: translateZ(0);                                      /* Hardware acceleration / Aceleración de hardware */
+    backface-visibility: hidden;                                   /* Hide backface / Ocultar cara posterior */
+    will-change: transform, box-shadow;                            /* Optimize animations / Optimizar animaciones */
+  }
+  
+  /* Icon optimization / Optimización de íconos */
+  .userTypeIcon,
+  .userTypeArrowIcon {
+    transform: translateZ(0);                                      /* GPU acceleration / Aceleración GPU */
+    backface-visibility: hidden;                                   /* Prevent blurriness / Prevenir difuminado */
+  }
+  
+  /* SVG and icon optimization / Optimización de SVG e íconos */
+  svg,
+  .userTypeIcon svg,
+  .userTypeArrowIcon svg,
+  /* Lucide Icons optimization / Optimización de íconos Lucide */
+  [class^="lucide-"],
+  [class*=" lucide-"],
+  /* Heroicons optimization / Optimización de Heroicons */
+  [class^="heroicon-"],
+  [class*=" heroicon-"] {
+    shape-rendering: geometricPrecision;                           /* Precise SVG rendering / Renderizado SVG preciso */
+    transform: translateZ(0);                                      /* Hardware acceleration / Aceleración de hardware */
+    stroke-width: 1.5;                                             /* Optimal stroke for Retina / Trazo óptimo para Retina */
+    vector-effect: non-scaling-stroke;                             /* Maintain stroke width / Mantener ancho de trazo */
+  }
+  
+  /* Border and shadow enhancement / Mejora de bordes y sombras */
+  .userTypeBox,
+  .userTypeCard,
+  .userTypeBackButton {
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1);                   /* Subpixel border / Borde subpíxel */
+  }
+  
+  /* Text selection optimization / Optimización de selección de texto */
+  ::selection {
+    background-color: rgba(65, 93, 252, 0.2);                      /* Selection background / Fondo de selección */
+    text-shadow: none;                                             /* Remove text shadow / Quitar sombra de texto */
+  }
+  
+  ::-moz-selection {
+    background-color: rgba(65, 93, 252, 0.2);                      /* Selection background Firefox / Fondo de selección Firefox */
+    text-shadow: none;                                             /* Remove text shadow / Quitar sombra de texto */
+  }
+}
+
+/* ============================================
+ * ICON LIBRARIES OPTIMIZATION / OPTIMIZACIÓN DE LIBRERÍAS DE ÍCONOS
+ * Specific optimizations for Lucide, Heroicons and other icon libraries
+ * Optimizaciones específicas para Lucide, Heroicons y otras librerías de íconos
+ * ============================================ */
+
+/* Lucide Icons universal optimization / Optimización universal de Lucide Icons */
+[class^="lucide-"],
+[class*=" lucide-"],
+.lucide {
+  display: inline-block;                                           /* Inline block display / Visualización en bloque en línea */
+  vertical-align: middle;                                          /* Vertical alignment / Alineación vertical */
+  shape-rendering: geometricPrecision;                             /* Precise rendering / Renderizado preciso */
+  stroke-linecap: round;                                           /* Rounded line caps / Extremos de línea redondeados */
+  stroke-linejoin: round;                                          /* Rounded line joins / Uniones de línea redondeadas */
+  fill: none;                                                      /* No fill / Sin relleno */
+  width: 1em;                                                      /* Relative to font size / Relativo al tamaño de fuente */
+  height: 1em;                                                     /* Relative to font size / Relativo al tamaño de fuente */
+}
+
+/* Heroicons universal optimization / Optimización universal de Heroicons */
+[class^="heroicon-"],
+[class*=" heroicon-"],
+.heroicon {
+  display: inline-block;                                           /* Inline block display / Visualización en bloque en línea */
+  vertical-align: middle;                                          /* Vertical alignment / Alineación vertical */
+  shape-rendering: geometricPrecision;                             /* Precise rendering / Renderizado preciso */
+  width: 1em;                                                      /* Relative to font size / Relativo al tamaño de fuente */
+  height: 1em;                                                     /* Relative to font size / Relativo al tamaño de fuente */
+}
+
+/* Icon hover state / Estado hover de íconos */
+.userTypeCard:hover [class^="lucide-"],
+.userTypeCard:hover [class*=" lucide-"],
+.userTypeCard:hover [class^="heroicon-"],
+.userTypeCard:hover [class*=" heroicon-"],
+.userTypeBackButton:hover [class^="lucide-"],
+.userTypeBackButton:hover [class*=" lucide-"],
+.userTypeBackButton:hover [class^="heroicon-"],
+.userTypeBackButton:hover [class*=" heroicon-"] {
+  transform: scale(1.05) translateZ(0);                            /* Subtle scale on hover / Escala sutil en hover */
+  transition: transform var(--userType-transition-fast);           /* Smooth transition / Transición suave */
+}
+
+/* Icon in user type icon container / Íconos en contenedor de icono de tipo de usuario */
+.userTypeIcon [class^="lucide-"],
+.userTypeIcon [class*=" lucide-"],
+.userTypeIcon [class^="heroicon-"],
+.userTypeIcon [class*=" heroicon-"] {
+  width: 24px;                                                     /* Fixed icon size / Tamaño de ícono fijo */
+  height: 24px;                                                    /* Fixed icon size / Tamaño de ícono fijo */
+  flex-shrink: 0;                                                  /* Prevent shrinking / Prevenir encogimiento */
+}
+
+/* Icon in back button / Íconos en botón de retroceso */
+.userTypeBackButton [class^="lucide-"],
+.userTypeBackButton [class*=" lucide-"],
+.userTypeBackButton [class^="heroicon-"],
+.userTypeBackButton [class*=" heroicon-"] {
+  width: 20px;                                                     /* Fixed icon size / Tamaño de ícono fijo */
+  height: 20px;                                                    /* Fixed icon size / Tamaño de ícono fijo */
+  stroke-width: 2.5;                                               /* SVG stroke thickness / Grosor de trazo SVG */
+}
+
+/* ============================================
+ * ULTRA HIGH RESOLUTION (4K+) / ULTRA ALTA RESOLUCIÓN (4K+)
+ * Additional optimizations for 4K and 8K displays (3x)
+ * Optimizaciones adicionales para pantallas 4K y 8K (3x)
+ * ============================================ */
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 288dpi) {
+  /* Enhanced sharpness for 4K+ displays / Nitidez mejorada para pantallas 4K+ */
+  
+  /* Background ultra-quality / Ultra-calidad de fondo */
+  .userTypeContainer {
+    image-rendering: -webkit-optimize-contrast;                    /* Maximum quality / Calidad máxima */
+    background-size: 100% auto;                                    /* Prevent scaling artifacts / Prevenir artefactos de escala */
+  }
+  
+  /* Text ultra-clarity / Ultra-claridad de texto */
+  .userTypeTitle,
+  .userTypeSubtitle,
+  .userTypeLabel,
+  .userTypeDescription,
+  .userTypeBackButton {
+    text-rendering: geometricPrecision;                            /* Geometric precision / Precisión geométrica */
+    -webkit-font-smoothing: subpixel-antialiased;                  /* Subpixel rendering / Renderizado subpíxel */
+  }
+  
+  /* Border refinement / Refinamiento de bordes */
+  .userTypeBox,
+  .userTypeCard {
+    outline: 0.5px solid rgba(0, 0, 0, 0.05);                      /* Ultra-fine border / Borde ultra-fino */
+    outline-offset: -0.5px;                                        /* Inset outline / Contorno interior */
+  }
+  
+  /* Icon libraries ultra-sharpness / Ultra-nitidez de librerías de íconos */
+  [class^="lucide-"],
+  [class*=" lucide-"],
+  [class^="heroicon-"],
+  [class*=" heroicon-"],
+  .lucide,
+  .heroicon {
+    shape-rendering: geometricPrecision;                           /* Maximum precision / Máxima precisión */
+    image-rendering: -webkit-optimize-contrast;                    /* Ultra quality / Ultra calidad */
+    stroke-width: 1.5;                                             /* Optimal stroke for 4K / Trazo óptimo para 4K */
+    transform: translateZ(0) scale(1);                             /* Perfect scaling / Escalado perfecto */
+  }
+}
+
+/* ============================================
+ * END OF FILE / FIN DEL ARCHIVO
+ * ============================================ */
