@@ -1,0 +1,302 @@
+/**
+ * Custom Hook: useLoginForm
+ * 
+ * Maneja toda la lógica del formulario de login de manera reutilizable
+ * 
+ * Características:
+ * - ✅ Validación en tiempo real
+ * - ✅ Manejo de estados (loading, errors, touched)
+ * - ✅ Type-safe
+ * - ✅ Testeable
+ * - ✅ Reutilizable
+ */
+
+import { useState, useCallback, useMemo } from 'react';
+
+// ============================================
+// TYPES
+// ============================================
+
+export interface LoginFormData {
+  documento: string;
+  password: string;
+}
+
+export interface FormErrors {
+  documento?: string;
+  password?: string;
+  general?: string;
+}
+
+interface UseLoginFormReturn {
+  // Estado del formulario
+  formData: LoginFormData;
+  errors: FormErrors;
+  touched: Record<keyof LoginFormData, boolean>;
+  isLoading: boolean;
+  
+  // Estado computado
+  isFormValid: boolean;
+  hasErrors: boolean;
+  
+  // Handlers
+  handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  handleBlur: (fieldName: keyof LoginFormData) => void;
+  setIsLoading: (loading: boolean) => void;
+  setErrors: (errors: FormErrors) => void;
+  resetForm: () => void;
+  
+  // Validación
+  validateField: (fieldName: keyof LoginFormData, value: string) => string | undefined;
+  validateForm: () => FormErrors;
+}
+
+// ============================================
+// VALIDATION RULES
+// ============================================
+
+const VALIDATION_RULES = {
+  documento: {
+    minLength: 6,
+    maxLength: 15,
+    pattern: /^[0-9]+$/,
+    message: 'Solo números (6-15 dígitos)',
+  },
+  password: {
+    minLength: 8,
+    message: 'Mínimo 8 caracteres',
+  },
+} as const;
+
+const ERROR_MESSAGES = {
+  REQUIRED_FIELD: 'Este campo es obligatorio',
+} as const;
+
+// ============================================
+// VALIDATION FUNCTIONS
+// ============================================
+
+const validateDocumento = (documento: string): string | undefined => {
+  if (!documento.trim()) {
+    return ERROR_MESSAGES.REQUIRED_FIELD;
+  }
+
+  const { minLength, maxLength, pattern, message } = VALIDATION_RULES.documento;
+
+  if (documento.length < minLength || documento.length > maxLength) {
+    return message;
+  }
+
+  if (!pattern.test(documento)) {
+    return message;
+  }
+
+  return undefined;
+};
+
+const validatePassword = (password: string): string | undefined => {
+  if (!password) {
+    return ERROR_MESSAGES.REQUIRED_FIELD;
+  }
+
+  const { minLength, message } = VALIDATION_RULES.password;
+
+  if (password.length < minLength) {
+    return message;
+  }
+
+  return undefined;
+};
+
+// ============================================
+// HOOK
+// ============================================
+
+/**
+ * Hook personalizado para manejar el formulario de login
+ * 
+ * @param initialData - Datos iniciales del formulario (opcional)
+ * @returns Objeto con estado y métodos del formulario
+ * 
+ * @example
+ * ```tsx
+ * const {
+ *   formData,
+ *   errors,
+ *   isFormValid,
+ *   handleInputChange,
+ *   handleBlur
+ * } = useLoginForm();
+ * ```
+ */
+export const useLoginForm = (
+  initialData: LoginFormData = { documento: '', password: '' }
+): UseLoginFormReturn => {
+  // ============================================
+  // STATE
+  // ============================================
+  
+  const [formData, setFormData] = useState<LoginFormData>(initialData);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [touched, setTouched] = useState<Record<keyof LoginFormData, boolean>>({
+    documento: false,
+    password: false,
+  });
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  // ============================================
+  // COMPUTED VALUES
+  // ============================================
+
+  const hasErrors = useMemo(() => {
+    return Object.keys(errors).length > 0;
+  }, [errors]);
+
+  const isFormValid = useMemo(() => {
+    return (
+      formData.documento.trim() !== '' &&
+      formData.password !== '' &&
+      !hasErrors
+    );
+  }, [formData, hasErrors]);
+
+  // ============================================
+  // VALIDATION METHODS
+  // ============================================
+
+  /**
+   * Valida un campo específico
+   */
+  const validateField = useCallback(
+    (fieldName: keyof LoginFormData, value: string): string | undefined => {
+      if (fieldName === 'documento') {
+        return validateDocumento(value);
+      }
+      if (fieldName === 'password') {
+        return validatePassword(value);
+      }
+      return undefined;
+    },
+    []
+  );
+
+  /**
+   * Valida todo el formulario
+   */
+  const validateFormComplete = useCallback((): FormErrors => {
+    const validationErrors: FormErrors = {};
+
+    const documentoError = validateDocumento(formData.documento);
+    if (documentoError) {
+      validationErrors.documento = documentoError;
+    }
+
+    const passwordError = validatePassword(formData.password);
+    if (passwordError) {
+      validationErrors.password = passwordError;
+    }
+
+    return validationErrors;
+  }, [formData]);
+
+  // ============================================
+  // HANDLERS
+  // ============================================
+
+  /**
+   * Maneja el cambio en los campos del formulario
+   */
+  const handleInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>): void => {
+      const { name, value } = e.target;
+
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+
+      // Validar solo si el campo ha sido tocado
+      if (touched[name as keyof LoginFormData]) {
+        const error = validateField(name as keyof LoginFormData, value);
+        
+        setErrors((prev) => {
+          const newErrors = { ...prev };
+          if (error) {
+            newErrors[name as keyof FormErrors] = error;
+          } else {
+            delete newErrors[name as keyof FormErrors];
+          }
+          return newErrors;
+        });
+      }
+    },
+    [touched, validateField]
+  );
+
+  /**
+   * Marca un campo como tocado y valida
+   */
+  const handleBlur = useCallback(
+    (fieldName: keyof LoginFormData): void => {
+      setTouched((prev) => ({
+        ...prev,
+        [fieldName]: true,
+      }));
+
+      const error = validateField(fieldName, formData[fieldName]);
+      
+      setErrors((prev) => {
+        const newErrors = { ...prev };
+        if (error) {
+          newErrors[fieldName] = error;
+        } else {
+          delete newErrors[fieldName];
+        }
+        return newErrors;
+      });
+    },
+    [formData, validateField]
+  );
+
+  /**
+   * Resetea el formulario al estado inicial
+   */
+  const resetForm = useCallback((): void => {
+    setFormData(initialData);
+    setErrors({});
+    setTouched({
+      documento: false,
+      password: false,
+    });
+    setIsLoading(false);
+  }, [initialData]);
+
+  // ============================================
+  // RETURN
+  // ============================================
+
+  return {
+    // Estado
+    formData,
+    errors,
+    touched,
+    isLoading,
+    
+    // Computado
+    isFormValid,
+    hasErrors,
+    
+    // Handlers
+    handleInputChange,
+    handleBlur,
+    setIsLoading,
+    setErrors,
+    resetForm,
+    
+    // Validación
+    validateField,
+    validateForm: validateFormComplete,
+  };
+};
+
+export default useLoginForm;
