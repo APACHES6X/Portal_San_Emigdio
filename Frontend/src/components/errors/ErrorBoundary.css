@@ -1,0 +1,274 @@
+/**
+ * ============================================
+ * ERROR BOUNDARY - STYLES
+ * Portal CEA San Emigdio
+ * ============================================
+ * 
+ * Estilos para el componente ErrorBoundary
+ * Metodología camelCase, variables CSS, responsive
+ */
+
+/* ============================================
+ * DESIGN TOKENS
+ * ============================================ */
+
+:root {
+  /* Error colors / Colores de error */
+  --error-boundary-danger: #dc2626;
+  --error-boundary-danger-light: #fee2e2;
+  --error-boundary-danger-dark: #991b1b;
+  
+  /* Neutral colors / Colores neutrales */
+  --error-boundary-bg: #ffffff;
+  --error-boundary-text-primary: #1f2937;
+  --error-boundary-text-secondary: #6b7280;
+  --error-boundary-border: #e5e7eb;
+  
+  /* Spacing / Espaciado */
+  --error-boundary-spacing-sm: 0.5rem;
+  --error-boundary-spacing-md: 1rem;
+  --error-boundary-spacing-lg: 1.5rem;
+  --error-boundary-spacing-xl: 2rem;
+  
+  /* Typography / Tipografía */
+  --error-boundary-font-family: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --error-boundary-font-size-sm: 0.875rem;
+  --error-boundary-font-size-base: 1rem;
+  --error-boundary-font-size-lg: 1.125rem;
+  --error-boundary-font-size-xl: 1.5rem;
+  
+  /* Shadows / Sombras */
+  --error-boundary-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  
+  /* Transitions / Transiciones */
+  --error-boundary-transition: 0.2s ease;
+}
+
+/* ============================================
+ * CONTAINER
+ * ============================================ */
+
+.errorBoundaryContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--error-boundary-spacing-xl);
+  background: linear-gradient(135deg, #fef3c7 0%, #fca5a5 100%);
+  font-family: var(--error-boundary-font-family);
+}
+
+/* ============================================
+ * CARD
+ * ============================================ */
+
+.errorBoundaryCard {
+  background: var(--error-boundary-bg);
+  border-radius: 16px;
+  padding: var(--error-boundary-spacing-xl);
+  max-width: 600px;
+  width: 100%;
+  box-shadow: var(--error-boundary-shadow);
+  text-align: center;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+ * ICON
+ * ============================================ */
+
+.errorBoundaryIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--error-boundary-spacing-lg);
+  background: var(--error-boundary-danger-light);
+  border-radius: 50%;
+  color: var(--error-boundary-danger);
+}
+
+/* ============================================
+ * TEXT
+ * ============================================ */
+
+.errorBoundaryTitle {
+  font-size: var(--error-boundary-font-size-xl);
+  font-weight: 600;
+  color: var(--error-boundary-text-primary);
+  margin-bottom: var(--error-boundary-spacing-md);
+  line-height: 1.3;
+}
+
+.errorBoundaryMessage {
+  font-size: var(--error-boundary-font-size-base);
+  color: var(--error-boundary-text-secondary);
+  margin-bottom: var(--error-boundary-spacing-xl);
+  line-height: 1.5;
+}
+
+/* ============================================
+ * DETAILS (Development only)
+ * ============================================ */
+
+.errorBoundaryDetails {
+  margin: var(--error-boundary-spacing-lg) 0;
+  padding: var(--error-boundary-spacing-md);
+  background: #f9fafb;
+  border: 1px solid var(--error-boundary-border);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.errorBoundarySummary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--error-boundary-text-primary);
+  margin-bottom: var(--error-boundary-spacing-sm);
+  user-select: none;
+}
+
+.errorBoundarySummary:hover {
+  color: var(--error-boundary-danger);
+}
+
+.errorBoundaryPre {
+  margin-top: var(--error-boundary-spacing-sm);
+  padding: var(--error-boundary-spacing-md);
+  background: #1f2937;
+  color: #f9fafb;
+  border-radius: 4px;
+  font-size: var(--error-boundary-font-size-sm);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ============================================
+ * ACTIONS
+ * ============================================ */
+
+.errorBoundaryActions {
+  display: flex;
+  gap: var(--error-boundary-spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.errorBoundaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--error-boundary-spacing-sm);
+  padding: 0.75rem 1.5rem;
+  font-size: var(--error-boundary-font-size-base);
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--error-boundary-transition);
+  font-family: var(--error-boundary-font-family);
+}
+
+.errorBoundaryButtonPrimary {
+  background: var(--error-boundary-danger);
+  color: white;
+}
+
+.errorBoundaryButtonPrimary:hover {
+  background: var(--error-boundary-danger-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.errorBoundaryButtonSecondary {
+  background: #f3f4f6;
+  color: var(--error-boundary-text-primary);
+}
+
+.errorBoundaryButtonSecondary:hover {
+  background: #e5e7eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.errorBoundaryButton:active {
+  transform: translateY(0);
+}
+
+.errorBoundaryButton:focus-visible {
+  outline: 2px solid var(--error-boundary-danger);
+  outline-offset: 2px;
+}
+
+/* ============================================
+ * RESPONSIVE
+ * ============================================ */
+
+@media (max-width: 640px) {
+  .errorBoundaryContainer {
+    padding: var(--error-boundary-spacing-md);
+  }
+
+  .errorBoundaryCard {
+    padding: var(--error-boundary-spacing-lg);
+  }
+
+  .errorBoundaryIcon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .errorBoundaryIcon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .errorBoundaryTitle {
+    font-size: var(--error-boundary-font-size-lg);
+  }
+
+  .errorBoundaryActions {
+    flex-direction: column;
+  }
+
+  .errorBoundaryButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY
+ * ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .errorBoundaryCard {
+    animation: none;
+  }
+
+  .errorBoundaryButton {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .errorBoundaryCard {
+    border: 2px solid var(--error-boundary-text-primary);
+  }
+
+  .errorBoundaryButton {
+    border: 2px solid currentColor;
+  }
+}
