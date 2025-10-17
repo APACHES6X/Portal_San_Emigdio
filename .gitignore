@@ -1,0 +1,300 @@
+# ============================================
+# PORTAL CEA SAN EMIGDIO - GITIGNORE
+# Universidad del Valle
+# ============================================
+
+# ============================================
+# ARCHIVOS SENSIBLES Y CONFIGURACIÓN
+# ⚠️ NUNCA SUBIR ESTOS ARCHIVOS A GITHUB
+# ============================================
+
+# Variables de entorno (contienen contraseñas y secrets)
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env*.local
+
+# Archivos de configuración con datos sensibles
+config.json
+secrets.json
+credentials.json
+*.pem
+*.key
+*.cert
+
+# ============================================
+# NODE.JS Y NPM
+# ============================================
+
+# Dependencias
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Package locks (opcional: algunos equipos los incluyen)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ============================================
+# FRONTEND (VITE + REACT)
+# ============================================
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+.vite/
+*.local
+
+# Cache
+.cache/
+.parcel-cache/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Storybook
+storybook-static/
+
+# ============================================
+# BACKEND (NODE.JS + EXPRESS)
+# ============================================
+
+# Compiled JavaScript from TypeScript
+Backend/dist/
+Backend/build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+lerna-debug.log*
+pino-pretty.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# BASE DE DATOS
+# ============================================
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps
+*.sql.gz
+database-backup/
+backups/
+
+# PostgreSQL
+*.dump
+pg_log/
+
+# ============================================
+# EDITORES E IDEs
+# ============================================
+
+# Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.vscode/settings.json
+.history/
+*.code-workspace
+
+# JetBrains (WebStorm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ============================================
+# SISTEMAS OPERATIVOS
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================
+# TEMPORAL Y CACHE
+# ============================================
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# Cache directories
+.cache/
+.npm/
+.eslintcache
+.stylelintcache
+.node_repl_history
+
+# ============================================
+# TESTING Y DEBUGGING
+# ============================================
+
+# Test coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Debug logs
+debug.log
+error.log
+
+# ============================================
+# ASSETS Y MEDIOS GRANDES
+# ============================================
+
+# No subir archivos grandes
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.psd
+*.ai
+
+# Excepto los logos y assets necesarios
+!Frontend/public/**/*.png
+!Frontend/public/**/*.jpg
+!Frontend/public/**/*.svg
+!Frontend/src/assets/**/*.png
+!Frontend/src/assets/**/*.jpg
+
+# ============================================
+# DOCKER (SI SE USA)
+# ============================================
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# ============================================
+# CI/CD
+# ============================================
+
+# GitHub Actions
+.github/workflows/*.local.yml
+
+# ============================================
+# OTROS
+# ============================================
+
+# Sass
+.sass-cache/
+*.css.map
+*.sass.map
+*.scss.map
+
+# Next.js (por si migran)
+.next/
+
+# Nuxt.js (por si migran)
+.nuxt/
+
+# Serverless
+.serverless/
+
+# AWS
+.aws/
+
+# ============================================
+# ARCHIVOS PERSONALES DEL EQUIPO
+# ============================================
+
+# Notas personales
+notas-personales/
+mis-pruebas/
+sandbox/
+playground/
+
+# Archivos de trabajo temporal
+WIP/
+TODO.md
+PERSONAL-NOTES.md
+
+# ============================================
+# IMPORTANTE - LEER
+# ============================================
+# 
+# Este archivo .gitignore protege:
+# 1. Contraseñas y secretos (.env)
+# 2. Dependencias (node_modules)
+# 3. Archivos compilados (dist/)
+# 4. Archivos personales del sistema
+# 
+# NUNCA ELIMINAR ESTAS LÍNEAS:
+# - .env
+# - node_modules/
+# - *.log
+# 
+# Si necesitas incluir un archivo ignorado:
+# git add -f archivo.ext
+# 
+# ============================================
+
+# ============================================
+# FIN DE ARCHIVO
+# ============================================
