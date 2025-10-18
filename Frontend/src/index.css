@@ -1,16 +1,140 @@
 /* ============================================
  * PORTAL CEA SAN EMIGDIO - GLOBAL STYLES
- * Fondo glass unificado para toda la aplicación
+ * Sistema de diseño unificado basado en el sistema de auth
  * ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root{
-  --glass-bg: rgba(255,255,255,0.06);
-  --glass-border: rgba(255,255,255,0.12);
+/* ============================================
+ * DESIGN TOKENS GLOBALES - Sistema de Auth
+ * Tokens de diseño unificados para toda la aplicación
+ * ============================================ */
+
+:root {
+  /* === PRIMARY COLORS / COLORES PRINCIPALES === */
+  --app-primary: #415dfc;
+  --app-primary-hover: #2440db;
+  --app-primary-light: rgba(65, 93, 252, 0.08);
+  --app-primary-focus: rgba(65, 93, 252, 0.12);
+  
+  /* === STATE COLORS / COLORES DE ESTADO === */
+  --app-success: #10b981;
+  --app-error: #ef4444;
+  --app-error-bg: #ffebee;
+  --app-warning: #f59e0b;
+  --app-info: #3b82f6;
+  
+  /* === TEXT COLORS / COLORES DE TEXTO === */
+  --app-text-primary: #1a1f36;
+  --app-text-secondary: #5f6368;
+  --app-text-tertiary: #9ca3af;
+  --app-text-dark: #202124;
+  --app-text-title: #1a1f36;
+  --app-text-link: #1a73e8;
+  --app-text-link-hover: #1557b0;
+  
+  /* === BACKGROUND COLORS / COLORES DE FONDO === */
+  --app-bg-white: #ffffff;
+  --app-bg-disabled: #f5f5f5;
+  --app-bg-secondary: #f8fafc;
+  --app-bg-tertiary: rgba(255, 255, 255, 0.98);
+  --app-bg-box: linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.96));
+  --app-bg-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  --app-bg-accent: linear-gradient(90deg, #415dfc, #2440db);
+  
+  /* === BORDER COLORS / COLORES DE BORDE === */
+  --app-border-primary: #dadce0;
+  --app-border-secondary: #e5e7eb;
+  --app-border-focus: #415dfc;
+  --app-border-error: #d32f2f;
+  
+  /* === SPACING SCALE / ESCALA DE ESPACIADO === */
+  --app-spacing-xs: 0.25rem;
+  --app-spacing-sm: 0.5rem;
+  --app-spacing-md: 1rem;
+  --app-spacing-lg: 1.5rem;
+  --app-spacing-xl: 2rem;
+  --app-spacing-2xl: 3rem;
+  --app-spacing-3xl: 4rem;
+  
+  /* === TYPOGRAPHY / TIPOGRAFÍA === */
+  /* --app-font-family: 'Google Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; Por si la letyra de abajo lo les gusta*/ 
+  --app-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --app-font-size-xs: 0.75rem;
+  --app-font-size-sm: 0.875rem;
+  --app-font-size-base: 1rem;
+  --app-font-size-lg: 1.125rem;
+  --app-font-size-xl: 1.25rem;
+  --app-font-size-2xl: 1.5rem;
+  --app-font-size-3xl: 1.875rem;
+  --app-font-size-4xl: 2.25rem;
+  
+  --app-font-weight-normal: 400;
+  --app-font-weight-medium: 500;
+  --app-font-weight-semibold: 501;
+  --app-font-weight-bold: 600;
+  --app-font-weight-extrabold: 700;
+  
+  --app-line-height-tight: 1.25;
+  --app-line-height-base: 1.5;
+  --app-line-height-relaxed: 1.75;
+  
+  --app-letter-spacing-tight: -0.5px;
+  --app-letter-spacing-base: -0.3px;
+  --app-letter-spacing-wide: 0.01em;
+  
+  /* === BORDER RADIUS / RADIO DE BORDE === */
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+  --app-radius-xl: 20px;
+  --app-radius-2xl: 24px;
+  --app-radius-3xl: 30px;
+  --app-radius-full: 50%;
+  
+  /* === BORDER WIDTH / ANCHO DE BORDE === */
+  --app-border-thin: 1px;
+  --app-border-base: 1.5px;
+  --app-border-thick: 2px;
+  
+  /* === TRANSITIONS / TRANSICIONES === */
+  --app-transition-fast: 0.15s ease-in-out;
+  --app-transition-base: 0.2s ease;
+  --app-transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --app-transition-slower: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --app-ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --app-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --app-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  
+  /* === SHADOWS / SOMBRAS === */
+  --app-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --app-shadow-base: 0 4px 8px rgba(65, 93, 252, 0.08);
+  --app-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --app-shadow-lg: 0 8px 20px rgba(121, 114, 255, 0.36);
+  --app-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+  --app-shadow-card: 0 16px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --app-shadow-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.95);
+  --app-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  --app-shadow-focus: 0 0 0 3px rgba(65, 93, 252, 0.15);
+  
+  --app-blur-sm: 12px;
+  --app-blur-base: 12px;
+  --app-blur-md: 16px;
+  --app-blur-lg: 24px;
+  
+  /* === Z-INDEX / ÍNDICE Z === */
+  --app-z-base: 1;
+  --app-z-overlay: 2;
+  --app-z-modal: 10;
+  --app-z-tooltip: 20;
+  --app-z-header: 10;
+  --app-z-dropdown: 100;
+  --app-z-skiplink: 1700;
 }
 
 @layer base {
@@ -21,6 +145,20 @@
     height: 100%;
     margin: 0;
     padding: 0;
+    font-family: var(--app-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  /* Prevenir scroll restoration del navegador */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Asegurar que la página siempre inicie en el top */
+  body {
+    scroll-behavior: smooth;
   }
   
   /* ============================================
@@ -29,7 +167,7 @@
    * ============================================ */
   body {
     @apply antialiased text-slate-900;
-    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: var(--app-text-primary);
     
     /* Fondo glass unificado para toda la app */
     background-image: url('./assets/images/Parque_San_Emigdio.jpg');
@@ -51,18 +189,212 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    z-index: -1;
+    background: var(--app-bg-overlay);
+    backdrop-filter: blur(var(--app-blur-base));
+    -webkit-backdrop-filter: blur(var(--app-blur-base));
+    z-index: var(--app-z-base);
     pointer-events: none;
   }
   
-  h1 { @apply text-4xl md:text-5xl font-extrabold leading-tight; }
+  /* Asegurar que el contenido esté por encima del blur */
+  body > * {
+    position: relative;
+    z-index: var(--app-z-overlay);
+  }
+  
+  /* ============================================
+   * TYPOGRAPHY GLOBAL - Tipografía global
+   * ============================================ */
+  h1 { 
+    @apply text-4xl md:text-5xl font-extrabold leading-tight;
+    color: var(--app-text-primary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-bold);
+    letter-spacing: var(--app-letter-spacing-tight);
+    line-height: var(--app-line-height-tight);
+  }
+  
+  h2 {
+    color: var(--app-text-primary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-semibold);
+    letter-spacing: var(--app-letter-spacing-tight);
+    line-height: var(--app-line-height-tight);
+  }
+  
+  h3 {
+    color: var(--app-text-primary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-medium);
+    letter-spacing: var(--app-letter-spacing-base);
+    line-height: var(--app-line-height-base);
+  }
+  
+  p {
+    color: var(--app-text-secondary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-normal);
+    line-height: var(--app-line-height-base);
+  }
+  
+  a {
+    color: var(--app-text-link);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-medium);
+    text-decoration: none;
+    transition: color var(--app-transition-base);
+  }
+  
+  a:hover {
+    color: var(--app-text-link-hover);
+  }
 }
 
 @layer utilities {
   .min-h-screen { min-height: 100vh; }
+  
+  /* ============================================
+   * UTILITY CLASSES - Clases de utilidad
+   * ============================================ */
+  .app-glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--app-radius-3xl);
+    box-shadow: var(--app-shadow-card), var(--app-shadow-inset), var(--app-shadow-border);
+    transform: translateZ(0);
+    transition: transform var(--app-transition-slow);
+    position: relative;
+    z-index: var(--app-z-overlay);
+  }
+  
+  .app-glass-card:hover {
+    transform: scale(1.001);
+  }
+  
+  .app-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0.75rem var(--app-spacing-md);
+    color: var(--app-primary);
+    font-family: var(--app-font-family);
+    font-size: var(--app-font-size-sm);
+    font-weight: var(--app-font-weight-semibold);
+    border-radius: var(--app-radius-lg);
+    border: none;
+    cursor: pointer;
+    transition: all var(--app-transition-base);
+    background: var(--app-primary-focus);
+    box-shadow: var(--app-shadow-base);
+    transform: translateX(0);
+    position: relative;
+    text-decoration: none;
+  }
+  
+  .app-primary-button:hover:not(:disabled) {
+    background: var(--app-primary-focus);
+    transform: translateX(4px);
+    box-shadow: 0 6px 12px rgba(65, 93, 252, 0.12);
+    color: #212529;
+  }
+  
+  .app-primary-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  
+  .app-primary-button:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
+  }
+  
+  .app-input-field {
+    width: 100%;
+    height: 54px;
+    padding: 13px 15px;
+    font-size: var(--app-font-size-base);
+    color: var(--app-text-primary);
+    background-color: var(--app-bg-white);
+    border: var(--app-border-base) solid var(--app-border-primary);
+    border-radius: var(--app-radius-lg);
+    outline: none;
+    transition: all var(--app-transition-base);
+    font-family: var(--app-font-family);
+  }
+  
+  .app-input-field:focus {
+    border-color: var(--app-border-focus);
+    background-color: var(--app-bg-white);
+    box-shadow: 0 0 0 1px var(--app-border-focus);
+  }
+  
+  .app-input-field.error {
+    border-color: var(--app-border-error);
+    box-shadow: 0 0 0 1px var(--app-border-error);
+    background-color: var(--app-error-bg);
+  }
+  
+  .app-title-with-accent::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--app-bg-accent);
+    margin: var(--app-spacing-sm) auto 0;
+    border-radius: var(--app-radius-sm);
+    opacity: 0.9;
+  }
+
+  /* ============================================
+   * HERO BUTTONS - Botones hero mejorados
+   * ============================================ */
+  .hero-button-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-button-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  .hero-button-glow:hover::before {
+    left: 100%;
+  }
+
+  /* Efecto de partículas para botones hero */
+  .hero-button-particles {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-button-particles::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+  }
+
+  .hero-button-particles:hover::after {
+    width: 300px;
+    height: 300px;
+  }
 }
 
 @layer components {
@@ -71,10 +403,78 @@
    * Componente opcional para tarjetas/cards
    * ============================================ */
   .glass-card {
-    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-    border: 1px solid rgba(255,255,255,0.12);
-    backdrop-filter: blur(10px) saturate(120%);
-    -webkit-backdrop-filter: blur(10px) saturate(120%);
-    border-radius: 1rem;
+    background: var(--app-bg-box);
+    border: 1px solid var(--app-border-primary);
+    backdrop-filter: blur(var(--app-blur-base)) saturate(120%);
+    -webkit-backdrop-filter: blur(var(--app-blur-base)) saturate(120%);
+    border-radius: var(--app-radius-2xl);
+    box-shadow: var(--app-shadow-card);
+  }
+  
+  /* ============================================
+   * ANIMATIONS - Animaciones globales
+   * ============================================ */
+  .app-card-entrance {
+    animation: appCardEntrance var(--app-transition-slower);
+  }
+  
+  @keyframes appCardEntrance {
+    from { 
+      transform: translateY(12px) scale(0.995);
+      opacity: 0;
+    }
+    to { 
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+  
+  /* ============================================
+   * RESPONSIVE DESIGN - Diseño responsivo
+   * ============================================ */
+  @media (min-width: 480px) {
+    .app-glass-card {
+      padding: var(--app-spacing-lg);
+    }
+  }
+  
+  @media (min-width: 640px) {
+    .app-glass-card {
+      padding: var(--app-spacing-3xl) var(--app-spacing-2xl);
+      border-radius: var(--app-radius-2xl);
+    }
+  }
+  
+  @media (min-width: 768px) {
+    body {
+      background-attachment: fixed;
+    }
+  }
+  
+  /* ============================================
+   * ACCESSIBILITY - Accesibilidad
+   * ============================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  @media (prefers-contrast: high) {
+    .app-glass-card {
+      border: 2px solid var(--app-text-primary);
+    }
+    
+    .app-primary-button {
+      border: 2px solid var(--app-primary);
+    }
+    
+    .app-input-field {
+      border-width: var(--app-border-thick);
+    }
   }
 }

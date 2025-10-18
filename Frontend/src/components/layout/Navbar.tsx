@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { User, ChevronDown } from 'lucide-react';
+import Logo from '../../assets/images/Logo_San_Emigdio.png';
 
 /* ---------- Types ---------- */
 type NavLinkDef = { 
@@ -117,18 +118,19 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
     <header
       role="navigation"
       aria-label="Main navigation"
-      className="w-full h-[70px] bg-white border-b border-gray-200 shadow-sm flex items-center justify-center transition-all duration-300 ease-in-out"
+      className="w-full h-[70px] bg-bg-white/95 backdrop-blur-app-base border-b border-border-primary shadow-app-sm flex items-center justify-center transition-all duration-app-base ease-app-ease-out sticky top-0 z-app-header"
     >
       <div className="w-full max-w-[1200px] px-5 flex items-center justify-between">
         {/* Left - Logo */}
-        <div className="flex items-center gap-3.5">
-          <div
-            className="w-10 h-10 rounded-full bg-[#2E7D32] flex items-center justify-center text-white font-bold text-sm"
-            aria-hidden="true"
-          >
-            PS
-          </div>
-          <span className="text-xl font-semibold text-gray-800">
+        <div className="flex items-center gap-app-md">
+          <img
+            src={Logo}
+            alt="Logo Parque San Emigdio"
+            className="w-16 h-16 object-contain filter drop-shadow-sm transition-transform duration-app-base hover:scale-105"
+            width={48}
+            height={48}
+          />
+          <span className="text-app-xl font-app-semibold text-text-primary font-app">
             Parque San Emigdio
           </span>
         </div>
@@ -137,7 +139,7 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
         <nav
           role="menubar"
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6"
+          className="hidden md:flex items-center gap-app-lg"
         >
           {LINKS.map((link) => {
             const isActive = link.to ? pathname === link.to : link.submenu?.some(sub => pathname === sub.to);
@@ -155,39 +157,37 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                     aria-expanded={openDropdown === link.name}
                     onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
                     className={`
-                      relative px-1.5 py-2 font-medium text-base tracking-wide
-                      transition-all duration-250 ease-in-out flex items-center gap-1
-                      hover:text-[#2E7D32] hover:-translate-y-px
+                      relative px-app-sm py-app-sm font-app-medium text-app-base tracking-app-wide
+                      transition-all duration-app-base ease-app-ease-out flex items-center gap-app-xs
+                      hover:text-primary hover:-translate-y-px
                       after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2
-                      after:bottom-[-2px] after:w-[60%] after:h-0.5 after:bg-[#2E7D32]
-                      after:transition-transform after:duration-250 after:ease-in-out
+                      after:bottom-[-2px] after:w-[60%] after:h-0.5 after:bg-primary
+                      after:transition-transform after:duration-app-base after:ease-app-ease-out
                       after:origin-center after:scale-x-0
                       hover:after:scale-x-100
-                      ${isActive ? 'text-gray-800 font-semibold' : 'text-gray-800'}
+                      ${isActive ? 'text-text-primary font-app-semibold' : 'text-text-primary'}
                     `}
-                    style={{ fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial" }}
                   >
                     {link.name}
                     <ChevronDown 
                       size={16} 
-                      className={`transition-transform duration-200 ${openDropdown === link.name ? 'rotate-180' : ''}`}
+                      className={`transition-transform duration-app-base ${openDropdown === link.name ? 'rotate-180' : ''}`}
                     />
                   </button>
                   
                   {/* Dropdown Menu */}
                   {openDropdown === link.name && (
-                    <div className="absolute top-full left-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-50">
+                    <div className="absolute top-full left-0 mt-app-sm w-56 bg-bg-white/95 backdrop-blur-app-base border border-border-primary rounded-app-lg shadow-app-lg py-app-sm z-app-dropdown">
                       {link.submenu.map((sublink) => (
                         <Link
                           key={sublink.to}
                           to={sublink.to}
                           onClick={() => setOpenDropdown(null)}
                           className={`
-                            block px-4 py-2.5 text-sm transition-colors duration-200
-                            hover:bg-green-50 hover:text-[#2E7D32]
-                            ${pathname === sublink.to ? 'bg-green-50 text-[#2E7D32] font-medium' : 'text-gray-700'}
+                            block px-app-md py-app-sm text-app-sm transition-colors duration-app-base
+                            hover:bg-primary-light hover:text-primary
+                            ${pathname === sublink.to ? 'bg-primary-light text-primary font-app-medium' : 'text-text-secondary'}
                           `}
-                          style={{ fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial" }}
                         >
                           {sublink.name}
                         </Link>
@@ -205,17 +205,16 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                 role="menuitem"
                 tabIndex={0}
                 className={`
-                  relative px-1.5 py-2 font-medium text-base tracking-wide
-                  transition-all duration-250 ease-in-out
-                  hover:text-[#2E7D32] hover:-translate-y-px
+                  relative px-app-sm py-app-sm font-app-medium text-app-base tracking-app-wide
+                  transition-all duration-app-base ease-app-ease-out
+                  hover:text-primary hover:-translate-y-px
                   after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2
-                  after:bottom-[-2px] after:w-[60%] after:h-0.5 after:bg-[#2E7D32]
-                  after:transition-transform after:duration-250 after:ease-in-out
+                  after:bottom-[-2px] after:w-[60%] after:h-0.5 after:bg-primary
+                  after:transition-transform after:duration-app-base after:ease-app-ease-out
                   after:origin-center after:scale-x-0
                   hover:after:scale-x-100
-                  ${isActive ? 'text-gray-800 font-semibold' : 'text-gray-800'}
+                  ${isActive ? 'text-text-primary font-app-semibold' : 'text-text-primary'}
                 `}
-                style={{ fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial" }}
               >
                 {link.name}
               </Link>
@@ -224,16 +223,16 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
         </nav>
 
         {/* Right - Login Button & Mobile Menu */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-app-sm">
           {/* Login Button - Desktop */}
           <button
             aria-label="Iniciar Sesión"
             onClick={handleLoginClick}
-            className="hidden md:inline-flex items-center gap-2 bg-transparent border-[1.5px] border-[#2E7D32] text-[#2E7D32] px-6 py-2 rounded-lg cursor-pointer transition-all duration-300 ease-in-out font-medium text-base tracking-wide hover:bg-[#2E7D32] hover:text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#2E7D3250] active:translate-y-0 active:shadow-md active:shadow-[#2E7D3266] focus-visible:outline-2 focus-visible:outline-[#4CAF50] focus-visible:outline-offset-2 group"
-            style={{ fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial" }}
+            className="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-6 py-3 rounded-xl font-semibold text-sm tracking-wide cursor-pointer transition-all duration-300 ease-out hover:from-blue-700 hover:to-indigo-800 hover:scale-105 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-600/40 active:scale-95 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2 group relative overflow-hidden"
           >
-            <User size={18} className="transition-colors duration-300 group-hover:text-white" />
-            Iniciar Sesión
+            <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
+            <User size={18} className="relative z-10 w-4 h-4" />
+            <span className="relative z-10">Iniciar Sesión</span>
           </button>
 
           {/* Mobile Menu Button */}
@@ -243,23 +242,23 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen((v) => !v)}
-            className="md:hidden bg-transparent border-none cursor-pointer p-2"
+            className="md:hidden bg-transparent border-none cursor-pointer p-app-sm"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-app-xs">
               <span
-                className={`block w-[22px] h-0.5 bg-gray-800 transition-all duration-250 ease-in-out ${
+                className={`block w-[22px] h-0.5 bg-text-primary transition-all duration-app-base ease-app-ease-out ${
                   isMenuOpen ? 'translate-y-[6px] rotate-45' : ''
                 }`}
                 aria-hidden="true"
               />
               <span
-                className={`block w-[22px] h-0.5 bg-gray-800 transition-all duration-250 ease-in-out ${
+                className={`block w-[22px] h-0.5 bg-text-primary transition-all duration-app-base ease-app-ease-out ${
                   isMenuOpen ? 'opacity-0' : ''
                 }`}
                 aria-hidden="true"
               />
               <span
-                className={`block w-[22px] h-0.5 bg-gray-800 transition-all duration-250 ease-in-out ${
+                className={`block w-[22px] h-0.5 bg-text-primary transition-all duration-app-base ease-app-ease-out ${
                   isMenuOpen ? '-translate-y-[6px] -rotate-45' : ''
                 }`}
                 aria-hidden="true"
@@ -280,25 +279,25 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
         aria-hidden={!isMenuOpen}
         className={`${
           isMenuOpen ? 'block' : 'hidden'
-        } md:hidden absolute top-[70px] left-0 right-0 bg-white border-b border-gray-200 shadow-md p-4 z-40`}
+        } md:hidden absolute top-[70px] left-0 right-0 bg-bg-white/95 backdrop-blur-app-base border-b border-border-primary shadow-app-md p-app-md z-app-dropdown`}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-app-sm">
           {LINKS.map((link) => {
             if (link.submenu) {
               return (
                 <div key={link.name} className="flex flex-col">
                   <button
                     onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
-                    className="text-gray-800 no-underline py-2 hover:text-[#2E7D32] transition-colors flex items-center justify-between"
+                    className="text-text-primary no-underline py-app-sm hover:text-primary transition-colors flex items-center justify-between font-app-medium"
                   >
                     {link.name}
                     <ChevronDown 
                       size={16} 
-                      className={`transition-transform duration-200 ${openDropdown === link.name ? 'rotate-180' : ''}`}
+                      className={`transition-transform duration-app-base ${openDropdown === link.name ? 'rotate-180' : ''}`}
                     />
                   </button>
                   {openDropdown === link.name && (
-                    <div className="pl-4 flex flex-col gap-1 mt-1">
+                    <div className="pl-app-md flex flex-col gap-app-xs mt-app-xs">
                       {link.submenu.map((sublink) => (
                         <Link
                           key={sublink.to}
@@ -309,10 +308,10 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                             setIsMenuOpen(false);
                             setOpenDropdown(null);
                           }}
-                          className={`text-sm py-2 transition-colors ${
+                          className={`text-app-sm py-app-sm transition-colors ${
                             pathname === sublink.to 
-                              ? 'text-[#2E7D32] font-medium' 
-                              : 'text-gray-600 hover:text-[#2E7D32]'
+                              ? 'text-primary font-app-medium' 
+                              : 'text-text-secondary hover:text-primary'
                           }`}
                         >
                           {sublink.name}
@@ -331,7 +330,7 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                 role="menuitem"
                 tabIndex={0}
                 onClick={() => setIsMenuOpen(false)}
-                className="text-gray-800 no-underline py-2 hover:text-[#2E7D32] transition-colors"
+                className="text-text-primary no-underline py-app-sm hover:text-primary transition-colors font-app-medium"
               >
                 {link.name}
               </Link>
@@ -343,10 +342,11 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
               handleLoginClick();
             }}
             aria-label="Iniciar Sesión"
-            className="w-full inline-flex items-center justify-center gap-2 bg-transparent border-[1.5px] border-[#2E7D32] text-[#2E7D32] px-4 py-2.5 rounded-lg cursor-pointer transition-all duration-300 ease-in-out font-medium text-base hover:bg-[#2E7D32] hover:text-white group"
+            className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-4 py-3 rounded-xl font-semibold text-sm tracking-wide cursor-pointer transition-all duration-300 ease-out hover:from-blue-700 hover:to-indigo-800 hover:scale-105 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-600/40 active:scale-95 active:translate-y-0 group relative overflow-hidden"
           >
-            <User size={18} className="transition-colors duration-300 group-hover:text-white" />
-            Iniciar Sesión
+            <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
+            <User size={22} className="relative z-10 w-7 h-7" />
+            <span className="relative z-10">Iniciar Sesión</span>
           </button>
         </div>
       </div>
