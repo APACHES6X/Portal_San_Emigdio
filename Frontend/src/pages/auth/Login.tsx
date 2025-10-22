@@ -55,20 +55,20 @@ const VALIDATION_RULES = {
     minLength: 6,
     maxLength: 15,
     pattern: /^[0-9]+$/,
-    message: 'El documento debe contener solo números (6-15 dígitos)',
+    message: '6 a 15 dígitos',
   },
   password: {
     minLength: 8,
-    message: 'La contraseña debe tener al menos 8 caracteres',
+    message: 'Mínimo 8 caracteres',
   },
 } as const;
 
 /** Mensajes de error predefinidos */
 const ERROR_MESSAGES = {
-  REQUIRED_FIELD: 'Este campo es obligatorio',
+  REQUIRED_FIELD: 'Campo obligatorio',
   INVALID_CREDENTIALS: 'Documento o contraseña incorrectos',
-  NETWORK_ERROR: 'Error de conexión. Por favor, intenta nuevamente',
-  UNKNOWN_ERROR: 'Ha ocurrido un error. Por favor, intenta más tarde',
+  NETWORK_ERROR: 'Error de conexión. Intenta nuevamente',
+  UNKNOWN_ERROR: 'Ha ocurrido un error. Intenta más tarde',
 } as const;
 
 // ============================================

@@ -222,7 +222,7 @@
     #ffffff 15%,   /* White gradual / Blanco gradual */
     #ffffff 100%   /* Full white / Blanco completo */
   );                                                                /* Gradient background matching dropdown / Fondo degradado igual al dropdown */
-  border-radius: var(--userType-radius-2xl);                        /* Large rounded corners / Esquinas grandes redondeadas */
+  border-radius: 20px;                        /* Large rounded corners / Esquinas grandes redondeadas */
   padding: var(--userType-spacing-ml);                             /* Comfortable padding / Padding cómodo */
   display: flex;                                                    /* Flexbox column layout / Diseño de columna flexbox */
   flex-direction: column;

@@ -19,7 +19,9 @@ import './CustomSelect.css';
 interface CustomSelectProps {
   value: string;
   onChange: (value: string) => void;
-  options: string[];
+  options: Array<string | { value: string; label: React.ReactNode }>;
+  renderOption?: (option: any) => React.ReactNode;
+  getValue?: (option: any) => string;
   label: string;
   placeholder?: string;
   error?: string;
@@ -30,6 +32,8 @@ interface CustomSelectProps {
   allowCustom?: boolean; // Permite entrada personalizada cuando se selecciona "Otro"
   customTrigger?: string; // Valor que activa el modo de entrada personalizada (por defecto "Otro")
   onBlur?: () => void; // Callback cuando el campo pierde el foco
+    renderValue?: (option: any) => React.ReactNode; // Función para renderizar el valor seleccionado
+  hideIconInitially?: boolean; // Ocultar ícono hasta interacción inicial
 }
 
 /**
@@ -51,23 +55,47 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   required = false,
   name,
   className = '',
-  enableScroll = false, // Por defecto sin scroll
-  allowCustom = false, // Por defecto no permite entrada personalizada
-  customTrigger = 'Otro', // Valor que activa el modo personalizado
-  onBlur, // Callback opcional para notificar cuando pierde el foco
+  enableScroll = false,
+  allowCustom = false,
+  customTrigger = 'Otro',
+  onBlur,
+  hideIconInitially = false,
+  renderOption,
+  getValue,
+  renderValue,
 }) => {
   const [isCustomMode, setIsCustomMode] = React.useState(false);
   const [isOpen, setIsOpen] = React.useState(false);
   const hasValue = value && value.trim() !== '';
   const hasError = error && error.trim() !== '';
+  
+  // Funciones auxiliares para manejar opciones complejas
+  const getOptionValue = (option: any): string => {
+    if (getValue) return getValue(option);
+    if (typeof option === 'string') return option;
+    return option.value || '';
+  };
+  
+  const renderOptionContent = (option: any, forValue: boolean = false, renderValueProp?: (option: any) => React.ReactNode): React.ReactNode => {
+    if (forValue && renderValueProp) return renderValueProp(option);
+    if (renderOption) return renderOption(option);
+    if (typeof option === 'string') return option;
+    return option.label || option.value || '';
+  };
+  
+  // Determinar si el ícono debe estar visible
+  // Solo mostrar cuando hay un valor seleccionado
+  const shouldShowIcon = hasValue;
 
   // Detectar si el valor actual es personalizado (no está en las opciones)
-  // Solo cuando NO estamos intencionalmente abriendo el select
   React.useEffect(() => {
-    if (allowCustom && value && !options.includes(value) && !isOpen) {
-      setIsCustomMode(true);
+    if (allowCustom && value && !isOpen) {
+      const exists = options.some(option => getOptionValue(option) === value);
+      if (!exists) {
+        setIsCustomMode(true);
+      }
     }
-  }, [allowCustom, value, options, isOpen]);
+  }, [allowCustom, value, options, isOpen, getOptionValue]);
 
   // Manejar el cambio de valor del select
   const handleSelectChange = (newValue: string) => {
@@ -216,15 +244,33 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
           aria-label={label}
           onBlur={() => onBlur?.()}
         >
-          {/* Mostrar el valor real siempre, incluso si no está en las opciones */}
+          {/* Mostrar la bandera y el nombre del país */}
           {value ? (
-            <span style={{ color: 'var(--register-text-dark)' }}>
-              {value}
+            <span style={{ 
+              color: 'var(--register-text-dark)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}>
+              {options.map(opt => {
+                const optValue = getOptionValue(opt);
+                if (optValue === value) {
+                  return renderOptionContent(opt, true, renderValue);
+                }
+                return null;
+              }).filter(Boolean)}
             </span>
           ) : (
             <Select.Value placeholder={placeholder} />
           )}
-          <Select.Icon className="customSelectIcon">
+          <Select.Icon 
+            className="customSelectIcon"
+            style={{
+              opacity: shouldShowIcon ? 1 : 0,
+              visibility: shouldShowIcon ? 'visible' : 'hidden',
+              transition: 'opacity 0.3s ease, visibility 0.3s ease',
+            }}
+          >
             <ChevronDown size={20} />
           </Select.Icon>
         </Select.Trigger>
@@ -233,11 +279,22 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
           <Select.Content className="customSelectContent" position="popper" sideOffset={5}>
             <Select.Viewport className={`customSelectViewport ${enableScroll ? 'withScroll' : ''}`}>
               {options.map((option) => (
-                <Select.Item key={option} value={option} className="customSelectItem">
+                <Select.Item 
+                  key={typeof option === 'string' ? option : option.value} 
+                  value={typeof option === 'string' ? option : option.value} 
+                  className="customSelectItem"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px'
+                  }}
+                >
                   <Select.ItemIndicator className="customSelectItemIndicator">
                     <Check size={16} />
                   </Select.ItemIndicator>
-                  <Select.ItemText>{option}</Select.ItemText>
+                  <Select.ItemText style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    {renderOptionContent(option, false, undefined)}
+                  </Select.ItemText>
                 </Select.Item>
               ))}
             </Select.Viewport>

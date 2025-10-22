@@ -16,7 +16,9 @@
 .registerForm {
   width: 100%;
   position: relative; 
-  min-height: 450px; 
+  min-height: 450px;
+  z-index: 1;
+  isolation: isolate; /* Crear nuevo contexto de apilamiento */
 }
 
 .registerFormStep {
@@ -28,7 +30,7 @@
   padding-bottom: 80px; 
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
   pointer-events: none; /* Disable interactions when hidden / Deshabilitar interacciones cuando está oculto */
 }
 
@@ -42,7 +44,7 @@
 /* Smooth fade-in animation for step transitions */
 /* Animación suave de aparición para transiciones de pasos */
 .registerFormStep.active {
-  animation: registerStepFadeIn 0.35s ease-out forwards;
+  animation: registerStepFadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 @keyframes registerStepFadeIn {
@@ -59,7 +61,7 @@
 /* Reverse animation when going back */
 /* Animación inversa al retroceder */
 .registerFormStep.active.reverse {
-  animation: registerStepFadeInReverse 0.35s ease-out forwards;
+  animation: registerStepFadeInReverse 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 @keyframes registerStepFadeInReverse {
@@ -77,7 +79,7 @@
   color: var(--register-text-primary);
   font-size: var(--register-font-size-lg);
   font-weight: var(--register-font-weight-medium);
-  margin-bottom: var(--register-spacing-2xl);
+  margin-bottom: 40px;
   text-align: left;
   letter-spacing: var(--register-letter-spacing-base);
   line-height: var(--register-line-height-tight);
@@ -121,15 +123,10 @@
 
 .registerInputGroup {
   position: relative;
-  margin-bottom: 1.5rem; /* Space between fields / Espacio entre campos */
-  min-height: 80px;
-}
-
-/* Remove margin from last field before buttons */
-/* Quitar margen del último campo antes de los botones */
-.registerFormStep > .registerInputGroup:last-of-type,
-.registerFormStep > div:last-of-type .registerInputGroup:last-child {
-  margin-bottom: 0;
+  margin-bottom: 1rem; /* Space between fields / Espacio entre campos */
+  min-height: 80px; /* Base height for single-line error messages / Altura base para mensajes de error de una línea */
+  will-change: opacity, transform;
+  transform: translateZ(0); /* GPU acceleration */
 }
 
 .registerInputField {
@@ -143,6 +140,9 @@
   border-radius: var(--register-radius-lg);
   outline: none;
   transition: all var(--register-transition-base);
+  will-change: border-color, box-shadow, background-color;
+  transform: translateZ(0); /* GPU acceleration */
+  backface-visibility: hidden; /* Performance optimization */
 }
 
 .registerInputField:focus {
@@ -199,15 +199,15 @@
 
 .registerErrorMessage {
   display: flex;                               /* Flexbox layout / Diseño flexbox */
-  align-items: center;                         /* Center items vertically / Centrar elementos verticalmente */
+  align-items: center;                     /* Align items to top / Alinear elementos arriba */
   gap: 6px;                                    /* Gap between icon and text / Espacio entre ícono y texto */
   padding: 6px 10px;                           /* Padding / Relleno */
   background-color: var(--login-error-bg);     /* Error background / Fondo de error */
   color: var(--login-error-color);             /* Error text color / Color de texto de error */
   border-left: 3px solid var(--login-error-border); /* Error border color / Color de borde de error */
-  border-radius: var(--login-radius-md);       /* Rounded corners / Esquinas redondeadas */
-  font-size: 12.5px;                           /* Small font size / Tamaño de fuente pequeño */
-  line-height: 1.2;                            /* Line height / Altura de línea */
+  border-radius: var(--login-radius-lg);       /* Rounded corners / Esquinas redondeadas */
+  font-size: 13px;                           /* Small font size / Tamaño de fuente pequeño */
+  line-height: 1.3;                            /* Line height / Altura de línea */
   animation: loginErrorSlideIn var(--login-transition-normal); /* Slide-in animation / Animación de deslizamiento */
   position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
   left: 0;                                     /* Left position / Posición izquierda */
@@ -218,16 +218,44 @@
 }
 
 .registerErrorIcon {
-  width: 16px;
-  height: 16px;
-  display: inline-block;
-  vertical-align: middle;
+  width: 16px;                                 /* Icon size / Tamaño de icono */
+  height: 16px;                                /* Icon size / Tamaño de icono */
+  flex-shrink: 0;                              /* Prevent icon from shrinking / Evitar que el icono se encoja */          
+}
+
+/* Estilos para mensajes de error largos (multiline) - INDEPENDIENTES */
+.registerErrorMessage.multiline {
+  align-items: flex-start;                     /* Align icon to top for multiline / Alinear icono arriba para multilinea */
+  line-height: 1.2;                           /* Better line height for multiline / Mejor altura de línea para multilinea */
+  padding: 8px 10px;                          /* More padding for multiline / Más padding para multilinea */
+  max-width: 100%;                             /* Ensure it doesn't overflow / Asegurar que no se desborde */
+  word-wrap: break-word;                       /* Break long words / Romper palabras largas */
+  white-space: normal;                         /* Allow text wrapping / Permitir ajuste de texto */
+  bottom: -24px;                               /* Posición INDEPENDIENTE para mensajes largos - Más abajo */
+}
+
+.registerErrorMessage.multiline .registerErrorIcon {
+  margin-top: 7.5px;                             /* Adjust icon position for multiline / Ajustar posición del icono para multilinea */
 }
 
 .registerInputField.error {
   border-color: var(--register-border-error);     /* Error border color / Color de borde de error */
   box-shadow: 0 0 0 1px var(--register-border-error);     /* Error background / Fondo de error */
   background-color: var(--register-error-bg);
+}
+
+/* Poner solo el campo con error en rojo - usando atributo data-error */
+.registerDateInput[data-error="true"] .registerInputField,
+.registerDateInput[data-error="true"] .customSelectTrigger {
+  border-color: var(--register-border-error);
+  box-shadow: 0 0 0 1px var(--register-border-error);
+  background-color: var(--register-error-bg);
+}
+
+/* Focus state para campos de fecha con error */
+.registerDateInput[data-error="true"] .registerInputField:focus,
+.registerDateInput[data-error="true"] .customSelectTrigger:focus {
+  box-shadow: 0 0 0 1px var(--register-border-error);
 }
 
 /* Input error focus state / Estado de foco de error de entrada */
@@ -238,7 +266,7 @@
 @keyframes registerErrorSlideIn {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-10px);               /* Slide from slightly above / Deslizar desde arriba */
   }
   to {
     opacity: 1;
@@ -266,10 +294,10 @@
     grid-template-columns: 1fr 1fr;
   }
   
-  /* Remove margin-bottom ONLY when in two-column layout */
-  /* Quitar margin-bottom SOLO cuando está en diseño de dos columnas */
+  /* Remove bottom margin for each input group in two-column layout / Eliminar margen inferior para cada grupo de entrada en dos columnas */
   .registerInputRow .registerInputGroup {
-    margin-bottom: 0;
+    margin-bottom: 0;  /* Remove bottom margin */
+
   }
 }
 
@@ -336,6 +364,8 @@
   gap: var(--register-spacing-sm);
   flex: 1;
   width: 100%;
+  flex-wrap: wrap;
+  align-content: flex-start;
 }
 
 .registerDateInput {
@@ -348,9 +378,41 @@
   font-size: var(--register-font-size-sm);
 }
 
+/* Mensaje de error para los 3 campos de fecha - Alineado con registerDateFields */
+.registerDateErrorMessage {
+  width: 100%;
+  flex-basis: 100%;
+  order: 4;
+  margin-top: -56px;
+  padding-left: 0;
+}
+
+/* Sobrescribir estilos de registerErrorMessage para el mensaje de fecha */
+.registerDateErrorMessage .registerErrorMessage {
+  position: static !important;  /* Cambiar de absolute a static */
+  left: auto !important;        /* Remover left */
+  right: auto !important;       /* Remover right */
+  bottom: auto !important;      /* Remover bottom */
+  z-index: auto !important;     /* Remover z-index */
+  pointer-events: auto !important; /* Permitir interacciones */
+  width: 100%;                  /* Ancho completo del contenedor */
+  margin: 0;                    /* Sin margen */
+}
+
+/* Sobrescribir multiline para fecha */
+.registerDateErrorMessage .registerErrorMessage.multiline {
+  bottom: auto !important;      /* Remover bottom del multiline */
+}
+
 .registerPhoneInput {
   flex: 1;
   width: 100%;
+  position: relative;
+  isolation: isolate;
+  z-index: 999999999;
+  transform: translateZ(0); /* Forzar composición de GPU */
+  perspective: 1000px; /* Mejorar el rendimiento de transformaciones */
+  backface-visibility: hidden; /* Optimización adicional */
 }
 
 /* ============================================
@@ -391,6 +453,11 @@
   outline: 2px solid var(--register-primary);
   outline-offset: 2px;
   border-radius: var(--register-radius-sm);
+}
+
+/* Input de contraseña con espacio para el botón del ojo */
+#password.registerInputField {
+  padding-right: 50px; /* Espacio suficiente para el botón del ojo */
 }
 
 /* Password Requirements / Requisitos de Contraseña */
@@ -454,10 +521,11 @@
   gap: var(--register-spacing-sm);
   flex-direction: column; /* Mobile-first: stack buttons / Mobile primero: apilar botones */
   position: absolute;
-  bottom: 40px;
+  bottom: 46px;
   left: -16px;
   right: -16px;
   padding: 0 var(--register-spacing-md);
+  z-index: 1; /* Menor z-index para que no interfiera */
 }
 
 /* ============================================
@@ -543,6 +611,380 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ============================================
+ * PHONE INPUT DROPDOWN ANIMATION
+ * Animación optimizada para dropdown de países
+ * ============================================ */
+
+@keyframes slideUpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+ * PHONE COUNTRY DROPDOWN - ELITE PREMIUM DESIGN
+ * 🎨 Estilos idénticos a CustomSelect para consistencia
+ * Matching CustomSelect design for consistency
+ * ============================================ */
+
+.phone-country-dropdown {
+  position: absolute;
+  top: auto;
+  bottom: 100%;
+  left: 0;
+  width: 80%;
+  max-width: 180px; /* Ajustado a 100px como solicitado */
+  margin-bottom: 6px;
+  
+  /* 🎨 DEGRADADO OPTIMIZADO: Más sutil y profesional */
+  background: linear-gradient(
+    to bottom,
+    #fafbff 0%,
+    #ffffff 20%,
+    #ffffff 100%
+  );
+  
+  /* Aseguramos que esté por encima */
+  z-index: 1000;
+  transform-origin: bottom left;
+  transform: translateZ(0); /* Forzar composición de GPU */
+  border-radius: 12px;
+  border: 1px solid rgba(74, 107, 252, 0.12);
+  
+  /* 🎨 SOMBRA OPTIMIZADA: Más natural y suave */
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 2px 6px rgba(74, 107, 252, 0.08),
+    0 0 0 1px rgba(74, 107, 252, 0.05);
+  
+  /* 🎯 Z-index muy alto para estar por encima de todo */
+  z-index: 1000;
+  
+  /* 🎨 ANIMACIÓN OPTIMIZADA: Más fluida */
+  animation: slideUpIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* 🎯 CONTENEDOR CON PADDING FIJO (sin scroll aquí) */
+  padding: 1px 2px 1px 1px; /* Eliminado el padding bottom */
+  max-height: 240px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+/* ============================================
+ * PHONE COUNTRY DROPDOWN VIEWPORT (con scroll)
+ * 🎯 Este es el elemento que scrollea
+ * ============================================ */
+
+.phone-country-dropdown-viewport {
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding-right: 8px;
+  padding-bottom: 0px;
+
+}
+
+/* ============================================
+ * PHONE COUNTRY DROPDOWN SCROLLBAR - OPTIMIZADO
+ * 🎨 Scrollbar más sutil y profesional
+ * ============================================ */
+
+.phone-country-dropdown-viewport::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.phone-country-dropdown-viewport::-webkit-scrollbar-track {
+  background: linear-gradient(
+    to right,
+    rgba(248, 249, 255, 0.6) 0%,
+    rgba(240, 242, 255, 0.4) 100%
+  );
+  border-radius: 10px;
+  margin: 8px 0;
+  box-shadow: inset 1px 0 2px rgba(74, 107, 252, 0.05);
+  border: none;
+}
+
+.phone-country-dropdown-viewport::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(74, 107, 252, 0.85) 0%,
+    rgba(90, 118, 252, 0.95) 50%,
+    rgba(74, 107, 252, 0.85) 100%
+  );
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 2px 6px rgba(74, 107, 252, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  min-height: 40px;
+}
+
+.phone-country-dropdown-viewport::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(65, 93, 252, 0.95) 0%,
+    rgba(80, 108, 252, 1) 50%,
+    rgba(65, 93, 252, 0.95) 100%
+  );
+  box-shadow: 
+    0 3px 8px rgba(65, 93, 252, 0.3),
+    0 1px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: scaleX(1.15);
+}
+
+/* ============================================
+ * PHONE COUNTRY OPTION - ELITE ITEM DESIGN
+ * 🎨 Estilos idénticos a CustomSelect items
+ * ============================================ */
+
+.phone-country-option {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 20px 8px 10px; /* Reducido el padding vertical */
+  font-size: 15px;
+  line-height: 1.4; /* Reducido el line-height */
+  color: #424242;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 14px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 7px; /* Reducido el espacio entre opciones */
+  position: relative; /* Para posicionar el check */
+  
+  /* 🎨 Efecto hover sutil */
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.phone-country-option:hover {
+  border-color: rgba(74, 107, 252, 0.1);
+  transform: translateX(3px);
+}
+
+.phone-country-option:hover .phone-country-flag::before {
+  content: '';
+  position: absolute;
+  inset: -1px; /* Compensa el borde */
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 0.15) 0%,
+    rgba(99, 128, 252, 0.08) 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeIn 0.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+
+.phone-country-option.selected {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 0.15) 0%,
+    rgba(99, 128, 252, 0.1) 50%,
+    rgba(74, 107, 252, 0.12) 100%
+  );
+  border: 2px solid rgba(74, 107, 252, 0.35);
+  font-weight: 600;
+  color: #415dfc;
+  position: relative;
+  
+  /* 🎨 Sombra interna para profundidad */
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 2px rgba(74, 107, 252, 0.1),
+    0 2px 8px rgba(74, 107, 252, 0.15);
+  
+  /* ✨ Efecto de brillo sutil */
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* 🌟 Animación de brillo para selected */
+@keyframes shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ✅ Icono de check para selected (pseudo-elemento) */
+.phone-country-option.selected::before {
+  content: '✓';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: bold;
+  color: #4a6bfc;
+  opacity: 0.9;
+}
+
+.phone-country-option.selected:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  );
+  border-color: rgba(74, 107, 252, 0.45);
+  transform: translateX(4px);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 3px rgba(74, 107, 252, 0.15),
+    0 3px 12px rgba(74, 107, 252, 0.25);
+}
+
+.phone-country-option:focus-visible {
+  outline: 2px solid rgba(74, 107, 252, 0.5);
+  outline-offset: 2px;
+}
+
+/* ============================================
+ * PHONE COUNTRY FLAG & CODE STYLING
+ * 🎨 Elementos dentro de las opciones
+ * ============================================ */
+
+.phone-country-flag {
+  width: 32px;
+  height: 24px;
+  border-radius: 2px;  /* 🔧 Aumentado ligeramente para más suavidad */
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative; /* Para el pseudo-elemento */
+  overflow: hidden; /* Para contener el degradado */
+  
+  /* 🎨 MEJORAS VISUALES PARA BANDERAS */
+  /* Borde definido para mayor nitidez */
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  
+  /* 🔧 SOMBRA BASE: Sutil y precisa */
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  
+  /* Mejora la nitidez de las imágenes SVG */
+  image-rendering: crisp-edges;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  
+  /* Suavizado de bordes */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Contraste y saturación mejorados */
+  filter: contrast(1.05) saturate(1.1);
+  
+  /* 🎯 Prevenir espacios blancos en los bordes */
+  overflow: hidden;
+  display: block;
+}
+
+.phone-country-option:hover .phone-country-flag {
+  transform: scale(1.08);
+  border-color: rgba(74, 107, 252, 0.4);
+  
+  /* 🔧 SOMBRA HOVER: Sigue la forma de la bandera */
+  box-shadow: 
+    0 2px 4px rgba(74, 107, 252, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(74, 107, 252, 0.2);
+}
+
+.phone-country-option:hover .phone-country-flag::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.1) 50%,
+    rgba(74, 107, 252, 0.05) 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  animation: flagGlow 0.2s ease forwards;
+}
+
+@keyframes flagGlow {
+  to {
+    opacity: 1;
+  }
+}
+
+.phone-country-option.selected .phone-country-flag {
+  border-color: rgba(74, 107, 252, 0.5);
+  
+  /* 🔧 SOMBRA SELECTED: Forma precisa siguiendo border-radius */
+  box-shadow: 
+    0 2px 5px rgba(74, 107, 252, 0.2),          /* Sombra azul principal */
+    0 1px 3px rgba(74, 107, 252, 0.15),         /* Sombra azul suave */
+    0 0 0 1.5px rgba(74, 107, 252, 0.25);       /* Anillo azul más grueso */
+  
+  filter: contrast(1.1) saturate(1.2);
+}
+
+.phone-country-code {
+  font-size: 15px;
+  font-weight: 600;
+  color: inherit;
+  letter-spacing: 0.01em;
+  flex: 1;
+  text-align: center;
+  padding-right: -20px; /* Añadido: Menos espacio antes del scrollbar */
+  margin-left: 20px; /* Añadido: Empuja el código hacia la derecha */
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.phone-country-option.selected .phone-country-code {
+  color: #415dfc;
 }
 
 /* ============================================
