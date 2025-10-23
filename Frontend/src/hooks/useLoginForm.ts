@@ -60,7 +60,7 @@ const VALIDATION_RULES = {
     minLength: 6,
     maxLength: 15,
     pattern: /^[0-9]+$/,
-    message: 'Solo números (6-15 dígitos)',
+    message: '6 a 15 dígitos',
   },
   password: {
     minLength: 8,
@@ -69,7 +69,7 @@ const VALIDATION_RULES = {
 } as const;
 
 const ERROR_MESSAGES = {
-  REQUIRED_FIELD: 'Este campo es obligatorio',
+  REQUIRED_FIELD: 'Campo obligatorio',
 } as const;
 
 // ============================================
@@ -181,9 +181,15 @@ export const useLoginForm = (
   );
 
   /**
-   * Valida todo el formulario
+   * Valida todo el formulario y marca todos los campos como tocados
    */
   const validateFormComplete = useCallback((): FormErrors => {
+    // Marcar todos los campos como tocados
+    setTouched({
+      documento: true,
+      password: true,
+    });
+
     const validationErrors: FormErrors = {};
 
     const documentoError = validateDocumento(formData.documento);
@@ -205,6 +211,7 @@ export const useLoginForm = (
 
   /**
    * Maneja el cambio en los campos del formulario
+   * Validación en tiempo real: muestra errores mientras el usuario escribe
    */
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -215,8 +222,9 @@ export const useLoginForm = (
         [name]: value,
       }));
 
-      // Validar solo si el campo ha sido tocado
-      if (touched[name as keyof LoginFormData]) {
+      // Validar en tiempo real si el campo ya fue tocado
+      if (touched[name as keyof LoginFormData] && value.trim()) {
+        // Si hay contenido, validar con reglas específicas
         const error = validateField(name as keyof LoginFormData, value);
         
         setErrors((prev) => {
@@ -226,6 +234,19 @@ export const useLoginForm = (
           } else {
             delete newErrors[name as keyof FormErrors];
           }
+          return newErrors;
+        });
+      } else if (!value.trim() && touched[name as keyof LoginFormData]) {
+        // Si el campo está vacío y fue tocado, mostrar mensaje de campo obligatorio
+        setErrors((prev) => ({
+          ...prev,
+          [name]: 'Campo obligatorio',
+        }));
+      } else {
+        // Limpiar error si el usuario está escribiendo por primera vez
+        setErrors((prev) => {
+          const newErrors = { ...prev };
+          delete newErrors[name as keyof FormErrors];
           return newErrors;
         });
       }

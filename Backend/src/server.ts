@@ -26,10 +26,16 @@ app.use(cookieParser());
 // Routes
 import authRoutes from './routes/authRoutes';
 import userRoutes from './routes/userRoutes';
+import educationRoutes from './routes/educationRoutes';
+import newsRoutes from './routes/newsRoutes';
+import multimediaRoutes from './routes/multimediaRoutes';
 import { errorHandler } from './middleware/errorHandler';
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/education', educationRoutes);
+app.use('/api/news', newsRoutes);
+app.use('/api/multimedia', multimediaRoutes);
 
 // Error handling
 app.use(errorHandler);
