@@ -203,6 +203,123 @@
   }
   
   /* ============================================
+   * LANDING PAGE - Sin fondo borroso
+   * Quitar el fondo glass solo de la landing page
+   * ============================================ */
+  .landing-page-no-blur {
+    background: none !important;
+    background-image: none !important;
+    position: relative;
+    z-index: 9999;
+  }
+  
+  .landing-page-no-blur::before {
+    display: none !important;
+  }
+  
+  /* Sobrescribir el fondo del body cuando está en landing page */
+  body.landing-page-active {
+    background: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  
+  body.landing-page-active::before {
+    display: none !important;
+    content: none !important;
+  }
+  
+  /* Asegurar que no haya fondo borroso en landing page */
+  body.landing-page-active * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  /* ============================================
+   * UTILITY CLASSES FOR GLOBAL STYLE CONTROL
+   * Clases de utilidad para controlar estilos globales
+   * ============================================ */
+  .no-blur-bg {
+    background: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  
+  .no-blur-bg::before {
+    display: none !important;
+    content: none !important;
+  }
+  
+  .no-blur-bg * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  .glass-bg {
+    background-image: url('./assets/images/Parque_San_Emigdio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .glass-bg::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--app-bg-overlay);
+    backdrop-filter: blur(var(--app-blur-base));
+    -webkit-backdrop-filter: blur(var(--app-blur-base));
+    z-index: var(--app-z-base);
+    pointer-events: none;
+  }
+  
+  /* ============================================
+   * FOOTER STYLES - Estilos del pie de página
+   * Colores optimizados para fondo blanco verdoso
+   * ============================================ */
+  .footer-text {
+    color: #1a472a !important; /* Verde oscuro para contraste */
+  }
+  
+  .footer-text-secondary {
+    color: #2d5a40 !important; /* Verde medio para texto secundario */
+  }
+  
+  .footer-title {
+    color: #1a472a !important; /* Verde oscuro para títulos */
+    font-weight: 600;
+  }
+  
+  .footer-link {
+    color: #2d5a40 !important; /* Verde medio para enlaces */
+    transition: color 0.3s ease;
+  }
+  
+  .footer-link:hover {
+    color: #1a472a !important; /* Verde más oscuro al hacer hover */
+  }
+  
+  .footer-social-bg {
+    background-color: #2d5a40 !important; /* Verde medio para iconos */
+  }
+  
+  .footer-social-bg:hover {
+    background-color: #1a472a !important; /* Verde más oscuro al hacer hover */
+  }
+  
+  /* ============================================
+   * FOOTER BACKGROUND - Fondo del pie de página
+   * Gradiente blanco verdoso consistente
+   * ============================================ */
+  .footer-gradient-bg {
+    background: linear-gradient(to bottom, #f0fdf4, #ecfdf5, #f0fdfa) !important;
+  }
+  
+  /* ============================================
    * TYPOGRAPHY GLOBAL - Tipografía global
    * ============================================ */
   h1 { 

@@ -29,15 +29,21 @@ const LandingPage: React.FC = () => {
       });
     }, 100);
 
-    // Limpiar timer
-    return () => clearTimeout(timer);
+    // Agregar clase al body para quitar el fondo borroso
+    document.body.classList.add('landing-page-active');
+
+    // Limpiar timer y clase al desmontar
+    return () => {
+      clearTimeout(timer);
+      document.body.classList.remove('landing-page-active');
+    };
   }, []);
 
   return (
-    <div className="min-h-screen overflow-y-auto">
+    <div className="min-h-screen overflow-y-auto no-blur-bg">
       <Navbar onLogin={() => navigate('/login')} />
       
-      {/* Sección de Inicio con fondo verde claro */}
+      {/* Sección de Inicio limpia */}
       <section className="bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50 py-app-3xl">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
@@ -45,7 +51,7 @@ const LandingPage: React.FC = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="bg-white/80 backdrop-blur-sm rounded-app-2xl p-app-3xl shadow-2xl border border-white/20"
+              className="py-app-3xl"
             >
               <img
                 src={logoSanEmigdio}
@@ -57,31 +63,9 @@ const LandingPage: React.FC = () => {
               <h1 className="text-app-4xl md:text-app-5xl font-app-bold mb-app-md text-green-800">
                 Bienvenido al Portal CEA San Emigdio
               </h1>
-              <p className="text-app-xl md:text-app-2xl font-app-medium mb-app-3xl text-gray-700">
+              <p className="text-app-xl md:text-app-2xl font-app-medium text-gray-700">
                 Centro de Educación Ambiental y Conservación
               </p>
-              <div className="flex flex-col sm:flex-row gap-app-lg justify-center">
-                <Button
-                  onClick={() => navigate('/login')}
-                  variant="hero"
-                  size="xl"
-                  leftIcon={<LogIn size={20} />}
-                  rightIcon={<ArrowRight size={20} />}
-                  className="shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40"
-                >
-                  Iniciar Sesión
-                </Button>
-                <Button
-                  onClick={() => navigate('/register')}
-                  variant="hero-outline"
-                  size="xl"
-                  leftIcon={<UserPlus size={20} />}
-                  rightIcon={<ArrowRight size={20} />}
-                  className="shadow-xl"
-                >
-                  Registrarse
-                </Button>
-              </div>
             </motion.div>
           </div>
         </div>
@@ -89,11 +73,11 @@ const LandingPage: React.FC = () => {
 
 
       {/* Carrusel de Imágenes con tamaño original */}
-      <section className="relative h-screen w-full pt-32">
+      <section className="relative h-96 w-full pt-7">
         <ImageCarousel
           images={carruselImages}
           autoPlay={true}
-          autoPlayInterval={7000}
+          autoPlayInterval={5000}
           showControls={true}
           showDots={true}
           showMultiple={true}
@@ -105,7 +89,7 @@ const LandingPage: React.FC = () => {
 
 
       {/* Historia de San Emigdio */}
-      <section className="py-app-3xl bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50">
+      <section className="pt-16 pb-app-3xl bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
             {/* Título */}
@@ -182,7 +166,7 @@ const LandingPage: React.FC = () => {
       </section>
 
       {/* Pie de página */}
-      <footer className="green-50 via-emerald-50 to-teal-50">
+      <footer className="footer-gradient-bg">
         <div className="container mx-auto px-app-md">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-app-3xl">
@@ -192,7 +176,7 @@ const LandingPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="text-app-2xl font-app-bold mb-app-lg"
+                  className="text-app-2xl font-app-bold mb-app-lg footer-title"
                 >
                   San Emigdio CVC
                 </motion.h3>
@@ -203,14 +187,14 @@ const LandingPage: React.FC = () => {
                   transition={{ delay: 0.2, duration: 0.6 }}
                   className="space-y-app-sm mb-app-lg"
                 >
-                  <p className="text-app-base text-white/90">
+                  <p className="text-app-base footer-text">
                     Cra. 56 #11-36 Santiago de Cali<br />
                     Valle del Cauca, Colombia
                   </p>
-                  <p className="text-app-base text-white/90">
+                  <p className="text-app-base footer-text">
                     correo@sanemigdioejemplo.com
                   </p>
-                  <p className="text-app-base text-white/90">
+                  <p className="text-app-base footer-text">
                     Llámanos: +57 310 4045223
                   </p>
                 </motion.div>
@@ -224,28 +208,28 @@ const LandingPage: React.FC = () => {
                 >
                   <a
                     href="#"
-                    className="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
+                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
                     aria-label="Facebook"
                   >
                     <Facebook size={20} />
                   </a>
                   <a
                     href="#"
-                    className="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
+                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
                     aria-label="Twitter"
                   >
                     <Twitter size={20} />
                   </a>
                   <a
                     href="#"
-                    className="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
+                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
                     aria-label="Instagram"
                   >
                     <Instagram size={20} />
                   </a>
                   <a
                     href="#"
-                    className="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
+                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
                     aria-label="YouTube"
                   >
                     <Youtube size={20} />
@@ -259,7 +243,7 @@ const LandingPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1, duration: 0.6 }}
-                  className="text-app-2xl font-app-bold mb-app-lg"
+                  className="text-app-2xl font-app-bold mb-app-lg footer-title"
                 >
                   Navega
                 </motion.h3>
@@ -272,25 +256,25 @@ const LandingPage: React.FC = () => {
                 >
                   <a
                     href="/educacion"
-                    className="block text-app-base text-white/90 hover:text-white transition-colors duration-300"
+                    className="block text-app-base footer-link"
                   >
                     Educación
                   </a>
                   <a
                     href="/multimedia"
-                    className="block text-app-base text-white/90 hover:text-white transition-colors duration-300"
+                    className="block text-app-base footer-link"
                   >
                     Multimedia
                   </a>
                   <a
                     href="/noticias"
-                    className="block text-app-base text-white/90 hover:text-white transition-colors duration-300"
+                    className="block text-app-base footer-link"
                   >
                     Noticias
                   </a>
                   <a
                     href="/contacto"
-                    className="block text-app-base text-white/90 hover:text-white transition-colors duration-300"
+                    className="block text-app-base footer-link"
                   >
                     Contacto
                   </a>
