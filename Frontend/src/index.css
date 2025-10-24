@@ -201,6 +201,14 @@
     position: relative;
     z-index: var(--app-z-overlay);
   }
+
+  /* ====== Desactivar imagen de fondo solo en la página de Educación ====== */
+  /* Usar la clase `page-educacion` añadida por el componente para anular el fondo global */
+  body.page-educacion {
+    background-image: none !important;
+    background-color: #f8fafc; /* color de fondo alternativo cuando la imagen está desactivada */
+    background-attachment: scroll !important;
+  }
   
   /* ============================================
    * LANDING PAGE - Sin fondo borroso
