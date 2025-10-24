@@ -6,17 +6,14 @@ import logoSanEmigdio from '../assets/images/Logo_San_Emigdio.png';
 import Button from '../components/ui/Button';
 import Navbar from '../components/layout/Navbar';
 import ImageCarousel from '../components/ui/ImageCarousel';
-
-// Importar imágenes del carrusel
-import carrusel1 from '../assets/images/carrusel/placeholde1.jpg';
-import carrusel2 from '../assets/images/carrusel/placeholder2.png';
+import { getAllCarouselImages } from '../utils/carouselImages';
 
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
 
-  // Imágenes del carrusel
-  const carruselImages = [carrusel1, carrusel2,];
+  // Imágenes del carrusel - cargadas automáticamente
+  const carruselImages = getAllCarouselImages();
 
   // Scroll to top cuando se carga la página
   useEffect(() => {

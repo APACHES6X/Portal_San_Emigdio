@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { getAllCarouselImages } from '../../utils/carouselImages';
 
 interface ImageCarouselProps {
   images: string[];
@@ -35,6 +36,33 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
 
     return () => clearInterval(interval);
   }, [autoPlay, autoPlayInterval, images.length]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (images.length <= 1) return;
+
+      switch (event.key) {
+        case 'ArrowLeft':
+          event.preventDefault();
+          setCurrentIndex((prevIndex) => 
+            prevIndex === 0 ? images.length - 1 : prevIndex - 1
+          );
+          break;
+        case 'ArrowRight':
+          event.preventDefault();
+          setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+          break;
+        case ' ':
+          event.preventDefault();
+          setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+          break;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [images.length]);
 
   const goToPrevious = () => {
     setCurrentIndex((prevIndex) => 
@@ -71,14 +99,16 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
             {images.map((image, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 px-2"
+                className="flex-shrink-0 px-1"
                 style={{ width: `${100 / visibleSlides}%` }}
               >
-                <img
-                  src={image}
-                  alt={`Imagen ${index + 1}`}
-                  className="w-full h-80 object-cover rounded-[20%] shadow-lg"
-                />
+                <div className="w-full h-80 flex items-center justify-center rounded-[20%] shadow-lg overflow-hidden">
+                  <img
+                    src={image}
+                    alt={`Imagen ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             ))}
           </motion.div>
@@ -89,17 +119,17 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
           <>
             <button
               onClick={goToPrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/30 transition-all duration-300 z-10"
+              className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 backdrop-blur-sm text-white p-3 rounded-full hover:bg-black/70 transition-all duration-300 z-10 shadow-lg border border-white/20"
               aria-label="Imagen anterior"
             >
-              <ChevronLeft size={24} />
+              <ChevronLeft size={28} />
             </button>
             <button
               onClick={goToNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/30 transition-all duration-300 z-10"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 backdrop-blur-sm text-white p-3 rounded-full hover:bg-black/70 transition-all duration-300 z-10 shadow-lg border border-white/20"
               aria-label="Siguiente imagen"
             >
-              <ChevronRight size={24} />
+              <ChevronRight size={28} />
             </button>
           </>
         )}
@@ -127,28 +157,28 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
 
   // Modo single image (original)
   return (
-    <div className={`relative w-full h-full overflow-hidden ${className}`}>
+    <div className={`relative w-full h-full ${className}`}>
       {/* Main image container */}
-      <div className="relative w-full h-full">
+      <div className="relative w-full h-full flex items-center justify-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentIndex}
-            initial={{ opacity: 0, x: 300 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -300 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="w-full h-full"
+            className="w-full h-full flex items-center justify-center"
           >
             <img
               src={images[currentIndex]}
               alt={`Imagen ${currentIndex + 1}`}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover rounded-[20%] shadow-lg"
             />
           </motion.div>
         </AnimatePresence>
 
         {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
       </div>
 
       {/* Navigation controls */}
@@ -156,17 +186,17 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
         <>
           <button
             onClick={goToPrevious}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/30 transition-all duration-300 z-10"
+            className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 backdrop-blur-sm text-white p-3 rounded-full hover:bg-black/70 transition-all duration-300 z-10 shadow-lg border border-white/20"
             aria-label="Imagen anterior"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={28} />
           </button>
           <button
             onClick={goToNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/30 transition-all duration-300 z-10"
+            className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 backdrop-blur-sm text-white p-3 rounded-full hover:bg-black/70 transition-all duration-300 z-10 shadow-lg border border-white/20"
             aria-label="Siguiente imagen"
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={28} />
           </button>
         </>
       )}
