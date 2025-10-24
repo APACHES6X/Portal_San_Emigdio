@@ -12,27 +12,13 @@ type NavLinkDef = {
 
 const LINKS: NavLinkDef[] = [
   { name: 'Inicio', to: '/' },
-  { 
-    name: 'Educación',
-    submenu: [
-      { name: 'Actividades', to: '/educacion/actividades' },
-      { name: 'Material Académico', to: '/educacion/material-academico' },
-      { name: 'Artículos Científicos', to: '/educacion/articulos-cientificos' },
-      { name: 'Capacitaciones', to: '/educacion/capacitaciones' },
-    ]
-  },
   
-  { 
-    name: 'Multimedia',
-    submenu: [
-      { name: 'Home', to: '/multimedia' },
-      { name: 'Videos', to: '/multimedia/videos' },
-      { name: 'Fotos', to: '/multimedia/fotos' },
-      { name: 'Audios', to: '/multimedia/audios' },
-    ]
-  },
+  {name: 'Educación', to: '/education'},
+  
+  { name: 'Multimedia', to: '/multimedia'},
   
   { name: 'Noticias', to: '/noticias' },
+
   { name: 'Contacto', to: '/contacto' },
 ];
 
