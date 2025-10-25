@@ -162,14 +162,14 @@
   }
   
   /* ============================================
-   * GLOBAL GLASS BACKGROUND - Fondo glass global
-   * Este fondo se aplica a TODA la aplicación
-   * ============================================ */
+   * AUTH GLASS BACKGROUND - Fondo glass para el Sistema de Autenticación
+   * Este fondo se aplica al Login, Tipos de usuarios Registro, Recuperación de Contraseña
+  /* ============================================ */
   body {
     @apply antialiased text-slate-900;
     color: var(--app-text-primary);
     
-    /* Fondo glass unificado para toda la app */
+    /* Fondo glass unificado para toda la app del sistema de autenticación */
     background-image: url('./assets/images/Parque_San_Emigdio.jpg');
     background-size: cover;
     background-position: center;
@@ -181,7 +181,7 @@
     position: relative;
   }
   
-  /* Glass overlay para todas las páginas */
+  /* Glass overlay para todas las páginas del sistema de autenticación */
   body::before {
     content: '';
     position: fixed;
@@ -196,11 +196,15 @@
     pointer-events: none;
   }
   
-  /* Asegurar que el contenido esté por encima del blur */
+  /* Asegurar que el contenido esté por encima del blur del overlay */
   body > * {
     position: relative;
     z-index: var(--app-z-overlay);
   }
+
+  /* ============================================ 
+    *Final de la estructura base del Glass Background
+  /* ============================================ */
 
   /* ====== Desactivar imagen de fondo solo en la página de Educación ====== */
   /* Usar la clase `page-educacion` añadida por el componente para anular el fondo global */
