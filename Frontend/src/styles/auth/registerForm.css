@@ -956,7 +956,7 @@
   
   /* Fixed padding container (no scroll here) / Contenedor con padding fijo (sin scroll aquí) */
   padding: 1px 2px 1px 1px;                    /* Minimal padding / Relleno mínimo */
-  max-height: 240px;                           /* Maximum height / Altura máxima */
+  max-height: 280px;                           /* Maximum height / Altura máxima */
   overflow: hidden;                            /* Hide overflow / Ocultar desbordamiento */
   display: flex;                               /* Flexbox layout / Diseño flexbox */
   flex-direction: column;                      /* Vertical layout / Diseño vertical */
@@ -1050,7 +1050,7 @@
  * ============================================ */
 
 .phone-country-option {
-  all: unset;                                  /* Reset all styles / Restablecer todos los estilos */
+  z-index: 1; 
   box-sizing: border-box;                      /* Border box sizing / Tamaño de caja de borde */
   display: flex;                               /* Flexbox layout / Diseño flexbox */
   align-items: center;                         /* Center vertically / Centrar verticalmente */
@@ -1058,18 +1058,16 @@
   gap: 12px;                                   /* Gap between elements / Espacio entre elementos */
   width: 100%;                                 /* Full width / Ancho completo */
   padding: 8px 20px 8px 10px;                  /* Reduced vertical padding / Relleno vertical reducido */
-  font-size: 15px;                             /* Font size / Tamaño de fuente */
-  line-height: 1.4;                            /* Line height / Altura de línea */
+  line-height: 1.2;                            /* Line height / Altura de línea */
   color: #424242;                              /* Dark text color / Color de texto oscuro */
   cursor: pointer;                             /* Pointer cursor / Cursor de puntero */
   user-select: none;                           /* Prevent text selection / Prevenir selección de texto */
-  border-radius: 14px;                         /* Rounded corners / Esquinas redondeadas */
+  border-radius: 16px;                         /* Rounded corners / Esquinas redondeadas */
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
   margin-bottom: 7px;                          /* Space between options / Espacio entre opciones */
   position: relative;                          /* Relative positioning for check / Posicionamiento relativo para check */
   
   /* Subtle hover effect / Efecto hover sutil */
-  background: transparent;                     /* Transparent background / Fondo transparente */
   border: 1px solid transparent;               /* Transparent border / Borde transparente */
 }
 
@@ -1110,7 +1108,7 @@
     rgba(99, 128, 252, 0.1) 50%,
     rgba(74, 107, 252, 0.12) 100%
   );
-  border: 2px solid rgba(74, 107, 252, 0.35);  /* Primary border / Borde primario */
+  border: 3px solid rgba(74, 107, 252, 0.35);  /* Primary border / Borde primario */
   font-weight: 600;                            /* Bold font / Fuente negrita */
   color: #415dfc;                              /* Primary color / Color primario */
   position: relative;                          /* Relative positioning / Posicionamiento relativo */
@@ -1164,114 +1162,26 @@
     inset 0 -1px 3px rgba(74, 107, 252, 0.15), /* Enhanced bottom shadow / Sombra inferior mejorada */
     0 3px 12px rgba(74, 107, 252, 0.25);       /* Enhanced outer shadow / Sombra exterior mejorada */
 }
-
-/* Country option focus state / Estado de foco de opción de país */
-.phone-country-option:focus-visible {
-  outline: 2px solid rgba(74, 107, 252, 0.5);  /* Focus outline / Contorno de foco */
-  outline-offset: 2px;                         /* Outline offset / Desplazamiento del contorno */
-}
-
 /* ============================================
  * PHONE COUNTRY FLAG / BANDERA DE PAÍS DE TELÉFONO
- * Flag image styling with visual enhancements
- * Estilo de imagen de bandera con mejoras visuales
- * Crisp rendering and shadow effects
- * Renderizado nítido y efectos de sombra
  * ============================================ */
 
 .phone-country-flag {
   width: 32px;                                 /* Flag width / Ancho de bandera */
-  height: 24px;                                /* Flag height / Altura de bandera */
-  border-radius: 2px;                          /* Rounded corners / Esquinas redondeadas */
+  height: 23px;                                /* Flag height / Altura de bandera */
+  border-radius: 6px;                          /* Rounded corners / Esquinas redondeadas */
   flex-shrink: 0;                              /* Prevent shrinking / Prevenir encogimiento */
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
   position: relative;                          /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
-  overflow: hidden;                            /* Contain gradient / Contener degradado */
-  
-  /* Visual improvements for flags / Mejoras visuales para banderas */
-  border: 1px solid rgba(0, 0, 0, 0.15);       /* Defined border for sharpness / Borde definido para nitidez */
-  
-  /* Base shadow: Subtle and precise / Sombra base: Sutil y precisa */
-  box-shadow: 
-    0 1px 2px rgba(0, 0, 0, 0.1),              /* Main shadow / Sombra principal */
-    0 0 0 0.5px rgba(0, 0, 0, 0.05);           /* Border shadow / Sombra de borde */
-  
-  /* Improve SVG sharpness / Mejorar nitidez de SVG */
-  image-rendering: crisp-edges;                /* Crisp edges / Bordes nítidos */
-  -webkit-backface-visibility: hidden;         /* Webkit backface / Cara posterior webkit */
-  backface-visibility: hidden;                 /* Backface / Cara posterior */
-  
-  /* Edge smoothing / Suavizado de bordes */
-  -webkit-font-smoothing: antialiased;         /* Webkit smoothing / Suavizado webkit */
-  -moz-osx-font-smoothing: grayscale;          /* Firefox smoothing / Suavizado firefox */
-  
-  /* Enhanced contrast and saturation / Contraste y saturación mejorados */
-  filter: contrast(1.05) saturate(1.1);        /* Visual enhancement / Mejora visual */
-  
-  /* Prevent white spaces on edges / Prevenir espacios blancos en bordes */
-  overflow: hidden;                            /* Hide overflow / Ocultar desbordamiento */
-  display: block;                              /* Block display / Visualización en bloque */
-}
-
-/* Flag hover state / Estado hover de bandera */
-.phone-country-option:hover .phone-country-flag {
-  transform: scale(1.08);                      /* Scale up / Escalar */
-  border-color: rgba(74, 107, 252, 0.4);       /* Blue border / Borde azul */
-  
-  /* Hover shadow: Follows flag shape / Sombra hover: Sigue la forma de la bandera */
-  box-shadow: 
-    0 2px 4px rgba(74, 107, 252, 0.15),        /* Blue main shadow / Sombra principal azul */
-    0 1px 2px rgba(0, 0, 0, 0.1),              /* Dark secondary shadow / Sombra secundaria oscura */
-    inset 0 1px 4px rgba(255, 255, 255, 0.3),  /* Inner top highlight / Resaltado superior interior */
-    inset 0 -2px 4px rgba(0, 0, 0, 0.1),       /* Inner bottom shadow / Sombra inferior interior */
-    0 0 0 1px rgba(74, 107, 252, 0.2);         /* Blue ring / Anillo azul */
-}
-
-/* Flag glow effect on hover / Efecto de brillo de bandera en hover */
-.phone-country-option:hover .phone-country-flag::after {
-  content: '';                                 /* Empty content / Contenido vacío */
-  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
-  inset: -1px;                                 /* Cover flag / Cubrir bandera */
-  background: linear-gradient(
-    135deg,
-    rgba(74, 107, 252, 0.2) 0%,
-    rgba(99, 128, 252, 0.1) 50%,
-    rgba(74, 107, 252, 0.05) 100%
-  );
-  border-radius: inherit;                      /* Inherit border radius / Heredar radio de borde */
-  pointer-events: none;                        /* Ignore pointer events / Ignorar eventos de puntero */
-  opacity: 0;                                  /* Start transparent / Comenzar transparente */
-  animation: flagGlow 0.2s ease forwards;      /* Glow animation / Animación de brillo */
-}
-
-/* Flag glow animation / Animación de brillo de bandera */
-@keyframes flagGlow {
-  to {
-    opacity: 1;                                /* End opaque / Terminar opaco */
-  }
-}
-
-/* Selected flag state / Estado de bandera seleccionada */
-.phone-country-option.selected .phone-country-flag {
-  border-color: rgba(74, 107, 252, 0.5);       /* Blue border / Borde azul */
-  
-  /* Selected shadow: Precise shape following border-radius / Sombra seleccionada: Forma precisa siguiendo border-radius */
-  box-shadow: 
-    0 2px 5px rgba(74, 107, 252, 0.2),         /* Blue main shadow / Sombra principal azul */
-    0 1px 3px rgba(74, 107, 252, 0.15),        /* Blue soft shadow / Sombra suave azul */
-    0 0 0 1.5px rgba(74, 107, 252, 0.25);      /* Thicker blue ring / Anillo azul más grueso */
-  
-  filter: contrast(1.1) saturate(1.2);         /* Enhanced visual / Visual mejorado */
+  overflow: hidden;                            /* Contain gradient / Contener degradado */                    /* Block display / Visualización en bloque */
 }
 
 /* ============================================
  * PHONE COUNTRY CODE / CÓDIGO DE PAÍS DE TELÉFONO
- * Country dialing code display
- * Visualización de código de marcación de país
  * ============================================ */
 
 .phone-country-code {
-  font-size: 15px;                             /* Font size / Tamaño de fuente */
+  font-size: 16px;                             /* Font size / Tamaño de fuente */
   font-weight: 600;                            /* Bold font / Fuente negrita */
   color: inherit;                              /* Inherit color / Heredar color */
   letter-spacing: 0.01em;                      /* Letter spacing / Espaciado de letras */
@@ -1280,11 +1190,6 @@
   padding-right: -20px;                        /* Less space before scrollbar / Menos espacio antes del scrollbar */
   margin-left: 20px;                           /* Push code to the right / Empujar código a la derecha */
   transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth color transition / Transición suave de color */
-}
-
-/* Selected country code color / Color de código de país seleccionado */
-.phone-country-option.selected .phone-country-code {
-  color: #415dfc;                              /* Primary color / Color primario */
 }
 
 /* ============================================
@@ -1922,78 +1827,5 @@
 }
 
 /* ============================================
- * PERFORMANCE METRICS / MÉTRICAS DE RENDIMIENTO
- * ============================================
- * 
- * LIGHTHOUSE SCORES (Target):
- * - Performance: 95+ / 100
- * - Accessibility: 100 / 100
- * - Best Practices: 100 / 100
- * - SEO: 100 / 100
- * 
- * CORE WEB VITALS:
- * - LCP (Largest Contentful Paint): < 2.5s
- * - FID (First Input Delay): < 100ms
- * - CLS (Cumulative Layout Shift): < 0.1
- * 
- * CSS METRICS:
- * - Total Size: ~55KB (uncompressed)
- * - Gzipped Size: ~10KB
- * - Selectors: ~450
- * - Rules: ~380
- * - Media Queries: 18+
- * 
- * BROWSER SUPPORT:
- * - Chrome 90+: ✅ Full support / Soporte completo
- * - Firefox 88+: ✅ Full support / Soporte completo
- * - Safari 14+: ✅ Full support / Soporte completo
- * - Edge 90+: ✅ Full support / Soporte completo
- * - IE 11: ⚠️ Partial support (fallbacks included) / Soporte parcial (respaldos incluidos)
- * 
- * FEATURES IMPLEMENTED / CARACTERÍSTICAS IMPLEMENTADAS:
- * - Multi-step form system / Sistema de formulario multi-paso
- * - Floating label inputs / Entradas con etiquetas flotantes
- * - Custom phone country selector / Selector de país de teléfono personalizado
- * - Password strength indicator / Indicador de fortaleza de contraseña
- * - Real-time validation / Validación en tiempo real
- * - Responsive design (320px - 8K) / Diseño responsivo (320px - 8K)
- * - Touch device optimization / Optimización para dispositivos táctiles
- * - High contrast mode support / Soporte de modo de alto contraste
- * - Reduced motion support / Soporte de movimiento reducido
- * - RTL language support / Soporte de idiomas RTL
- * - Retina display optimization / Optimización para pantallas retina
- * - GPU acceleration / Aceleración de GPU
- * - Smooth animations / Animaciones suaves
- * - Accessibility features / Características de accesibilidad
- * 
- * ============================================ */
-
-/* ============================================
- * END OF FILE / FIN DEL ARCHIVO
- * Component-specific styles for register form
- * Estilos específicos de componentes para formulario de registro
- * 
- * Total classes documented: 45+ main classes
- * Total de clases documentadas: 45+ clases principales
- * 
- * Layout styles → register.css
- * Estilos de layout → register.css
- * 
- * REVISION HISTORY / HISTORIAL DE REVISIONES:
- * - v4.0.0: Complete documentation with bilingual comments
- * - v4.0.0: Documentación completa con comentarios bilingües
- * - Elite premium design for phone dropdown
- * - Diseño elite premium para dropdown de teléfono
- * - Enhanced accessibility features
- * - Características de accesibilidad mejoradas
- * - Optimized for all devices and resolutions
- * - Optimizado para todos los dispositivos y resoluciones
- * 
- * MAINTAINER / MANTENEDOR:
- * Portal CEA San Emigdio Development Team
- * Equipo de Desarrollo del Portal CEA San Emigdio
- * 
- * LAST UPDATED / ÚLTIMA ACTUALIZACIÓN:
- * October 2025 / Octubre 2025
- * 
- * ============================================ */
+            Fin de los Estilos
+/* ============================================*/
