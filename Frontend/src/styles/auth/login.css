@@ -387,7 +387,7 @@
 .loginInputField:not(:placeholder-shown) + .loginInputLabel {
   top: -9px;                                   /* Move up / Mover arriba */
   left: 12px;                                  /* Adjust left position / Ajustar posición izquierda */
-  font-size: var(--login-font-size-xs);        /* Smaller font / Fuente más pequeña */
+  font-size: var(--login-font-size-sm);        /* Smaller font / Fuente más pequeña */
   padding: 0 6px;                              /* Horizontal padding / Relleno horizontal */
   color: var(--login-primary-color);           /* Primary color / Color primario */
   background-color: rgba(255, 255, 255, 0.98); /* White background / Fondo blanco */
@@ -1462,18 +1462,6 @@ a:hover [class*=" heroicon-"] {
  * Enhanced focus states for accessibility
  * Estados de foco mejorados para accesibilidad
  * ============================================ */
-
-/* Remove default outline for mouse users / Remover outline por defecto para usuarios de mouse */
-*:focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* Enhanced focus for keyboard users / Foco mejorado para usuarios de teclado */
-*:focus-visible {
-  outline: 2px solid var(--login-primary-color);
-  outline-offset: 2px;
-  border-radius: var(--login-radius-sm);
-}
 
 /* Focus within for containers / Foco dentro para contenedores */
 .loginCard:focus-within {
