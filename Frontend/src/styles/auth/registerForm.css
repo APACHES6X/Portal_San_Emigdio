@@ -296,13 +296,13 @@
   align-items: center;                         /* Align items to center / Alinear elementos al centro */
   gap: 6px;                                    /* Gap between icon and text / Espacio entre ícono y texto */
   padding: 6px 10px;                           /* Container padding / Relleno del contenedor */
-  background-color: var(--login-error-bg);     /* Error background / Fondo de error */
-  color: var(--login-error-color);             /* Error text color / Color de texto de error */
-  border-left: 3px solid var(--login-error-border); /* Error left border / Borde izquierdo de error */
-  border-radius: var(--login-radius-lg);       /* Rounded corners / Esquinas redondeadas */
-  font-size: 13px;                             /* Small font size / Tamaño de fuente pequeño */
-  line-height: 1.3;                            /* Line height / Altura de línea */
-  animation: loginErrorSlideIn var(--login-transition-normal); /* Slide-in animation / Animación de deslizamiento */
+  background-color: var(--register-error-bg);     /* Error background / Fondo de error */
+  color: var(--register-border-error);             /* Error text color / Color de texto de error */
+  border-left: 3px solid var(--register-border-error); /* Error left border / Borde izquierdo de error */
+  border-radius: var(--register-radius-md);       /* Rounded corners / Esquinas redondeadas */
+  font-size: 12.5px;                             /* Small font size / Tamaño de fuente pequeño */
+  line-height: 1.2;                            /* Line height / Altura de línea */
+  animation: registerErrorSlideIn var(--register-transition-base); /* Slide-in animation / Animación de deslizamiento */
   position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
   left: 0;                                     /* Left position / Posición izquierda */
   right: 0;                                    /* Right position / Posición derecha */
@@ -1057,7 +1057,7 @@
   justify-content: space-between;              /* Space between items / Espacio entre elementos */
   gap: 12px;                                   /* Gap between elements / Espacio entre elementos */
   width: 100%;                                 /* Full width / Ancho completo */
-  padding: 8px 20px 8px 10px;                  /* Reduced vertical padding / Relleno vertical reducido */
+  padding: 14px 20px 8px 10px;                  /* Reduced vertical padding / Relleno vertical reducido */
   line-height: 1.2;                            /* Line height / Altura de línea */
   color: #424242;                              /* Dark text color / Color de texto oscuro */
   cursor: pointer;                             /* Pointer cursor / Cursor de puntero */
@@ -1173,7 +1173,9 @@
   flex-shrink: 0;                              /* Prevent shrinking / Prevenir encogimiento */
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
   position: relative;                          /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
-  overflow: hidden;                            /* Contain gradient / Contener degradado */                    /* Block display / Visualización en bloque */
+  overflow: hidden;                            /* Contain gradient / Contener degradado */
+  text-align: center;
+  bottom: 2px;
 }
 
 /* ============================================
@@ -1182,12 +1184,14 @@
 
 .phone-country-code {
   font-size: 16px;                             /* Font size / Tamaño de fuente */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  overflow: hidden;                            /* Prevent overflow / Prevenir desbordamiento */
   font-weight: 600;                            /* Bold font / Fuente negrita */
+  max-height: 40px;                           /* Maximum height / Altura máxima */
+  height: 22px;
   color: inherit;                              /* Inherit color / Heredar color */
-  letter-spacing: 0.01em;                      /* Letter spacing / Espaciado de letras */
-  flex: 1;                                     /* Flex grow / Crecimiento flex */
   text-align: center;                          /* Center text / Centrar texto */
-  padding-right: -20px;                        /* Less space before scrollbar / Menos espacio antes del scrollbar */
+  padding-right: 20px;                        /* Less space before scrollbar / Menos espacio antes del scrollbar */
   margin-left: 20px;                           /* Push code to the right / Empujar código a la derecha */
   transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth color transition / Transición suave de color */
 }
