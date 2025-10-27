@@ -9,48 +9,98 @@
 @tailwind components;
 @tailwind utilities;
 
+
+
+/* =============================================================================
+ * TIPOGRAFIA / ESTILOS DE SECCIONES (EDUCACIÓN, MULTIMEDIA, NOTICIAS, CONTACTO)===============================================================================*/
+
+:root{
+
+  /*Fondo degradado de la pagina de incio y secciones*/
+
+  --secciones-bg-gradient:linear-gradient(135deg, 
+    #0D4D2A 0%,
+    #1E6E3C 25%,
+    #2E8B57 50%,
+    #3DAF5E 75%,
+    #7DC890 100%
+  );
+
+
+
+  /* === Título del encabezado === */
+  --secciones-title-gradient:  linear-gradient(135deg, #FFFFFF 0%, #E0F2F1 100%);
+  --secciones-font-family: "Verdana";
+  --secciones-font-weight: 700;
+  --secciones-title-size: 4.8rem;
+  --secciones-letter-spacing: -0.5px;
+  --secciones-line-height: 1.5;
+  --secciones-title-spacing: 10px;
+  --secciones-subtitle-align: center;
+
+
+
+
+  /* === Subtítulo del encabezado === */
+  --secciones-subtitle-gradient:  #ECEFF1;
+  --secciones-subtitle-weight: 600;
+  --secciones-subtitle-size: 1.4rem;
+  --secciones-subtitle-align: center;
+  --secciones-font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+}
+
+
+.secciones-main-title {
+  background: var(--secciones-title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-align: var(--secciones-title-align);
+  font-family: var(--secciones-font-family);
+  font-weight: var(--secciones-font-weight);
+  font-size: var(--secciones-title-size);
+  letter-spacing: var(--secciones-letter-spacing);
+  line-height: var(--secciones-line-height);
+  padding-bottom: var(--secciones-title-spacing);
+  text-align: var(--secciones-subtitle-align);
+
+}
+
+.secciones-main-subtitle {
+  background: var(--secciones-subtitle-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-align: var(--secciones-subtitle-align);
+  font-weight: var(--secciones-subtitle-weight);
+  font-size: var(--secciones-subtitle-size);
+  font-family: var(--secciones-font-family);
+}
+
+
+
+
+
+
+
 /* ============================================
  * DESIGN TOKENS GLOBALES - Sistema de Auth
  * Tokens de diseño unificados para toda la aplicación
  * ============================================ */
 
 :root {
-  /* === PRIMARY COLORS / COLORES PRINCIPALES === */
-  --app-primary: #415dfc;
-  --app-primary-hover: #2440db;
-  --app-primary-light: rgba(65, 93, 252, 0.08);
-  --app-primary-focus: rgba(65, 93, 252, 0.12);
-  
-  /* === STATE COLORS / COLORES DE ESTADO === */
-  --app-success: #10b981;
-  --app-error: #ef4444;
-  --app-error-bg: #ffebee;
-  --app-warning: #f59e0b;
-  --app-info: #3b82f6;
-  
-  /* === TEXT COLORS / COLORES DE TEXTO === */
-  --app-text-primary: #1a1f36;
-  --app-text-secondary: #5f6368;
-  --app-text-tertiary: #9ca3af;
-  --app-text-dark: #202124;
-  --app-text-title: #1a1f36;
-  --app-text-link: #1a73e8;
-  --app-text-link-hover: #1557b0;
   
   /* === BACKGROUND COLORS / COLORES DE FONDO === */
-  --app-bg-white: #ffffff;
+  --app-bg-white: #043312;
   --app-bg-disabled: #f5f5f5;
   --app-bg-secondary: #f8fafc;
   --app-bg-tertiary: rgba(255, 255, 255, 0.98);
   --app-bg-box: linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.96));
   --app-bg-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
   --app-bg-accent: linear-gradient(90deg, #415dfc, #2440db);
-  
-  /* === BORDER COLORS / COLORES DE BORDE === */
-  --app-border-primary: #dadce0;
-  --app-border-secondary: #e5e7eb;
-  --app-border-focus: #415dfc;
-  --app-border-error: #d32f2f;
   
   /* === SPACING SCALE / ESCALA DE ESPACIADO === */
   --app-spacing-xs: 0.25rem;
@@ -162,14 +212,14 @@
   }
   
   /* ============================================
-   * AUTH GLASS BACKGROUND - Fondo glass para el Sistema de Autenticación
-   * Este fondo se aplica al Login, Tipos de usuarios Registro, Recuperación de Contraseña
-  /* ============================================ */
+   * GLOBAL GLASS BACKGROUND - Fondo glass global
+   * Este fondo se aplica a TODA la aplicación
+   * ============================================ */
   body {
     @apply antialiased text-slate-900;
     color: var(--app-text-primary);
     
-    /* Fondo glass unificado para toda la app del sistema de autenticación */
+    /* Fondo con imagen del parque */
     background-image: url('./assets/images/Parque_San_Emigdio.jpg');
     background-size: cover;
     background-position: center;
@@ -181,7 +231,7 @@
     position: relative;
   }
   
-  /* Glass overlay para todas las páginas del sistema de autenticación */
+  /* Glass overlay para todas las páginas */
   body::before {
     content: '';
     position: fixed;
@@ -189,30 +239,80 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: var(--app-bg-overlay);
-    backdrop-filter: blur(var(--app-blur-base));
-    -webkit-backdrop-filter: blur(var(--app-blur-base));
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     z-index: var(--app-z-base);
     pointer-events: none;
   }
   
-  /* Asegurar que el contenido esté por encima del blur del overlay */
+  /* Asegurar que el contenido esté por encima del blur */
   body > * {
     position: relative;
     z-index: var(--app-z-overlay);
   }
 
-  /* ============================================ 
-    *Final de la estructura base del Glass Background
-  /* ============================================ */
-
-  /* ====== Desactivar imagen de fondo solo en la página de Educación ====== */
-  /* Usar la clase `page-educacion` añadida por el componente para anular el fondo global */
-  body.page-educacion {
-    background-image: none !important;
-    background-color: #f8fafc; /* color de fondo alternativo cuando la imagen está desactivada */
-    background-attachment: scroll !important;
+  /* ============================================
+   * TEMA VERDE - PÁGINAS PRINCIPALES
+   * Aplica solo a páginas principales (no auth)
+   * ============================================ */
+  /* Reset para todas las páginas */
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
   }
+
+  /* Estilo para páginas de autenticación */
+  body:not(.main-page) {
+    background-image: url('./assets/images/Parque_San_Emigdio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  /* Fondo degradado verde para páginas de navegación */
+  body.main-pages {
+    background: var(--secciones-bg-gradient);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+  
+
+
+  /* Asegurar que no haya imagen de fondo en las páginas principales */
+  body.main-page::before {
+    display: none;
+  }
+
+
+  /* Contenedor principal para páginas con tema verde */
+  .main-content {
+    @apply w-full py-24;
+    /* Removido el background-color para usar el degradado global */
+  }
+
+  /* Títulos para páginas principales */
+  .main-title {
+    @apply text-4xl font-bold mb-6 text-center pt-8;
+    color: var(--app-text-primary);
+  }
+
+  /* Subtítulos para páginas principales */
+  .main-subtitle {
+    @apply text-lg text-center px-4 mb-16;
+    color: var(--app-text-secondary);
+  }
+
+
   
   /* ============================================
    * TYPOGRAPHY GLOBAL - Tipografía global
@@ -306,8 +406,8 @@
   .app-primary-button:hover:not(:disabled) {
     background: var(--app-primary-focus);
     transform: translateX(4px);
-    box-shadow: 0 6px 12px rgba(65, 93, 252, 0.12);
-    color: #212529;
+    box-shadow: 0 6px 12px #9BC8A0;
+    color: #9BC8A0;
   }
   
   .app-primary-button:active:not(:disabled) {
