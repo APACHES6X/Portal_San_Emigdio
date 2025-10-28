@@ -439,10 +439,10 @@
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  background-color: var(--login-error-bg);
-  color: var(--login-error-color);
-  border-left: 3px solid var(--login-error-border);
-  border-radius: var(--register-radius-lg);
+  background-color: var(--register-error-bg);
+  color: var(--register-border-error);
+  border-left: 3px solid var(--register-border-error);
+  border-radius: var(--register-radius-md);
   font-size: 12.5px;
   line-height: 1.2;
   animation: registerErrorSlideIn var(--register-transition-base);

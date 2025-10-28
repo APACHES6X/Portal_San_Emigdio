@@ -8,6 +8,8 @@ import ForgotPassword from './pages/auth/ForgotPassword';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/profile/Profile';
 import EducationPage from './pages/EducationPage/EducationPage';
+import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
+import NewsPage from './pages/NewsPage/NewsPage';
 
 
 import './App.css';
@@ -28,6 +30,10 @@ const App: React.FC = () => {
           <Route path="/education" element={<EducationPage />} />
 
           {/* Rutas de Multimedia */}
+          <Route path="/multimedia" element={<MultimediaPage />} />
+
+          {/* Rutas de Noticias */}
+          <Route path="/noticias" element={<NewsPage />} />
 
           {/* Rutas protegidas */}
           <Route path="/dashboard" element={<Dashboard />} />

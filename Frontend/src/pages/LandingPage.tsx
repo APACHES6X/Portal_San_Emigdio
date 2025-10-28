@@ -86,6 +86,10 @@ const LandingPage: React.FC = () => {
         />
       </section>
 
+      <h1 className='secciones-main-title'>San Emigdio</h1>
+
+      <p className='secciones-main-subtitle'>En un inicio la hacienda San Emigdio perteneció a una compañía de electricidad, los cuales se encargaban de la construcción de las plantas de energía del municipio de Palmira.</p>
+
 
 
       {/* Historia de San Emigdio */}

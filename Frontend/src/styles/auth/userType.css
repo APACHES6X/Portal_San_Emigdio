@@ -141,34 +141,24 @@
 
 /* ============================================
  * MAIN CONTAINER / CONTENEDOR PRINCIPAL
+ * Full viewport userType container
+ * Contenedor de selección de tipo de usuario de pantalla completa
+ * ⚠️ NOTA: El fondo glass está definido en index.css (global)
  * ============================================ */
-
 .userTypeContainer {
-  min-height: 100vh;                                                /* Full viewport height for centering / Altura completa del viewport para centrado */
-  display: flex;                                                    /* Flexbox for perfect vertical and horizontal centering / Flexbox para centrado vertical y horizontal perfecto */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-image: url('../../assets/images/Parque_San_Emigdio.jpg'); /* Background image / Imagen de fondo */
-  background-size: cover;                                           /* Cover entire container / Cubrir todo el contenedor */
-  background-position: center;                                      /* Center background image / Centrar imagen de fondo */
-  background-repeat: no-repeat;                                     /* No repeat for background / Sin repetición para fondo */
-  padding: var(--userType-spacing-xl);                             /* Padding to prevent edge touching / Padding para prevenir toque de bordes */
-  position: relative;                                               /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
-  overflow: hidden;                                                /* Hide overflow for clean edges / Ocultar desbordamiento para bordes limpios */
-}
-
-/* Glassmorphism overlay effect / Efecto de superposición glassmorphism */
-.userTypeContainer::before {
-  content: '';                                                      /* Empty content required for pseudo-element / Contenido vacío requerido para pseudo-elemento */
-  position: absolute;                                               /* Cover entire container / Cubrir todo el contenedor */
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--userType-bg-overlay);                          /* Gradient overlay / Superposición degradada */
-  backdrop-filter: blur(12px);                                      /* Blur effect for glassmorphism / Efecto de desenfoque para glassmorphism */
-  -webkit-backdrop-filter: blur(12px);                             /* Safari/WebKit support / Soporte Safari/WebKit */
+  height: 100vh;                               /* Full viewport height / Altura completa del viewport */
+  min-height: 100vh;                           /* Minimum viewport height / Altura mínima del viewport */
+  overflow: hidden;                            /* Hide overflow content / Ocultar contenido desbordado */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  flex-direction: column;                      /* Vertical layout / Diseño vertical */
+  align-items: center;                         /* Horizontal centering / Centrado horizontal */
+  justify-content: center;                     /* Vertical centering / Centrado vertical */
+  padding: var(--userType-spacing-xl);         /* Container padding / Relleno del contenedor */
+  position: fixed;                             /* Fixed positioning / Posicionamiento fijo */
+  top: 0;                                      /* Align to top / Alinear arriba */
+  left: 0;                                     /* Align to left / Alinear a la izquierda */
+  right: 0;                                    /* Align to right / Alinear a la derecha */
+  bottom: 0;                                   /* Align to bottom / Alinear abajo */
 }
 
 /* ============================================
@@ -176,7 +166,7 @@
  * ============================================ */
 
 .userTypeBox {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.96)); /* Gradient background for card depth / Fondo degradado para profundidad de tarjeta */
+  background: linear-gradient(145deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.98)); /* Gradient background for card depth / Fondo degradado para profundidad de tarjeta */
   box-shadow: var(--userType-shadow-card), var(--userType-shadow-inset), var(--userType-shadow-border); /* Layered shadows for realistic depth / Sombras en capas para profundidad realista */
   border-radius: var(--userType-radius-2xl);                        /* Extra large rounded corners / Esquinas extra redondeadas */
   padding: 35px 40px;                                               /* Comfortable padding for content / Padding cómodo para contenido */
@@ -190,8 +180,7 @@
   margin: 0 auto;                                                   /* Center horizontally / Centrar horizontalmente */
   position: relative;                                               /* Relative positioning for stacking context / Posicionamiento relativo para contexto de apilamiento */
   z-index: var(--userType-z-content);                              /* Content layer z-index / Z-index de capa de contenido */
-  backdrop-filter: blur(12px);                                      /* Glassmorphism blur effect / Efecto de desenfoque glassmorphism */
-  -webkit-backdrop-filter: blur(12px);                             /* Safari/WebKit blur support / Soporte de desenfoque Safari/WebKit */
+  /* backdrop-filter removido - el blur global es suficiente */
   height: 90vh;
   max-height: 90vh;
   overflow: hidden;
@@ -425,13 +414,12 @@
   display: flex;                                                    /* Flexbox for icon and text alignment / Flexbox para alineación de icono y texto */
   align-items: center;
   justify-content: center;
-  min-width: 120px;                                                 /* Minimum width for comfortable clicking / Ancho mínimo para clic cómodo */
+  min-width: 150px;                                                 /* Minimum width for comfortable clicking / Ancho mínimo para clic cómodo */
   gap: 6px;                                                         /* Gap between icon and text / Espacio entre icono y texto */
   padding: var(--userType-spacing-sm) var(--userType-spacing-md); /* Comfortable padding / Padding cómodo */
   color: var(--userType-primary);                                  /* Primary color text / Texto de color primario */
-  font-family: var(--userType-font-family);                        /* Modern font stack / Pila de fuentes moderna */
   font-size: var(--userType-font-size-sm);                         /* Small font size / Tamaño de fuente pequeño */
-  font-weight: 501;                                                 /* Medium font weight / Peso de fuente medio */
+  font-weight: var(--userType-font-weight-semibold);                                                 /* Medium font weight / Peso de fuente medio */
   border-radius: var(--userType-radius-lg);                        /* Rounded corners / Esquinas redondeadas */
   border: none;                                                     /* No border / Sin borde */
   cursor: pointer;                                                  /* Pointer cursor for interactivity / Cursor de puntero para interactividad */
@@ -439,26 +427,13 @@
   background: rgba(65, 93, 252, 0.12) !important;                  /* Light primary background / Fondo primario claro */
   box-shadow: 0 4px 8px rgba(65, 93, 252, 0.12) !important;       /* Subtle shadow / Sombra sutil */
   transform: translateY(0);                                         /* Normal position / Posición normal */
-  z-index: var(--userType-z-button);                               /* Button layer z-index / Z-index de capa de botón */
 }
 
 /* Back button hover effect / Efecto hover del botón de retroceso */
 .userTypeBackButton:hover:not(:disabled) {
   background: var(--userType-primary-light-hover);                 /* Darker background on hover / Fondo más oscuro en hover */
-  transform: translateX(-4px);                                      /* Slide left on hover / Deslizar a la izquierda en hover */
+  transform: translateX(-4px) scale(0.98);                         /* Slide left on hover / Deslizar a la izquierda en hover */
   color: var(--userType-text-primary);                             /* Darker text color / Color de texto más oscuro */
-}
-
-/* Back button focus state for accessibility / Estado de enfoque del botón para accesibilidad */
-.userTypeBackButton:focus-visible {
-  outline: 2px solid var(--userType-primary);                      /* Visible outline for keyboard navigation / Contorno visible para navegación por teclado */
-  outline-offset: 2px;                                              /* Spacing between element and outline / Espaciado entre elemento y contorno */
-  box-shadow: var(--userType-shadow-focus);                        /* Focus ring shadow / Sombra de anillo de enfoque */
-}
-
-/* Back button active state / Estado activo del botón de retroceso */
-.userTypeBackButton:active {
-  transform: translateX(-6px) scale(0.98);                         /* Slightly more movement and scale down / Ligeramente más movimiento y reducción de escala */
 }
 
 /* Disabled button state / Estado de botón deshabilitado */
@@ -1044,11 +1019,7 @@
  * SAFARI SPECIFIC OPTIMIZATIONS
  * ============================================ */
 @supports (-webkit-backdrop-filter: blur(12px)) {
-  .userTypeBox,
-  .userTypeContainer::before {
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
+  /* REMOVIDO - el blur global es suficiente */
 }
 
 /* ============================================
