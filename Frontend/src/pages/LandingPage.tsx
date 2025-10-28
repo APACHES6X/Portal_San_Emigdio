@@ -89,7 +89,7 @@ const LandingPage: React.FC = () => {
 
 
       {/* Historia de San Emigdio */}
-      <section className="pt-16 pb-app-3xl bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50">
+      <section className="py-app-3xl bg-white">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
             {/* Título */}
@@ -127,39 +127,36 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="py-app-3xl">
+      {/* Ubicacion*/}
+      <section className="py-app-3xl bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="app-glass-card p-app-3xl app-card-entrance">
-              <h2 className="text-app-2xl md:text-app-3xl font-app-bold text-text-primary mb-app-md">
-                Únete a Nuestra Comunidad
-              </h2>
-              <p className="text-app-lg text-text-secondary mb-app-2xl">
-                Forma parte del cambio hacia un futuro más sostenible y consciente con el medio ambiente.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-app-lg justify-center">
-                <Button
-                  onClick={() => navigate('/login')}
-                  variant="hero"
-                  size="lg"
-                  leftIcon={<LogIn size={18} />}
-                  rightIcon={<ArrowRight size={18} />}
-                  className="shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35"
-                >
-                  Iniciar Sesión
-                </Button>
-                <Button
-                  onClick={() => navigate('/register')}
-                  variant="hero-outline"
-                  size="lg"
-                  leftIcon={<UserPlus size={18} />}
-                  rightIcon={<ArrowRight size={18} />}
-                  className="shadow-md hover:shadow-lg"
-                >
-                  Registrarse
-                </Button>
+            <motion.h2
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-app-3xl md:text-app-4xl font-app-bold text-green-800 mb-app-lg"
+            >
+              ¿Cómo llegar?
+            </motion.h2>
+            
+            <div className="mb-app-xl">
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.6774799173544!2d-76.2811689!3d3.5483521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3a1bf2f51247f3%3A0xd3160b6b81e11996!2sUnnamed+Road%2C+Palmira%2C+Valle+del+Cauca!5e0!3m2!1ses!2sco!4v169818XXXXXX!5m2!1ses!2sco"
+                  width="100%"
+                  height="450"
+                  style={{ border: 0 }}
+                  allowFullScreen={true}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Ubicación CEA San Emigdio"
+                  className="w-full"
+                ></iframe>
               </div>
+              <p className="mt-app-md text-app-lg text-gray-600">
+                Nos encontramos en: Palmira, Valle del Cauca
+              </p>
             </div>
           </div>
         </div>
