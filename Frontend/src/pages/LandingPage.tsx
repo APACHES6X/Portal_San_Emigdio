@@ -1,16 +1,18 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, LogIn, UserPlus, Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
 import logoSanEmigdio from '../assets/images/Logo_San_Emigdio.png';
-import Button from '../components/ui/Button';
 import Navbar from '../components/layout/Navbar';
 import ImageCarousel from '../components/ui/ImageCarousel';
 import { getAllCarouselImages } from '../utils/carouselImages';
+import { usePageTheme } from "../hooks/usePageTheme";
 
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
+  
+  // Mantener el hook de tema
+  usePageTheme('main-pages', 'pages-landing');
 
   // Imágenes del carrusel - cargadas automáticamente
   const carruselImages = getAllCarouselImages();
@@ -29,50 +31,41 @@ const LandingPage: React.FC = () => {
       });
     }, 100);
 
-    // Agregar clase al body para quitar el fondo borroso
-    document.body.classList.add('landing-page-active');
-
-    // Limpiar timer y clase al desmontar
+    // Limpiar timer al desmontar
     return () => {
       clearTimeout(timer);
-      document.body.classList.remove('landing-page-active');
     };
   }, []);
 
   return (
-    <div className="min-h-screen overflow-y-auto no-blur-bg">
-      <Navbar onLogin={() => navigate('/login')} />
-      
-      {/* Sección de Inicio limpia */}
-      <section className="bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50 py-app-3xl">
+    <div className="min-h-screen">
+      <Navbar />
+      <section className="main-content">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="py-app-3xl"
-            >
-              <img
-                src={logoSanEmigdio}
-                alt="Logo San Emigdio"
-                className="w-32 h-32 mx-auto mb-app-lg object-contain filter drop-shadow-lg"
-                width={128}
-                height={128}
-              />
-              <h1 className="text-app-4xl md:text-app-5xl font-app-bold mb-app-md text-green-800">
-                Bienvenido al Portal CEA San Emigdio
+            <div className="py-app-3xl">
+              <div className="w-[146px] h-[146px] mx-auto mb-app-lg bg-white rounded-3xl flex items-center justify-center shadow-lg">
+                <img
+                  src={logoSanEmigdio}
+                  alt="Logo San Emigdio"
+                  className="w-[134px] h-[134px] object-contain"
+                  width={134}
+                  height={134}
+                />
+              </div>
+              <h1 className="secciones-main-title">
+                Portal CEA San Emigdio
               </h1>
-              <p className="text-app-xl md:text-app-2xl font-app-medium text-gray-700">
+              <p className="secciones-main-subtitle">
                 Centro de Educación Ambiental y Conservación
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
 
-      {/* Carrusel de Imágenes con tamaño original */}
+      {/* Carrusel de Imágenes */}
       <section className="relative h-96 w-full pt-7">
         <ImageCarousel
           images={carruselImages}
@@ -86,35 +79,18 @@ const LandingPage: React.FC = () => {
         />
       </section>
 
-      <h1 className='secciones-main-title'>San Emigdio</h1>
-
-      <p className='secciones-main-subtitle'>En un inicio la hacienda San Emigdio perteneció a una compañía de electricidad, los cuales se encargaban de la construcción de las plantas de energía del municipio de Palmira.</p>
-
-
-
       {/* Historia de San Emigdio */}
-      <section className="py-app-3xl bg-white">
+      <section className="secciones-main-title">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
-            {/* Título */}
-            <motion.h2
-              initial={{ opacity: 0, y: -30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-app-3xl md:text-app-4xl font-app-bold text-green-800 mb-app-lg"
-            >
-              Historia de <span className="relative">
-                San Emigdio
+            <h2 className="secciones-main-title mb-app-lg py-20">
+              Historia de San Emigdio<span className="relative">
+                
                 <div className="absolute bottom-0 left-0 w-full h-0.5 bg-green-600"></div>
               </span>
-            </motion.h2>
+            </h2>
 
-            {/* Contenido de texto */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-            >
+            <div>
               <p className="text-app-lg text-gray-600 mb-app-lg leading-app-relaxed">
                 El Centro de Educación Ambiental San Emigdio nació como un proyecto de conservación 
                 y educación ambiental en el corazón de la región. Desde sus inicios, ha sido un 
@@ -126,23 +102,16 @@ const LandingPage: React.FC = () => {
                 conservación y espacios de aprendizaje que conectan a las personas con la naturaleza, 
                 promoviendo un futuro más sostenible y consciente con nuestro entorno natural.
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Ubicacion*/}
-      <section className="py-app-3xl bg-gradient-to-b from-green-50 via-emerald-50 to-teal-50">
+      <section className="secciones-main-title">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
-            <motion.h2
-              initial={{ opacity: 0, y: -30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-app-3xl md:text-app-4xl font-app-bold text-green-800 mb-app-lg"
-            >
-              ¿Cómo llegar?
-            </motion.h2>
+            <h2 className="secciones-main-title mb-app-lg py-20">¿Cómo llegar?</h2>
             
             <div className="mb-app-xl">
               <div className="rounded-lg overflow-hidden shadow-lg">
@@ -167,27 +136,15 @@ const LandingPage: React.FC = () => {
       </section>
 
       {/* Pie de página */}
-      <footer className="footer-gradient-bg">
+      <footer className="secciones-main-title">
         <div className="container mx-auto px-app-md">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-app-3xl">
               {/* Columna izquierda - Información de contacto */}
               <div>
-                <motion.h3
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="text-app-2xl font-app-bold mb-app-lg footer-title"
-                >
-                  San Emigdio CVC
-                </motion.h3>
+                <h3 className="text-app-2xl font-app-bold mb-app-lg footer-title">San Emigdio CVC</h3>
                 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.6 }}
-                  className="space-y-app-sm mb-app-lg"
-                >
+                <div className="space-y-app-sm mb-app-lg">
                   <p className="text-app-base footer-text">
                     Cra. 56 #11-36 Santiago de Cali<br />
                     Valle del Cauca, Colombia
@@ -198,15 +155,10 @@ const LandingPage: React.FC = () => {
                   <p className="text-app-base footer-text">
                     Llámanos: +57 310 4045223
                   </p>
-                </motion.div>
+                </div>
 
                 {/* Iconos de redes sociales */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.6 }}
-                  className="flex space-x-app-sm"
-                >
+                <div className="flex space-x-app-sm">
                   <a
                     href="#"
                     className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
@@ -235,26 +187,14 @@ const LandingPage: React.FC = () => {
                   >
                     <Youtube size={20} />
                   </a>
-                </motion.div>
+                </div>
               </div>
 
               {/* Columna derecha - Navegación */}
               <div>
-                <motion.h3
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1, duration: 0.6 }}
-                  className="text-app-2xl font-app-bold mb-app-lg footer-title"
-                >
-                  Navega
-                </motion.h3>
+                <h3 className="text-app-2xl font-app-bold mb-app-lg footer-title">Navega</h3>
                 
-                <motion.nav
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.6 }}
-                  className="space-y-app-sm"
-                >
+                <nav className="space-y-app-sm">
                   <a
                     href="/educacion"
                     className="block text-app-base footer-link"
@@ -279,7 +219,7 @@ const LandingPage: React.FC = () => {
                   >
                     Contacto
                   </a>
-                </motion.nav>
+                </nav>
               </div>
             </div>
           </div>
