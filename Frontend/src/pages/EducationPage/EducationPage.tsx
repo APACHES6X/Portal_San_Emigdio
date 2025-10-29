@@ -15,21 +15,31 @@ function EducationPage() {
                     Programas y recursos para aprender, inspirar y actuar por la naturaleza.
                 </p>
 
-                <div className="flex justify-center gap-6 mt-20">
+                <div className="section-buttons">
 
-                    
-            
-                    <Button label="Actividades" onClick={() => console.log('Actividades')} />
+                        
+                    <div className="section-button">
+                        <Button label="Actividades" onClick={() => console.log('Actividades')} />
+                    </div>
 
-                    <Button label="Material Académico" onClick={() => console.log('Material Académico')} />
+                    <div className="section-button">
+                        <Button label="Material Académico" onClick={() => console.log('Material Académico')} />
+                    </div>
 
-                    <Button label="Artículos Científicos" onClick={() => console.log('Material Académico')} />
+                    <div className="section-button">
+                        <Button label="Artículos Científicos" onClick={() => console.log('Material Académico')} />
+                    </div>
 
-                    <Button label="Capacitaciones" onClick={() => console.log('Capacitaciones')} />
+                    <div className="section-button">
+                        <Button label="Capacitaciones" onClick={() => console.log('Capacitaciones')} />
+                    </div>
 
-                </div>
+                    </div>
             </div>
-        </div>
+
+            <h1 className="secciones-main-title">Educación Destacada</h1>
+            
+            </div>
     );
 }
 

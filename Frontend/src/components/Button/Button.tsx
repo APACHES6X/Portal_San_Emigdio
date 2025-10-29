@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./Button.module.css";
+import {usePageTheme} from "../../hooks/usePageTheme";
 
 type ButtonProps = {
   label: string;
@@ -8,7 +8,7 @@ type ButtonProps = {
 
 const Button: React.FC<ButtonProps> = ({ label, onClick }) => {
   return (
-    <button className={styles.button} onClick={onClick}>
+    <button className="button" onClick={onClick}>
       {label}
     </button>
   );

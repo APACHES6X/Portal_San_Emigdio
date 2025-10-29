@@ -64,21 +64,6 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-
-      {/* Carrusel de Imágenes */}
-      <section className="relative h-96 w-full pt-7">
-        <ImageCarousel
-          images={carruselImages}
-          autoPlay={true}
-          autoPlayInterval={5000}
-          showControls={true}
-          showDots={true}
-          showMultiple={true}
-          visibleSlides={3}
-          className="h-full w-full"
-        />
-      </section>
-
       {/* Historia de San Emigdio */}
       <section className="secciones-main-title">
         <div className="container mx-auto px-app-md">
@@ -91,13 +76,15 @@ const LandingPage: React.FC = () => {
             </h2>
 
             <div>
-              <p className="text-app-lg text-gray-600 mb-app-lg leading-app-relaxed">
+              <p className="secciones-main-subtitle">
                 El Centro de Educación Ambiental San Emigdio nació como un proyecto de conservación 
                 y educación ambiental en el corazón de la región. Desde sus inicios, ha sido un 
                 espacio dedicado a la protección de la biodiversidad local y la formación de 
                 conciencia ambiental en la comunidad.
-              </p>
-              <p className="text-app-lg text-gray-600 leading-app-relaxed">
+                
+                <br />
+                <br />
+
                 A lo largo de los años, hemos desarrollado programas educativos, actividades de 
                 conservación y espacios de aprendizaje que conectan a las personas con la naturaleza, 
                 promoviendo un futuro más sostenible y consciente con nuestro entorno natural.

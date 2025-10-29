@@ -143,10 +143,11 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                     aria-expanded={openDropdown === link.name}
                     onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
                     className={`
-                      relative px-app-sm py-app-sm font-app-medium text-app-base tracking-app-wide
-                      transition-all duration-app-base ease-app-ease-out flex items-center gap-app-xs
-                      hover:text-green-700
-                      ${isActive ? 'text-green-700 font-app-semibold' : 'text-text-primary'}
+                      relative px-app-sm py-app-sm font-app-medium text-app-lg tracking-app-wide
+                      transition-colors duration-app-base ease-app-ease-out flex items-center gap-app-xs nav-link
+                      ${isActive 
+                        ? 'text-green-600 visited:text-green-600 focus:text-green-600 active:text-green-600'
+                        : 'text-gray-800'}
                     `}
                   >
                     {link.name}
@@ -166,8 +167,8 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                           onClick={() => setOpenDropdown(null)}
                           className={`
                             block px-app-md py-app-sm text-app-sm transition-colors duration-app-base
-                            hover:bg-green-50 hover:text-green-700
-                            ${pathname === sublink.to ? 'bg-green-50 text-green-700 font-app-medium' : 'text-text-secondary'}
+                            text-green-800 hover:text-green-900
+                            ${pathname === sublink.to ? 'font-app-semibold' : 'font-app-medium'}
                           `}
                         >
                           {sublink.name}
@@ -186,10 +187,11 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                 role="menuitem"
                 tabIndex={0}
                 className={`
-                  relative px-app-sm py-app-sm font-app-medium text-app-base tracking-app-wide
-                  transition-all duration-app-base ease-app-ease-out
-                  hover:text-green-700
-                  ${isActive ? 'text-green-700 font-app-semibold' : 'text-text-primary'}
+                  relative px-app-sm py-app-sm font-app-medium text-app-lg tracking-app-wide
+                  transition-colors duration-app-base ease-app-ease-out nav-link
+                  ${isActive 
+                    ? 'text-green-600 visited:text-green-600 focus:text-green-600 active:text-green-600' 
+                    : 'text-gray-800'}
                 `}
               >
                 {link.name}
@@ -204,7 +206,7 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
           <button
             aria-label="Iniciar Sesión"
             onClick={handleLoginClick}
-            className="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-green-500 text-white px-6 py-3 rounded-xl font-semibold text-sm tracking-wide cursor-pointer transition-all duration-300 ease-out hover:from-green-400 hover:to-green-800 hover:scale-105 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-600/40 active:scale-95 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-green-500 focus-visible:outline-offset-2 group relative overflow-hidden"
+            className="hidden md:inline-flex navbar-button items-center gap-2"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
             <User size={18} className="relative z-10 w-4 h-4" />
@@ -284,11 +286,11 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                             setIsMenuOpen(false);
                             setOpenDropdown(null);
                           }}
-                          className={`text-app-sm py-app-sm transition-colors ${
-                            pathname === sublink.to 
-                              ? 'text-green-700 font-app-medium' 
-                              : 'text-text-secondary hover:text-green-700'
-                          }`}
+                          className={`
+                            block px-app-md py-app-sm text-app-sm transition-colors duration-app-base
+                            text-green-800 hover:text-green-900
+                            ${pathname === sublink.to ? 'font-app-semibold' : 'font-app-medium'}
+                          `}
                         >
                           {sublink.name}
                         </Link>
@@ -306,7 +308,12 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
                 role="menuitem"
                 tabIndex={0}
                 onClick={() => setIsMenuOpen(false)}
-                className="text-text-primary no-underline py-app-sm hover:text-green-700 transition-colors font-app-medium"
+                className={
+                  `no-underline py-app-sm transition-colors font-app-medium text-app-lg nav-link ` +
+                  (pathname === link.to 
+                    ? 'text-green-600 visited:text-green-600 focus:text-green-600 active:text-green-600' 
+                    : 'text-gray-800')
+                }
               >
                 {link.name}
               </Link>
@@ -318,7 +325,7 @@ const Navbar = ({ isAuthenticated = false, onLogin }: Props) => {
               handleLoginClick();
             }}
             aria-label="Iniciar Sesión"
-            className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-4 py-3 rounded-xl font-semibold text-sm tracking-wide cursor-pointer transition-all duration-300 ease-out hover:from-green-500 hover:to-green-800 hover:scale-105 hover:-translate-y-1 hover:shadow-lg hover:shadow-green-600/40 active:scale-95 active:translate-y-0 group relative overflow-hidden"
+            className="w-full inline-flex items-center justify-center gap-2 navbar-button"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
             <User size={22} className="relative z-10 w-7 h-7" />
