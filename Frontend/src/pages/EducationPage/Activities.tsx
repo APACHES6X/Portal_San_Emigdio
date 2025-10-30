@@ -27,9 +27,7 @@ const Activities: React.FC = () => {
 
   const loadActivities = async () => {
     try {
-      // 🔹 Tipamos explícitamente como any[] para evitar errores de TS
       const data: any[] = await ActivityService.getAllActivities();
-
       console.log('Datos recibidos del backend:', JSON.stringify(data, null, 2));
 
       const mappedActivities: Activity[] = data.map((act) => ({
@@ -74,10 +72,11 @@ const Activities: React.FC = () => {
           <div className="text-center text-red-600">
             <p>{error}</p>
             <Button 
-              label="Reintentar" 
               onClick={loadActivities}
               className="mt-4"
-            />
+            >
+              Reintentar
+            </Button>
           </div>
         </div>
       </div>
@@ -146,10 +145,11 @@ const Activities: React.FC = () => {
                 </div>
 
                 <Button 
-                  label={activity.status === 'upcoming' ? 'Inscribirse' : 'Ver detalles'}
                   onClick={() => {/* TODO: Implementar inscripción/detalles */}}
                   className="mt-4 w-full"
-                />
+                >
+                  {activity.status === 'upcoming' ? 'Inscribirse' : 'Ver detalles'}
+                </Button>
               </div>
             </div>
           ))}
