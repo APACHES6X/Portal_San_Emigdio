@@ -14,6 +14,15 @@ const mapStatus = (status: string) => {
   return 'completed';
 };
 
+// 🔹 Combina la fecha (ISO) y la hora (HH:mm:ss) en una sola fecha válida
+const combineFechaHora = (fechaISO: string, hora: string) => {
+  const fecha = new Date(fechaISO);
+  const [hours, minutes, seconds] = hora.split(':').map(Number);
+  fecha.setHours(hours, minutes, seconds);
+  return fecha.toISOString();
+};
+
+
 const Activities: React.FC = () => {
   const [activities, setActivities] = useState<Activity[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -34,8 +43,8 @@ const Activities: React.FC = () => {
         id: act.actividadid,
         title: act.nombre,
         description: act.descripcion,
-        startDate: act.fecha + 'T' + act.hora,
-        endDate: act.fecha + 'T' + act.hora,
+        startDate: combineFechaHora(act.fecha, act.hora),
+        endDate: combineFechaHora(act.fecha, act.hora),
         location: 'Lugar no especificado',
         image: '',
         capacity: act.cupomaximo,
@@ -129,7 +138,16 @@ const Activities: React.FC = () => {
                   <div className="flex items-center text-sm text-gray-500 mb-2">
                     <i className="far fa-calendar mr-2"></i>
                     <span>
-                      {new Date(activity.startDate).toLocaleDateString()} - {new Date(activity.endDate).toLocaleDateString()}
+                      {new Date(activity.startDate).toLocaleDateString('es-ES', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                        })} – {new Date(activity.startDate).toLocaleTimeString('es-ES', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                        })}
+
                     </span>
                   </div>
                   
