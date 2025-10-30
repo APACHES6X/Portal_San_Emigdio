@@ -20,7 +20,7 @@ function EducationPage() {
         <div className="section-buttons">
           
             <Button label="Actividades" onClick={() => navigate('/education/activities')} />
-            <Button label="Material Académico" onClick={() => console.log('Material Académico')} />
+            <Button label="Material Académico" onClick={() => navigate('/education/materials')} />
             <Button label="Artículos Científicos" onClick={() => console.log('Artículos Científicos')} />
             <Button label="Capacitaciones" onClick={() => console.log('Capacitaciones')} />
         </div>
