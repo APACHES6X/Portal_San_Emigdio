@@ -18,21 +18,11 @@ function EducationPage() {
         </p>
 
         <div className="section-buttons">
-          <div className="section-button">
+          
             <Button label="Actividades" onClick={() => navigate('/education/activities')} />
-          </div>
-
-          <div className="section-button">
             <Button label="Material Académico" onClick={() => console.log('Material Académico')} />
-          </div>
-
-          <div className="section-button">
             <Button label="Artículos Científicos" onClick={() => console.log('Artículos Científicos')} />
-          </div>
-
-          <div className="section-button">
             <Button label="Capacitaciones" onClick={() => console.log('Capacitaciones')} />
-          </div>
         </div>
       </div>
 
