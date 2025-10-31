@@ -10,6 +10,7 @@ import Profile from './pages/profile/Profile';
 import EducationPage from './pages/EducationPage/EducationPage';
 import Activities from './pages/EducationPage/Activities';
 import Materials from './pages/EducationPage/Materials';
+import Articles from './pages/EducationPage/ArticlesPage';
 import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
 import NewsPage from './pages/NewsPage/NewsPage';
 
@@ -32,6 +33,7 @@ const App: React.FC = () => {
           <Route path="/education" element={<EducationPage />} />
           <Route path="/education/activities" element={<Activities />} />
           <Route path="/education/materials" element={<Materials />} />
+          <Route path="/education/articles" element={<Articles />} />
 
           {/* Rutas de Multimedia */}
           <Route path="/multimedia" element={<MultimediaPage />} />
