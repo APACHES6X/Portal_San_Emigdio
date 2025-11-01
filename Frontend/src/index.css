@@ -16,6 +16,21 @@
 
 :root{
 
+  /*Estilos del Boton de las secciones ()*/
+  --button-bg: #ffffff;
+  --button-color: #333333;
+  --button-radius: 20px;
+  --button-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  --button-hover-bg: #f0f0f0;
+  
+  
+  /* Variables globales para disposición flex */
+  --flex-display: flex;
+  --flex-justify: center;
+  --flex-gap: 2rem; /* equivale a gap-8 */
+
+  
+  /*Fondo degradado de la pagina de incio y secciones*/
   /*Estilos del Boton de las secciones */
     --button-bg: #ffffff;
     --button-color: #333333;
@@ -40,6 +55,8 @@
   );
 
 
+  /*Botón del navbar usa el mismo gradiente del fondo*/
+  --navbar-button-color: var(--secciones-bg-gradient);
 
   /* === Título del encabezado === */
   --secciones-title-gradient:  linear-gradient(135deg, #FFFFFF 0%, #E0F2F1 100%);
@@ -47,8 +64,8 @@
   --secciones-font-weight: 700;
   --secciones-title-size: 4.8rem;
   --secciones-letter-spacing: -0.5px;
-  --secciones-line-height: 1.5;
-  --secciones-title-spacing: 10px;
+  --secciones-line-height: 1.2;
+  --secciones-title-spacing: 20px;
   --secciones-subtitle-align: center;
 
 
@@ -61,6 +78,87 @@
   --secciones-subtitle-align: center;
   --secciones-font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 
+}
+
+
+/*Estilos del Boton de las secciones (Educación, Multimedia, Noticias, Contacto)*/
+
+.section-button {
+  background-color: var(--button-bg);
+  color: var(--button-color);
+  border: none;
+  border-radius: var(--button-radius);
+  padding: 15px 15px;
+  font-size: 14px;
+  font-weight: 500; 
+  box-shadow: var(--button-shadow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 180px;
+  text-align: center;
+
+}
+
+/* Contenedor de los botones */
+.section-buttons {
+  margin-top: 60px;
+  display: var(--flex-display);
+  justify-content: var(--flex-justify);
+  gap: var(--flex-gap);
+}
+
+.section-button:hover {
+  background-color: var(--button-hover-bg);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+
+/* Botón del Navbar usando el gradiente definido */
+@layer components {
+  .navbar-button {
+    background: var(--navbar-button-color);
+    color: #ffffff;
+    border-radius: 0.75rem; /* similar a rounded-xl */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem; /* px-6 py-3 */
+    font-weight: 600; /* font-semibold */
+    font-size: 0.875rem; /* text-sm */
+    position: relative;
+    overflow: hidden;
+    transition: transform 300ms var(--app-ease-in-out), filter 200ms var(--app-ease-in-out), box-shadow 500ms var(--app-ease-in-out);
+  }
+
+  .navbar-button:hover {
+    transform: translateY(-2px) scale(1.05);
+    filter: brightness(1.05);
+    box-shadow: 0 20px 30px rgba(16, 185, 129, 0.25);
+  }
+
+  .navbar-button:active {
+    transform: translateY(0) scale(0.95);
+  }
+
+  .navbar-button:focus-visible {
+    outline: 2px solid rgba(16, 185, 129, 0.7); /* verde */
+    outline-offset: 2px;
+  }
+
+  /* Enlaces del Navbar con hover sutil y premium (sin cambiar color) */
+  .nav-link {
+    transition: transform 200ms var(--app-ease-out), filter 200ms var(--app-ease-out), letter-spacing 200ms var(--app-ease-out);
+  }
+
+  .nav-link:hover {
+    transform: translateY(-1px) scale(1.02);
+    letter-spacing: 0.015em;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.08));
+  }
 }
 
 
@@ -90,6 +188,12 @@
   font-weight: var(--secciones-subtitle-weight);
   font-size: var(--secciones-subtitle-size);
   font-family: var(--secciones-font-family);
+
+  /* Opcional para mejorar apariencia */
+  margin: 0 auto;
+  max-width: 900px; /* evita que se estire demasiado */
+  line-height: 1.6;
+  display: block;
 }
 
 .section-button {
@@ -352,6 +456,123 @@
   }
 
 
+  
+  /* ============================================
+   * LANDING PAGE - Sin fondo borroso
+   * Quitar el fondo glass solo de la landing page
+   * ============================================ */
+  .landing-page-no-blur {
+    background: none !important;
+    background-image: none !important;
+    position: relative;
+    z-index: 9999;
+  }
+  
+  .landing-page-no-blur::before {
+    display: none !important;
+  }
+  
+  /* Sobrescribir el fondo del body cuando está en landing page */
+  body.landing-page-active {
+    background: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  
+  body.landing-page-active::before {
+    display: none !important;
+    content: none !important;
+  }
+  
+  /* Asegurar que no haya fondo borroso en landing page */
+  body.landing-page-active * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  /* ============================================
+   * UTILITY CLASSES FOR GLOBAL STYLE CONTROL
+   * Clases de utilidad para controlar estilos globales
+   * ============================================ */
+  .no-blur-bg {
+    background: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  
+  .no-blur-bg::before {
+    display: none !important;
+    content: none !important;
+  }
+  
+  .no-blur-bg * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  .glass-bg {
+    background-image: url('./assets/images/Parque_San_Emigdio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .glass-bg::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--app-bg-overlay);
+    backdrop-filter: blur(var(--app-blur-base));
+    -webkit-backdrop-filter: blur(var(--app-blur-base));
+    z-index: var(--app-z-base);
+    pointer-events: none;
+  }
+  
+  /* ============================================
+   * FOOTER STYLES - Estilos del pie de página
+   * Colores optimizados para fondo blanco verdoso
+   * ============================================ */
+  .footer-text {
+    color: #1a472a !important; /* Verde oscuro para contraste */
+  }
+  
+  .footer-text-secondary {
+    color: #2d5a40 !important; /* Verde medio para texto secundario */
+  }
+  
+  .footer-title {
+    color: #1a472a !important; /* Verde oscuro para títulos */
+    font-weight: 600;
+  }
+  
+  .footer-link {
+    color: #2d5a40 !important; /* Verde medio para enlaces */
+    transition: color 0.3s ease;
+  }
+  
+  .footer-link:hover {
+    color: #1a472a !important; /* Verde más oscuro al hacer hover */
+  }
+  
+  .footer-social-bg {
+    background-color: #2d5a40 !important; /* Verde medio para iconos */
+  }
+  
+  .footer-social-bg:hover {
+    background-color: #1a472a !important; /* Verde más oscuro al hacer hover */
+  }
+  
+  /* ============================================
+   * FOOTER BACKGROUND - Fondo del pie de página
+   * Gradiente blanco verdoso consistente
+   * ============================================ */
+  .footer-gradient-bg {
+    background: linear-gradient(to bottom, #f0fdf4, #ecfdf5, #f0fdfa) !important;
+  }
   
   /* ============================================
    * TYPOGRAPHY GLOBAL - Tipografía global

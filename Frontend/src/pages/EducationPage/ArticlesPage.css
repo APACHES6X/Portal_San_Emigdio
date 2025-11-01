@@ -1,0 +1,105 @@
+.articles-page {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.articles-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.articles-header h1 {
+    font-size: 2.5rem;
+    color: var(--secciones-title-gradient);
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.articles-header p {
+    font-size: 1.1rem;
+    color: var(--app-text-secondary);
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.articles-search {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.articles-content {
+    margin-top: 2rem;
+}
+
+.articles-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+.articles-empty {
+    margin: 4rem 0;
+}
+
+/* Estilos para las tarjetas de artículos */
+.article-card {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.article-card .ant-card-body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card .ant-typography {
+    color: var(--app-text-primary);
+}
+
+.article-card .ant-tag {
+    background: rgba(0, 128, 0, 0.1);
+    border: 1px solid rgba(0, 128, 0, 0.2);
+    color: #ffffff;
+}
+
+.article-card .ant-btn-primary {
+    background: var(--secciones-bg-gradient);
+    border: none;
+    width: 100%;
+    margin-top: auto;
+}
+
+.article-card .ant-btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .articles-page {
+        padding: 1rem;
+    }
+
+    .articles-header h1 {
+        font-size: 2rem;
+    }
+
+    .articles-header p {
+        font-size: 1rem;
+    }
+
+    .articles-search {
+        width: 100%;
+    }
+}

@@ -177,6 +177,22 @@ export default {
         'app-slide-up': 'appSlideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
       },
       
+      // === LANDING PAGE UTILITIES ===
+      backgroundImage: {
+        'parque-san-emigdio': "url('./assets/images/Parque_San_Emigdio.jpg')",
+        'no-bg': 'none',
+      },
+      
+      // === BLUR CONTROL UTILITIES ===
+      backdropBlur: {
+        ...require('tailwindcss/defaultTheme').backdropBlur,
+        'app-sm': '12px',
+        'app-base': '12px',
+        'app-md': '16px',
+        'app-lg': '24px',
+        'none': '0px',
+      },
+      
       keyframes: {
         appCardEntrance: {
           'from': { 
