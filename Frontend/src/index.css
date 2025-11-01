@@ -31,6 +31,20 @@
 
   
   /*Fondo degradado de la pagina de incio y secciones*/
+  /*Estilos del Boton de las secciones */
+    --button-bg: #ffffff;
+    --button-color: #333333;
+    --button-radius: 20px;
+    --button-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    --button-hover-bg: #f0f0f0;
+    
+    
+    /* Variables globales para disposición flex */
+    --flex-display: flex;
+    --flex-justify: center;
+    --flex-gap: 2rem; /* equivale a gap-8 */
+  
+    /*Fondo degradado de la pagina de incio y secciones*/
 
   --secciones-bg-gradient:linear-gradient(135deg, 
     #0D4D2A 0%,
@@ -162,7 +176,6 @@
   line-height: var(--secciones-line-height);
   padding-bottom: var(--secciones-title-spacing);
   text-align: var(--secciones-subtitle-align);
-
 }
 
 .secciones-main-subtitle {
@@ -183,11 +196,38 @@
   display: block;
 }
 
+.section-button {
+  background-color: var(--button-bg);
+  color: var(--button-color);
+  border: none;
+  border-radius: var(--button-radius);
+  padding: 15px 15px;
+  font-size: 14px;
+  font-weight: 500; 
+  box-shadow: var(--button-shadow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 180px;
+  text-align: center;
 
+}
 
+/* Contenedor de los botones */
+.section-buttons {
+  margin-top: 60px;
+  display: var(--flex-display);
+  justify-content: var(--flex-justify);
+  gap: var(--flex-gap);
+}
 
+.section-button:hover {
+  background-color: var(--button-hover-bg);
+  transform: translateY(-2px);
+}
 
-
+.button:active {
+  transform: translateY(0);
+}
 
 /* ============================================
  * DESIGN TOKENS GLOBALES - Sistema de Auth

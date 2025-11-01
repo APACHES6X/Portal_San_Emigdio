@@ -1,0 +1,469 @@
+/*============================================
+ * CAROUSEL COMPONENT STYLES
+ * ESTILOS DEL COMPONENTE CARRUSEL
+ * 
+ * 
+ * CARACTERÍSTICAS:
+ * Navegación por botones con hover
+ * Arrastre con mouse (drag & drop)  
+ * Soporte touch para dispositivos móviles
+ * Scroll snapping automático
+ * Responsive (mobile, tablet, desktop)
+ * Efectos de transición suaves
+ * Accesibilidad (ARIA labels)
+ * ============================================ */
+
+/* ===== CONTENEDOR DEL CARRUSEL ===== */
+.carrusel-wrapper {
+  position: relative;                    /* Posicionamiento para botones absolutos */
+  width: 100%;                          /* Ocupa todo el ancho disponible */
+  max-width: 1600px;                    /* Límite máximo para pantallas grandes */
+  margin: 0 auto;                       /* Centrado horizontal automático */
+  padding: 0 80px;                      /* Espacio para botones de navegación */
+  overflow: hidden;                     /* Oculta contenido desbordado */
+}
+
+/* ===== CONTENEDOR DE ITEMS ===== */
+.carrusel-container {
+  display: flex;                        /* Layout flex para disposición horizontal */
+  flex-wrap: nowrap;                    /* Evita salto de línea de los items */
+  overflow-x: auto;                     /* Scroll horizontal automático */
+  scroll-behavior: smooth;              /* Desplazamiento suave en navegación programática */
+  gap: 20px;                           /* Espacio entre tarjetas */
+  padding: 20px 10px;                   /* Espaciado interno */
+  justify-content: flex-start;          /* Alineación inicial izquierda */
+  width: 100%;                         /* Ancho completo del contenedor */
+  align-items: stretch;                 /* Items se estiran para igual altura */
+  cursor: grab;                         /* Cursor indica posibilidad de arrastre */
+  
+  /* CONFIGURACIÓN SCROLL SNAPPING - MEJORA UX MÓVIL */
+  scroll-snap-type: x mandatory;        /* Snap horizontal obligatorio */
+  scroll-padding: 0 10px;               /* Padding para área de snap */
+  
+  /* OCULTAR BARRAS DE SCROLL MANTENIENDO FUNCIONALIDAD */
+  -ms-overflow-style: none;             /* Internet Explorer y Edge */
+  scrollbar-width: none;                /* Firefox */
+}
+
+/* WebKit (Chrome, Safari, Opera) - Ocultar scrollbar */
+.carrusel-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Estado durante arrastre activo */
+.carrusel-container:active {
+  cursor: grabbing;                     /* Feedback visual durante arrastre */
+}
+
+/* REGLA PARA TODOS LOS ELEMENTOS HIJOS DIRECTOS (CARD COMPONENTS) */
+.carrusel-container > * {
+  flex: 0 0 calc(33.333% - 14px);      /* 3 items por fila en desktop (33.33% - gap) */
+  min-width: 0;                         /* Permite reducción apropiada del contenido */
+  scroll-snap-align: start;             /* Punto de alineación para scroll snapping */
+  margin: 0;                           /* Elimina márgenes por defecto */
+}
+
+/* ===== NAVIGATION BUTTONS / BOTONES DE NAVEGACIÓN ===== */
+
+/* BOTÓN BASE - ESTILOS COMPARTIDOS */
+.carrusel-nav-btn {
+  position: absolute;                   /* Posicionamiento relativo al wrapper */
+  top: 50%;                            /* Centrado vertical al 50% */
+  transform: translateY(-50%);         /* Ajuste fino para centrado perfecto */
+  z-index: 10;                         /* Por encima del contenido del carrusel */
+  background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco semitransparente */
+  color: #000000;                      /* Color de texto negro puro */
+  border: none;                        /* Sin bordes por defecto */
+  border-radius: 50%;                  /* Forma circular perfecta */
+  width: 60px;                         /* Ancho del botón */
+  height: 60px;                        /* Alto del botón (igual que ancho para círculo) */
+  font-size: 55px;                     /* Tamaño de icono de flecha */
+  cursor: pointer;                     /* Indica elemento interactivo */
+  display: flex;                       /* Flex para centrado interno */
+  align-items: center;                 /* Centrado vertical del contenido */
+  justify-content: center;             /* Centrado horizontal del contenido */
+  transition: all 0.3s ease;           /* Transición suave para todos los cambios */
+  opacity: 0;                          /* Inicialmente transparente */
+  visibility: hidden;                  /* Inicialmente oculto (no ocupa espacio) */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Sombra sutil para elevación */
+  font-weight: 300;                    /* Peso de fuente ligero para flechas delgadas */
+  line-height: 60px;                   /* Centrado vertical perfecto de las flechas */
+  text-align: center;                  /* Centrado horizontal de las flechas */
+  padding: 0;                          /* Elimina padding por defecto */
+}
+
+/* MOSTRAR BOTONES AL HOVER SOBRE EL CARRUSEL */
+.carrusel-wrapper:hover .carrusel-nav-btn {
+  opacity: 1;                          /* Completamente opaco */
+  visibility: visible;                 /* Visible y ocupa espacio */
+}
+
+/* EFECTOS HOVER PARA BOTONES */
+.carrusel-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 1); /* Fondo completamente sólido */
+  transform: translateY(-50%) scale(1.1);   /* Efecto de escala sutil */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Sombra más pronunciada */
+}
+
+/* POSICIONAMIENTO ESPECÍFICO BOTÓN ANTERIOR */
+.carrusel-nav-prev { 
+  left: 5px;                           /* 5px desde el borde izquierdo */
+}
+
+/* POSICIONAMIENTO ESPECÍFICO BOTÓN SIGUIENTE */
+.carrusel-nav-next { 
+  right: 5px;                          /* 5px desde el borde derecho */
+}
+
+/*============================================
+ * CARD COMPONENT STYLES
+ * ESTILOS DEL COMPONENTE TARJETA
+ * 
+ * 
+ * CARACTERÍSTICAS:
+ * Layout horizontal (imagen + contenido)
+ * Lazy loading de imágenes
+ * allback para imágenes rotas
+ * Efectos hover con elevación
+ * Diseño de tarjeta moderna
+ * ============================================ */
+
+/* ===== CONTENEDOR DE TARJETA ===== */
+.card-item {
+  background-color: #ffffff;           /* Fondo blanco puro */
+  border-radius: 24px;                 /* Bordes muy redondeados (estilo moderno) */
+  padding: 0;                          /* Sin padding interno (manejado en hijos) */
+  display: flex;                       /* Layout flex horizontal */
+  flex-direction: row;                 /* Dirección fila: imagen + contenido */
+  width: 100%;                         /* Ancho completo del espacio asignado */
+  min-height: 280px;                   /* Altura mínima para consistencia visual */
+  overflow: hidden;                    /* Oculta contenido que se desborde */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra sutil para profundidad */
+  transition: all 0.3s ease;           /* Transición suave para efectos hover */
+  user-select: none;                   /* Previene selección de texto accidental */
+}
+
+/* EFECTOS HOVER - ELEVACIÓN Y SOMBRA */
+.card-item:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); /* Sombra más intensa al hover */
+  transform: translateY(-4px);         /* Efecto de elevación sutil */
+}
+
+/* ===== CONTENEDOR DE IMAGEN ===== */
+.card-image {
+  width: 45%;                          /* 45% del ancho total de la tarjeta */
+  min-width: 140px;                    /* Ancho mínimo para evitar reducción excesiva */
+  height: 100%;                        /* Altura completa del contenedor padre */
+  flex-shrink: 0;                      /* Evita que se reduzca en layout flex */
+  background-color: #f5f5f5;           /* Color de fondo mientras carga la imagen */
+  display: flex;                       /* Flex para centrado de imagen */
+  align-items: center;                 /* Centrado vertical */
+  justify-content: center;             /* Centrado horizontal */
+  overflow: hidden;                    /* Oculta partes de imagen que excedan el contenedor */
+}
+
+/* ESTILOS ESPECÍFICOS PARA LA IMAGEN */
+.card-img {
+  width: 100%;                         /* Ocupa todo el ancho del contenedor */
+  height: 100%;                        /* Ocupa toda la altura del contenedor */
+  object-fit: cover;                   /* Cubre el contenedor manteniendo proporciones */
+}
+
+/* ===== REA DE CONTENIDO ===== */
+.card-content {
+  flex: 1;                            /* Ocupa el espacio restante (55%) */
+  padding: 20px;                       /* Espaciado interno alrededor del contenido */
+  display: flex;                       /* Flex para layout vertical interno */
+  flex-direction: column;              /* Dirección columna: flujo vertical */
+  height: 100%;                       /* Altura completa del contenedor padre */
+  min-width: 0;                       /* Permite que el contenido se reduzca apropiadamente */
+}
+
+/* ===== ETIQUETA ===== */
+.card-badge {
+  display: inline-block;               /* Display para dimensiones controladas */
+  background-color: #E8F0E8;          /* Fondo verde muy claro */
+  color: #2D5F2E;                     /* Texto verde oscuro para contraste */
+  font-size: 12px;                    /* Tamaño de fuente pequeño */
+  font-weight: 600;                   /* Peso semibold para énfasis */
+  padding: 6px 12px;                  /* Espaciado interno vertical/horizontal */
+  border-radius: 16px;                /* Bordes redondeados estilo píldora */
+  margin-bottom: 12px;                /* Espacio inferior de separación */
+  width: fit-content;                 /* Ancho se ajusta al contenido */
+  flex-shrink: 0;                     /* Evita reducción en layout flex */
+}
+
+/* ===== TÍTULO ===== */
+.card-title {
+  color: #000;                        /* Color negro para máximo contraste */
+  font-weight: bold;                  /* Peso bold para jerarquía visual */
+  font-size: 18px;                    /* Tamaño de fuente medio */
+  margin: 0 0 12px 0;                 /* Margen inferior para separación */
+  line-height: 1.3;                   /* Interlineado cómodo para legibilidad */
+  flex-shrink: 0;                     /* Evita reducción en layout flex */
+}
+
+/* ===== DESCRIPCIÓN ===== */
+.card-description {
+  color: #4A4A4A;                     /* Gris oscuro para texto secundario */
+  font-size: 14px;                    /* Tamaño de fuente estándar */
+  line-height: 1.5;                   /* Interlineado amplio para legibilidad */
+  margin: 0 0 16px 0;                 /* Margen inferior para separación */
+  flex: 1;                            /* Ocupa espacio disponible restante */
+  min-height: 0;                      /* Permite reducción si es necesario */
+}
+
+/* ===== SECCIÓN DE INFORMACIÓN ===== */
+.card-info {
+  color: #4A4A4A;                     /* Gris oscuro consistente con descripción */
+  font-size: 13px;                    /* Tamaño ligeramente menor */
+  line-height: 1.4;                   /* Interlineado compacto */
+  border-top: 1px solid #f0f0f0;      /* Línea separadora sutil */
+  padding-top: 12px;                  /* Espacio superior después de la línea */
+  flex-shrink: 0;                     /* Evita reducción en layout flex */
+  width: 100%;                       /* Ancho completo disponible */
+}
+
+/* TEXTO ESPECÍFICO DE PARTICIPANTES */
+.card-participants {
+  margin: 0 0 4px 0;                  /* Margen inferior pequeño */
+  font-weight: 500;                   /* Peso medium para énfasis moderado */
+}
+
+/* LISTA ESPECÍFICA DE PERSONAS */
+.card-people {
+  margin: 0;                          /* Sin márgenes */
+  color: #666;                        /* Gris medio para texto terciario */
+  font-size: 12px;                    /* Tamaño de fuente pequeño */
+}
+
+/* ============================================
+ * COMPONENTE DESTACADAS - NOTICIAS PRINCIPALES
+ * 
+ * Carousel automático de noticias destacadas
+ * con transiciones suaves cada 5 segundos
+ * ============================================ */
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.destacadas-container {
+  max-width: 1280px;                   /* Ancho máximo equivalente a max-w-7xl */
+  margin: 0 auto;                      /* Centrado horizontal */
+  background-color: #ffffff;           /* Fondo blanco */
+  border-radius: 24px;                 /* Esquinas redondeadas grandes */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Sombra suave elevada */
+  overflow: hidden;                    /* Oculta contenido desbordado */
+  display: flex;                       /* Layout flex para imagen + texto */
+  flex-direction: column;              /* Mobile: dirección columna */
+  height: 500px;                       /* Altura fija del componente */
+}
+
+/* ===== VERSIÓN DESKTOP ===== */
+@media (min-width: 768px) {
+  .destacadas-container {
+    flex-direction: row;               /* Desktop: dirección fila */
+  }
+}
+
+/* ===== SECCIÓN DE IMAGEN ===== */
+.destacadas-imagen {
+  width: 100%;                         /* Mobile: ancho completo */
+  height: 40%;                         /* Mobile: 40% de altura */
+  flex-shrink: 0;                      /* Evita que se reduzca */
+  overflow: hidden;                    /* Oculta partes de imagen que sobresalgan */
+}
+
+@media (min-width: 768px) {
+  .destacadas-imagen {
+    width: 50%;                        /* Desktop: 50% del ancho */
+    height: 100%;                      /* Desktop: altura completa */
+  }
+}
+
+.destacadas-img {
+  width: 100%;                         /* Ocupa todo el ancho disponible */
+  height: 100%;                        /* Ocupa toda la altura disponible */
+  object-fit: cover;                   /* Cubre el contenedor manteniendo proporciones */
+  transition: transform 0.3s ease;     /* Transición suave para efectos hover */
+}
+
+.destacadas-img:hover {
+  transform: scale(1.05);              /* Efecto zoom sutil al hover */
+}
+
+/* ===== SECCIÓN DE TEXTO ===== */
+.destacadas-texto {
+  width: 100%;                         /* Mobile: ancho completo */
+  height: 60%;                         /* Mobile: 60% de altura */
+  padding: 32px;                       /* Espaciado interno equivalente a p-8 */
+  display: flex;                       /* Flex para distribución interna */
+  flex-direction: column;              /* Dirección columna para el contenido */
+  justify-content: space-between;      /* Espacio entre elementos superior e inferior */
+}
+
+@media (min-width: 768px) {
+  .destacadas-texto {
+    width: 50%;                        /* Desktop: 50% del ancho */
+    height: 100%;                      /* Desktop: altura completa */
+  }
+}
+
+/* ===== CONTENIDO SUPERIOR ===== */
+.destacadas-contenido-superior {
+  display: flex;                       /* Layout flex para elementos internos */
+  flex-direction: column;              /* Dirección columna */
+  gap: 12px;                          /* Espacio entre elementos (gap-3) */
+  flex: 1;                            /* Ocupa espacio disponible */
+}
+
+/* ===== BADGE DE CATEGORÍA ===== */
+.destacadas-badge {
+  font-size: 0.875rem;                /* Texto pequeño (text-sm) */
+  font-weight: 500;                   /* Peso medio (font-medium) */
+  background-color: #dcfce7;          /* Fondo verde claro (bg-green-100) */
+  color: #166534;                     /* Texto verde oscuro (text-green-700) */
+  padding: 4px 12px;                  /* Espaciado interno (px-3 py-1) */
+  border-radius: 9999px;              /* Círculo perfecto (rounded-full) */
+  align-self: flex-start;             /* Alineación a la izquierda */
+  text-transform: uppercase;          /* Texto en mayúsculas */
+  letter-spacing: 0.05em;             /* Espaciado entre letras */
+}
+
+/* ===== TÍTULO DE LA NOTICIA ===== */
+.destacadas-titulo {
+  font-size: 1.5rem;                  /* Tamaño base mobile (text-2xl) */
+  font-weight: 700;                   /* Peso bold (font-bold) */
+  color: #1f2937;                     /* Color gris oscuro (text-gray-800) */
+  margin: 0;                          /* Elimina márgenes por defecto */
+  line-height: 1.2;                   /* Interlineado ajustado */
+  overflow: hidden;                   /* Oculta texto desbordado */
+  display: -webkit-box;               /* Compatibilidad para line-clamp */
+  -webkit-box-orient: vertical;       /* Orientación vertical para line-clamp */
+}
+
+@media (min-width: 768px) {
+  .destacadas-titulo {
+    font-size: 2.25rem;               /* Desktop: tamaño más grande (text-4xl) */
+  }
+}
+
+/* ===== DESCRIPCIÓN DE LA NOTICIA ===== */
+.destacadas-descripcion-contenedor {
+  flex: 1;                            /* Ocupa espacio restante */
+  overflow-y: auto;                   /* Scroll vertical si es necesario */
+  margin-top: 8px;                    /* Espacio superior adicional */
+}
+
+.destacadas-descripcion {
+  color: #4b5563;                     /* Color gris medio (text-gray-600) */
+  font-size: 1rem;                    /* Tamaño base mobile (text-base) */
+  line-height: 1.6;                   /* Interlineado cómodo para lectura */
+  margin: 0;                          /* Elimina márgenes por defecto */
+}
+
+@media (min-width: 768px) {
+  .destacadas-descripcion {
+    font-size: 1.125rem;              /* Desktop: tamaño ligeramente mayor (text-lg) */
+  }
+}
+
+/* Personalizar scrollbar para mejor UX */
+.destacadas-descripcion-contenedor::-webkit-scrollbar {
+  width: 4px;
+}
+
+.destacadas-descripcion-contenedor::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.destacadas-descripcion-contenedor::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+.destacadas-descripcion-contenedor::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* ===== SECCIÓN INFERIOR ===== */
+.destacadas-inferior {
+  display: flex;                       /* Layout flex para fecha e indicadores */
+  justify-content: space-between;      /* Espacio entre elementos */
+  align-items: center;                 /* Centrado vertical */
+  margin-top: 16px;                    /* Espacio superior (mt-4) */
+  flex-shrink: 0;                      /* Evita que se reduzca */
+}
+
+/* ===== FECHA ===== */
+.destacadas-fecha {
+  display: flex;                       /* Flex para icono y texto */
+  align-items: center;                 /* Centrado vertical */
+  gap: 8px;                           /* Espacio entre icono y texto (gap-2) */
+  color: #6b7280;                     /* Color gris (text-gray-500) */
+  font-size: 0.875rem;                /* Texto pequeño (text-sm) */
+  overflow: hidden;                   /* Para truncate */
+  text-overflow: ellipsis;            /* Puntos suspensivos si es muy largo */
+  white-space: nowrap;                /* Evita salto de línea */
+  max-width: 200px;                   /* Ancho máximo para truncate */
+}
+
+.destacadas-icono-calendario {
+  width: 16px;                        /* Tamaño del icono */
+  height: 16px;                       /* Tamaño del icono */
+  flex-shrink: 0;                     /* Evita que se reduzca */
+}
+
+/* ===== INDICADORES DE NAVEGACIÓN ===== */
+.destacadas-indicadores {
+  display: flex;                       /* Flex para los puntos */
+  gap: 8px;                           /* Espacio entre puntos (space-x-2) */
+}
+
+.destacadas-indicador {
+  width: 12px;                        /* Ancho del punto (w-3) */
+  height: 12px;                       /* Alto del punto (h-3) */
+  border-radius: 50%;                 /* Forma circular perfecta */
+  border: none;                       /* Sin borde */
+  cursor: pointer;                    /* Cursor pointer para interactividad */
+  transition: all 0.3s ease;          /* Transición suave para cambios */
+  background-color: #bbf7d0;          /* Color verde claro por defecto (bg-green-200) */
+}
+
+.destacadas-indicador:hover {
+  transform: scale(1.2);              /* Efecto escala al hover */
+  background-color: #86efac;          /* Color verde medio al hover */
+}
+
+.destacadas-indicador.activo {
+  background-color: #15803d;          /* Color verde oscuro para activo (bg-green-700) */
+}
+
+.destacadas-indicador.activo:hover {
+  background-color: #166534;          /* Color verde más oscuro al hover */
+}
+
+/* ===== ANIMACIONES DE TRANSICIÓN ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.destacadas-contenido-superior {
+  animation: fadeIn 0.5s ease-out;    /* Animación de entrada suave */
+}
+
+/* ===== ESTADOS DE CARGA ===== */
+.destacadas-cargando {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.destacadas-cargando .destacadas-img {
+  filter: blur(2px);
+}

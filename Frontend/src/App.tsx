@@ -12,7 +12,7 @@ import Activities from './pages/EducationPage/Activities';
 import Materials from './pages/EducationPage/Materials';
 import Articles from './pages/EducationPage/ArticlesPage';
 import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
-import NewsPage from './pages/NewsPage/NewsPage';
+import NoticiaPage from './pages/NoticiaPage/NoticiaPage';
 
 
 import './App.css';
@@ -39,7 +39,7 @@ const App: React.FC = () => {
           <Route path="/multimedia" element={<MultimediaPage />} />
 
           {/* Rutas de Noticias */}
-          <Route path="/noticias" element={<NewsPage />} />
+          <Route path="/noticias" element={<NoticiaPage />} />
 
           {/* Rutas protegidas */}
           <Route path="/dashboard" element={<Dashboard />} />
