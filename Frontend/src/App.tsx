@@ -9,7 +9,7 @@ import Dashboard from './pages/Dashboard';
 import Profile from './pages/profile/Profile';
 import EducationPage from './pages/EducationPage/EducationPage';
 import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
-import NewsPage from './pages/NewsPage/NewsPage';
+import NoticiaPage from './pages/NoticiaPage/NoticiaPage';
 
 
 import './App.css';
@@ -33,7 +33,7 @@ const App: React.FC = () => {
           <Route path="/multimedia" element={<MultimediaPage />} />
 
           {/* Rutas de Noticias */}
-          <Route path="/noticias" element={<NewsPage />} />
+          <Route path="/noticias" element={<NoticiaPage />} />
 
           {/* Rutas protegidas */}
           <Route path="/dashboard" element={<Dashboard />} />
