@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Form, Input, Upload, Button, message } from 'antd';
 import { UploadOutlined } from '@ant-design/icons';
 import { Article, ArticleFormData } from '../../types/article';
@@ -17,26 +17,47 @@ export const ArticleForm: React.FC<ArticleFormProps> = ({
   loading
 }) => {
   const [form] = Form.useForm();
-  const [fileList, setFileList] = useState<any[]>([]); // 👈 estado para el Upload
+  const [fileList, setFileList] = useState<any[]>([]);
+
+  // 👇 Actualizar los valores del formulario y archivo cuando cambie el artículo
+  useEffect(() => {
+    if (initialValues) {
+      form.setFieldsValue(initialValues);
+
+      // Si tiene archivo, simula que está cargado
+      if (initialValues.urlarchivo) {
+        setFileList([
+          {
+            uid: '-1',
+            name: initialValues.urlarchivo.split('/').pop() || 'archivo.pdf',
+            status: 'done',
+            url: initialValues.urlarchivo
+          }
+        ]);
+      } else {
+        setFileList([]);
+      }
+    } else {
+      form.resetFields();
+      setFileList([]);
+    }
+  }, [initialValues, form]);
 
   const handleSubmit = async (values: any) => {
     try {
       const formData: ArticleFormData = {
-        titulo: values.titulo,
-        resumen: values.resumen,
-        palabrasclave: values.palabrasclave,
-        revista: values.revista,
+        ...values,
         tipoarchivo: 'PDF',
-        estado: 'Pendiente',
-        urlarchivo: values.urlarchivo,
-        file: fileList[0]?.originFileObj // 👈 aquí usamos el estado
+        estado: initialValues ? initialValues.estado : 'Pendiente',
+        file: fileList[0]?.originFileObj || null,
+        urlarchivo: initialValues?.urlarchivo || ''
       };
-      console.log('submit', formData);
 
       await onSubmit(formData);
-      form.resetFields();
-      setFileList([]); // 👈 limpiamos después del submit
       message.success('Artículo guardado exitosamente');
+
+      form.resetFields();
+      setFileList([]);
     } catch (error) {
       console.error(error);
       message.error('Error al guardar el artículo');
@@ -48,7 +69,6 @@ export const ArticleForm: React.FC<ArticleFormProps> = ({
       form={form}
       layout="vertical"
       onFinish={handleSubmit}
-      initialValues={initialValues}
       className="article-form"
     >
       <Form.Item
@@ -75,23 +95,17 @@ export const ArticleForm: React.FC<ArticleFormProps> = ({
         <Input placeholder="Separadas por comas (ej: ambiente, sostenibilidad, conservación)" />
       </Form.Item>
 
-      <Form.Item
-        name="revista"
-        label="Revista"
-      >
+      <Form.Item name="revista" label="Revista">
         <Input />
       </Form.Item>
 
-      <Form.Item
-        label="Archivo PDF"
-        required
-      >
+      <Form.Item label="Archivo PDF" required>
         <Upload
           accept=".pdf"
           maxCount={1}
-          beforeUpload={() => false} // 👈 evita subida automática
-          fileList={fileList} // 👈 aquí usamos fileList, no "value"
-          onChange={({ fileList }) => setFileList(fileList)} // 👈 manejamos cambios
+          beforeUpload={() => false}
+          fileList={fileList}
+          onChange={({ fileList }) => setFileList(fileList)}
         >
           <Button icon={<UploadOutlined />}>Seleccionar archivo</Button>
         </Upload>
