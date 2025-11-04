@@ -1,4 +1,5 @@
 import express from 'express';
+import path from 'path';
 import cors from 'cors';
 import morgan from 'morgan';
 import helmet from 'helmet';
@@ -39,6 +40,9 @@ app.use('/api/multimedia', multimediaRoutes);
 
 // Error handling
 app.use(errorHandler);
+
+// Servir archivos estáticos
+app.use('/uploads', express.static(path.resolve('uploads')));
 
 // Health check endpoint
 app.get('/health', (_req, res) => {
