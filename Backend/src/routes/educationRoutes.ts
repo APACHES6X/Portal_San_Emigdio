@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import {upload} from '../middleware/upload';
 import { authMiddleware } from '../middleware/authMiddleware';
 import {
   // ===== ACTIVIDADES =====
@@ -61,8 +62,8 @@ router.delete('/materials/:id', authMiddleware, deleteMaterialById);
 
 router.get('/articles', getAllArticles);
 router.get('/articles/:id', getArticle);
-router.post('/articles', authMiddleware, createNewArticle);
-router.put('/articles/:id', authMiddleware, updateExistingArticle);
+router.post('/articles', upload.single('file'),createNewArticle);
+router.put('/articles/:id',upload.single('file'), authMiddleware, updateExistingArticle);
 router.delete('/articles/:id', authMiddleware, deleteExistingArticle);
 
 
