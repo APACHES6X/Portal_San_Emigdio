@@ -1,82 +1,81 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "../../components/layout/Navbar";
 import Button from "../../components/Button/Button";
-import { usePageTheme } from "../../hooks/usePageTheme";
+import { VideoIcon, Camera } from "lucide-react";
+import MultimediaCard, { VideoCard } from "./MultimediaCard";
+
+
 
 function MultimediaPage() {
-    usePageTheme('main-pages', 'pages-multimedia');
-
-    return (
-      <div className="min-h-screen">
+  useEffect(() => {
+    //Aplica la clase al body cuando entras a esta página
+    document.body.classList.add("main-pages", "page-multimedia");
+    //La quita cuando sales
+    return () => document.body.classList.remove("main-pages", "page-multimedia");
+  }, []);
+  
+  return (
+  <div className="min-h-screen">
         <Navbar />
+
+        {/* Header */}
         <div className="main-content">
           <h1 className="secciones-main-title">Multimedia</h1>
           <p className="secciones-main-subtitle">
-            Sumérgete en la naturaleza del Centro de Educación Ambiental San Emigdio. Videos, imágenes y experiencias que muestran nuestra biodiversidad.
+            <p>Sumérgete en la naturaleza del Centro de Educación Ambiental</p>
+            <p>San Emigdio. Videos, imágenes y experiencias que muestran nuestra</p>
+            <p>biodiversidad.</p>
           </p>
+        </div>
 
-          <div className="section-buttons">
-            <div className="section-button">
-              <Button label="Videos" onClick={() => document.getElementById('videos')?.scrollIntoView({ behavior: 'smooth' })} />
-            </div>
-            <div className="section-button">
-              <Button label="Fotos" onClick={() => document.getElementById('fotos')?.scrollIntoView({ behavior: 'smooth' })} />
-            </div>
-            <div className="section-button">
-              <Button label="Audios" onClick={() => document.getElementById('audios')?.scrollIntoView({ behavior: 'smooth' })} />
-            </div>
+        {/* Buttons */}
+        <div className="section-buttons">
+            
+              <Button label="Videos" onClick={() => console.log('/education/activities')} />
+              <Button label="Fotos" onClick={() => console.log('/education/materials')} />
+              <Button label="Audios" onClick={() => console.log('/education/articles')} />
+        </div>
+
+        {/* Video Destacado */}
+        <div className="main-content">
+          <h1 className="secciones-main-title">Video Destacado</h1>
+          <div className="secciones-main-subtitle">
+            <p>Explora la biodiversidad del Centro de Educación Ambiental San Emigdio a través de nuestro video destacado</p>
+            <MultimediaCard videoUrl="https://www.youtube.com/watch?v=suLBFcO54Lc" />
           </div>
+        </div>
 
-          <section id="videos" className="mt-20 ">
-            <div className="text-center">
-              <h2 className="secciones-main-title">Video Destacado</h2>
-              <div className="secciones-main-subtitle">
-                Explora este video sobre la biodiversidad del CEA San Emigdio.
-              </div>
-            </div>
-            <div className="mt-8">
-              <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 12, maxWidth: 960, margin: '0 auto' }}>
-                <iframe
-                  title="CEA San Emigdio - Biodiversidad"
-                  src="https://www.youtube.com/embed/suLBFcO54Lc"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '89%', border: 0 }}
-                />
-              </div>
-            </div>
-          </section>
+        {/* Mas Videos */}
+        <div className="main-content">
+        <h1 className="secciones-main-title">Videos Parque</h1>
+        
+        <div className="secciones-main-subtitle">
+          <p>Descubre más contenido audiovisual que resalta la belleza y diversidad de nuestro entorno natural.</p>
+        </div>
 
-          <section id="fotos" className="mt-10">
-            <div className="text-center">
-              <h2 className="secciones-main-title" style={{ marginBottom: 10 }}>Galería de Fotos</h2>
-              <div className="secciones-main-subtitle">Momentos y paisajes del CEA San Emigdio.</div>
-            </div>
-            <div className="mt-8 grid gap-14" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-              {[1,2,3,4,5,6].map((i) => (
-                <div key={i}>
-                  <img
-                    src={`https://img.freepik.com/foto-gratis/parque-camino-madera-bancos_1137-254.jpg?semt=ais_hybrid&w=740&q=80`}
-                    alt={`Foto ${i} - CEA San Emigdio`}
-                    style={{ width: '100%', height: 180, objectFit: 'cover' }}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section id="audios" className="mt-20">
-            <div className="text-center">
-              <h2 className="secciones-main-title">Audios Ambientales</h2>
-              <div className="secciones-main-subtitle">Sonidos de la naturaleza para acompañar tu visita.</div>
-            </div>
-          
-          </section>
+        <div className="more-videos-grid">
+          <VideoCard videoUrl="https://www.youtube.com/embed/suLBFcO54Lc" title="Actividades Hambientales" description="Descripción de Actividades Hambientales" />
+          <VideoCard videoUrl="https://www.youtube.com/embed/suLBFcO54Lc" title="Biodiversidad" description="Descripción de Biodiversidad" />
+          <VideoCard videoUrl="https://www.youtube.com/embed/suLBFcO54Lc" title="Flora y Fauna" description="Descripción de Flora y Fauna" />
         </div>
       </div>
-    );
-  }
 
+        {/* Galería de Fotos */}
+        <div className="main-content">
+          <h1 className="secciones-main-title">Fotos Parque</h1>
+          <div className="secciones-main-subtitle">
+            <p>Explora nuestra galería de fotos y sumérgete en la belleza natural del Centro de Educación Ambiental San Emigdio.</p>
+          </div>
+        </div>
+
+        {/* Audios Destacados */}
+        <div className="main-content">
+          <h1 className="secciones-main-title">Audios Destacados</h1>
+          <div className="secciones-main-subtitle">
+            <p>Escucha los sonidos de la naturaleza y aprende sobre la biodiversidad del Centro de Educación Ambiental San Emigdio a través de nuestros audios destacados.</p>
+          </div>
+        </div>
+      </div>
+  );
+}
 export default MultimediaPage;
-

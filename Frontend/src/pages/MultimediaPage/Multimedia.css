@@ -1,0 +1,110 @@
+/* Video destacado estilo YouTube - sin tarjeta 👌 */
+.featured-full-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto; /* centra el contenedor ✅ */
+  padding: 0; /* evita empujes laterales */
+}
+
+
+.featured-full-video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+  border-radius: 25px;
+  display: block;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* reset pequeño para este layout */
+.more-videos-grid,
+.more-videos-grid * {
+  box-sizing: border-box;
+}
+
+/* === GRID DE MÁS VIDEOS === */
+.more-videos-grid {
+  width: 100%;
+  max-width: 1400px; /* ancho máximo */
+  margin: 30px auto; /* centrado */
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+  justify-items: center;
+}
+
+/* === TARJETA VIDEO === */
+.video-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.20);
+}
+
+/* Contenedor para mantener overflow redondeado */
+.video-frame-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* === TEXTO EN TARJETA === */
+.video-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+  text-align: center;
+}
+
+.video-description {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .more-videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 640px) {
+  .more-videos-grid {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  .video-card {
+    max-width: 100%;
+  }
+
+  .video-frame-container {
+    border-radius: 10px;
+  }
+}
