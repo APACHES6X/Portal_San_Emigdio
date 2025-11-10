@@ -63,8 +63,8 @@ router.delete('/materials/:id', authMiddleware, deleteMaterialById);
 router.get('/articles', getAllArticles);
 router.get('/articles/:id', getArticle);
 router.post('/articles', upload.single('file'),createNewArticle);
-router.put('/articles/:id',upload.single('file'), authMiddleware, updateExistingArticle);
-router.delete('/articles/:id', authMiddleware, deleteExistingArticle);
+router.put('/articles/:id',upload.single('file'), updateExistingArticle);
+router.delete('/articles/:id', deleteExistingArticle);
 
 
 /* =====================================================

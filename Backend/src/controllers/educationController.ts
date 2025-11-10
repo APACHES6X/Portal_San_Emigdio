@@ -1,4 +1,6 @@
 import { Request, Response } from 'express';
+import path from 'path';
+import fs from 'fs';
 import { 
   getActivities, 
   getActivityById, 
@@ -232,10 +234,41 @@ export const getArticle = async (req: Request, res: Response) => {
 // Crear nuevo artículo
 export const createNewArticle = async (req: Request, res: Response) => {
   try {
-    const data = await createArticle(req.body);
-    res.status(201).json({ status: 'success', data });
+    const articleData = { ...req.body };
+    
+    if (req.file) {
+      // Guardamos la ruta relativa al archivo
+      articleData.urlarchivo = `/uploads/articles/${req.file.filename}`;
+      articleData.tipoarchivo = 'application/pdf';
+    }
+
+    // Asegurarnos de que las palabras clave sean un string
+    if (Array.isArray(articleData.palabrasclave)) {
+      articleData.palabrasclave = articleData.palabrasclave.join(', ');
+    }
+
+    // Establecer estado por defecto si no viene
+    if (!articleData.estado) {
+      articleData.estado = 'Pendiente';
+    }
+
+    const data = await createArticle(articleData);
+    
+    // Devolver la URL completa en la respuesta
+    const fullUrl = `${req.protocol}://${req.get('host')}${data.urlarchivo}`;
+    data.urlarchivo = fullUrl;
+
+    res.status(201).json({ 
+      status: 'success', 
+      data,
+      message: 'Artículo creado exitosamente'
+    });
   } catch (error: any) {
-    res.status(500).json({ status: 'error', message: error.message });
+    console.error('Error al crear artículo:', error);
+    res.status(500).json({ 
+      status: 'error', 
+      message: error.message || 'Error al crear el artículo'
+    });
   }
 };
 
@@ -243,10 +276,40 @@ export const createNewArticle = async (req: Request, res: Response) => {
 export const updateExistingArticle = async (req: Request, res: Response) => {
   try {
     const id = parseInt(req.params.id);
-    const data = await updateArticle(id, req.body);
-    if (!data) return res.status(404).json({ status: 'error', message: 'Artículo no encontrado' });
-    res.json({ status: 'success', data });
+    const existingArticle = await getArticleById(id);
+
+    if (!existingArticle) {
+      return res.status(404).json({ status: 'error', message: 'Artículo no encontrado' });
+    }
+
+    // Si viene un nuevo archivo
+    let newFileUrl = existingArticle.urlarchivo;
+    if (req.file) {
+      // Eliminar archivo anterior (opcional)
+      if (existingArticle.urlarchivo) {
+        const oldPath = path.join(__dirname, '../../uploads/articles', path.basename(existingArticle.urlarchivo));
+        if (fs.existsSync(oldPath)) {
+          fs.unlinkSync(oldPath);
+        }
+      }
+
+      // Guardar nuevo PDF
+      newFileUrl = `/uploads/articles/${req.file.filename}`;
+    }
+
+    // Actualizar con los nuevos datos
+    const updatedData = await updateArticle(id, {
+      ...req.body,
+      urlarchivo: newFileUrl,
+    });
+
+    res.json({
+      status: 'success',
+      message: 'Artículo actualizado correctamente',
+      data: updatedData,
+    });
   } catch (error: any) {
+    console.error(error);
     res.status(500).json({ status: 'error', message: error.message });
   }
 };
@@ -255,10 +318,28 @@ export const updateExistingArticle = async (req: Request, res: Response) => {
 export const deleteExistingArticle = async (req: Request, res: Response) => {
   try {
     const id = parseInt(req.params.id);
-    const deleted = await deleteArticle(id);
-    if (!deleted) return res.status(404).json({ status: 'error', message: 'Artículo no encontrado' });
-    res.json({ status: 'success', message: 'Artículo eliminado correctamente' });
+
+    // 1️⃣ Verificar si el artículo existe
+    const existingArticle = await getArticleById(id);
+    if (!existingArticle) {
+      return res.status(404).json({ status: 'error', message: 'Artículo no encontrado' });
+    }
+
+    // 2️⃣ Si tiene PDF asociado, eliminarlo del servidor
+    if (existingArticle.urlarchivo) {
+      const pdfPath = path.join(__dirname, '../../uploads/articles', path.basename(existingArticle.urlarchivo));
+      if (fs.existsSync(pdfPath)) {
+        fs.unlinkSync(pdfPath);
+      }
+    }
+
+    // 3️⃣ Eliminar el registro en la base de datos
+    await deleteArticle(id);
+
+    res.json({ status: 'success', message: 'Artículo y archivo PDF eliminados correctamente' });
+
   } catch (error: any) {
+    console.error('Error al eliminar artículo:', error);
     res.status(500).json({ status: 'error', message: error.message });
   }
 };
