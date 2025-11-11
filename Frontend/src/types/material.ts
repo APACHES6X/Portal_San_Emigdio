@@ -1,4 +1,4 @@
-// src/types/material.ts
+
 
 export interface MaterialEducativo {
   materialid: number;            // ID único del material (PRIMARY KEY)

@@ -2,22 +2,41 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { User, LoginCredentials, RegisterData } from '../types';
-
-// Base de datos simulada (reemplazar con tu implementación real)
-let users: User[] = [];
+import { query } from '../database';
 
 export const login = async (req: Request<{}, {}, LoginCredentials>, res: Response) => {
   try {
     const { email, password } = req.body;
+
+    // Validar que email y password estén presentes
+    if (!email || !password) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Email y contraseña son requeridos'
+      });
+    }
     
-    // Buscar usuario (implementar con tu base de datos)
-    const user = users.find(u => u.email === email);
-    if (!user) {
+    // Buscar usuario en la base de datos
+    const userQuery = `
+      SELECT u.usuarioid, u.email, u.password, u.personaid, u.tipousuarioid,
+            t.nombretipo as usertype, p.nombres, p.apellidos
+      FROM usuario u
+      LEFT JOIN tipousuario t ON u.tipousuarioid = t.tipousuarioid
+      LEFT JOIN persona p ON u.personaid = p.personaid
+      WHERE u.email = $1
+    `;
+
+    
+    const userResult = await query(userQuery, [email]);
+    
+    if (userResult.rows.length === 0) {
       return res.status(400).json({
         status: 'error',
         message: 'Usuario no encontrado'
       });
     }
+
+    const user = userResult.rows[0];
 
     // Verificar contraseña
     const isMatch = await bcrypt.compare(password, user.password);
@@ -29,17 +48,32 @@ export const login = async (req: Request<{}, {}, LoginCredentials>, res: Respons
     }
 
     // Generar token
+    console.log("JWT_SECRET:", process.env.JWT_SECRET);
+
     const token = jwt.sign(
-      { id: user.id, email: user.email, userType: user.userType },
+      { 
+        id: user.usuarioid, 
+        email: user.email, 
+        usertype: user.usertype || 'visitante'
+      },
       process.env.JWT_SECRET || 'your-secret-key',
       { expiresIn: '24h' }
     );
 
     res.json({
       status: 'success',
-      data: { token, user: { ...user, password: undefined } }
+      data: { 
+        token, 
+        user: { 
+          id: user.usuarioid,
+          name: `${user.nombres} ${user.apellidos}`.trim(),
+          email: user.email,
+          usertype: user.usertype || 'visitante'
+        } 
+      }
     });
   } catch (error) {
+    console.error('Error en login:', error);
     res.status(500).json({
       status: 'error',
       message: 'Error en el servidor'
@@ -49,11 +83,37 @@ export const login = async (req: Request<{}, {}, LoginCredentials>, res: Respons
 
 export const register = async (req: Request<{}, {}, RegisterData>, res: Response) => {
   try {
-    const { name, email, password, userType } = req.body;
+    const {
+  nombres,
+  apellidos,
+  fechanacimiento,
+  tiposangre,
+  eps,
+  generoid,
+  tipodocumentoid,
+  numerodocumento,
+  ciudadid,
+  empresaid,
+  email,
+  password,
+  tipousuarioid // en tu DB es integer
+} = req.body;
+
+    // Validar que los campos requeridos estén presentes
+    if (!nombres || !apellidos || !fechanacimiento || !tiposangre || !generoid || !tipodocumentoid || !numerodocumento || !ciudadid || !email || !password || !tipousuarioid) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Todos los campos obligatorios deben estar presentes'
+      });
+    }
 
     // Verificar si el usuario ya existe
-    const existingUser = users.find(u => u.email === email);
-    if (existingUser) {
+    const existingUserQuery = `
+      SELECT usuarioid FROM usuario WHERE email = $1
+    `;
+    
+    const existingUserResult = await query(existingUserQuery, [email]);
+    if (existingUserResult.rows.length > 0) {
       return res.status(400).json({
         status: 'error',
         message: 'El usuario ya existe'
@@ -64,32 +124,78 @@ export const register = async (req: Request<{}, {}, RegisterData>, res: Response
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Crear nuevo usuario
-    const newUser: User = {
-      id: Date.now().toString(),
-      name,
-      email,
-      password: hashedPassword,
-      userType,
-      isVerified: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    };
 
-    users.push(newUser);
+    // Crear nueva persona
+    const personaInsert = `
+      INSERT INTO persona
+        (nombres, apellidos, fechanacimiento, tiposangre, eps, generoid, tipodocumentoid, numerodocumento, ciudadid, empresaid)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+      RETURNING personaid
+    `;
+
+    const generoidInt = parseInt(generoid as any);
+    const tipodocumentoidInt = parseInt(tipodocumentoid as any);
+    const ciudadidInt = parseInt(ciudadid as any);
+    const epsInt = eps ? parseInt(eps as any) : null;
+    const empresaidInt = empresaid ? parseInt(empresaid as any) : null;
+    const tipousuarioidInt = parseInt(tipousuarioid as any);
+
+    // Validar
+    if ([generoidInt, tipodocumentoidInt, ciudadidInt, tipousuarioidInt].some(isNaN)) {
+      return res.status(400).json({ status: 'error', message: 'Campos numéricos inválidos' });
+    }
+
+        
+    const personaResult = await query(personaInsert, [
+      nombres,
+      apellidos,
+      fechanacimiento,
+      tiposangre,
+      epsInt,
+      generoidInt,
+      tipodocumentoidInt,
+      numerodocumento,
+      ciudadidInt,
+      empresaidInt
+    ]);
+
+    const personaId = personaResult.rows[0].personaid;
+
+    // Crear nuevo usuario
+    const userInsert = `
+      INSERT INTO usuario (personaid, tipousuarioid, email, password, fecharegistro)
+      VALUES ($1, $2, $3, $4, CURRENT_TIMESTAMP)
+      RETURNING usuarioid, email
+    `;
+    
+    const userResult = await query(userInsert, [personaId, tipousuarioid, email, hashedPassword]);
+    const newUser = userResult.rows[0];
 
     // Generar token
     const token = jwt.sign(
-      { id: newUser.id, email: newUser.email, userType: newUser.userType },
+      { 
+        id: newUser.usuarioid, 
+        email: newUser.email, 
+        usertype: tipousuarioidInt
+      },
       process.env.JWT_SECRET || 'your-secret-key',
       { expiresIn: '24h' }
     );
 
     res.status(201).json({
       status: 'success',
-      data: { token, user: { ...newUser, password: undefined } }
+      data: { 
+        token, 
+        user: { 
+          id: newUser.usuarioid,
+          name: nombres + ' ' + apellidos,
+          email: newUser.email,
+          usertype: tipousuarioidInt
+        } 
+      }
     });
   } catch (error) {
+    console.error('Error en registro:', error);
     res.status(500).json({
       status: 'error',
       message: 'Error en el servidor'

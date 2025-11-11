@@ -40,11 +40,23 @@ export interface LoginCredentials {
 }
 
 export interface RegisterData {
-  name: string;
+  nombres: string;
+  apellidos: string;
+  fechanacimiento: string;
+  tiposangre: string;
+  eps?: number;
+  generoid: number;
+  tipodocumentoid: number;
+  numerodocumento: string;
+  ciudadid: number;
+  empresaid?: number;
   email: string;
   password: string;
-  userType: UserType;
+  tipousuarioid: number;
 }
+
+
+
 
 export interface ResetPasswordData {
   token: string;
