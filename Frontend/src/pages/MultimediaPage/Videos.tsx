@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Button from "../../components/Button/Button";
 import MultimediaCard, { VideoCard } from "./MultimediaCard";
+import Footer from "../../components/footer/footer";
 
 function Videos() {
   const navigate = useNavigate();
@@ -61,6 +62,7 @@ function Videos() {
           <VideoCard videoUrl="https://www.youtube.com/embed/suLBFcO54Lc" title="Sostenibilidad" description="Prácticas sostenibles en el centro" />
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

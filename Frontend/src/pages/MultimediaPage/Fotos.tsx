@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Button from "../../components/Button/Button";
 import { PhotoCard } from "./MultimediaCard";
+import Footer from "../../components/footer/footer";
 
 function Fotos() {
   const navigate = useNavigate();
@@ -46,7 +47,8 @@ function Fotos() {
 
       {/* Galería de Fotos Adicionales */}
       <div className="main-content flex-col gap-10">
-        <h1 className="secciones-main-title">Colección Completa</h1>
+        <h1 className="secciones-main-title">Galeria de Fotos
+        </h1>
         <div className="secciones-main-subtitle">
           <p>Más momentos capturados de nuestro hermoso centro ambiental.</p>
         </div>
@@ -63,6 +65,7 @@ function Fotos() {
           <PhotoCard imageUrl="https://i.guim.co.uk/img/static/sys-images/Technology/Pix/pictures/2011/12/9/1323423965401/Minecraft-007.jpg?width=465&dpr=1&s=none&crop=none" title="Actividades" description="Educación en acción 👨‍🎓" />
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

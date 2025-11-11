@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Button from "../../components/Button/Button";
 import MultimediaCard, { VideoCard, PhotoCard} from "./MultimediaCard";
+import Footer from "../../components/footer/footer";
 
 function MultimediaPage() {
   const navigate = useNavigate();
@@ -82,6 +83,7 @@ function MultimediaPage() {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
