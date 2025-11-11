@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback } from "react";
+import React, { useRef, useState, useCallback, useEffect } from "react";
 import styles from './Card.module.css';
 
 interface CardData {
@@ -20,7 +20,9 @@ interface DestacadaData {
   date: string;
 }
 
-interface CardProps extends CardData {}
+interface CardProps extends CardData {
+  onClick?: () => void;
+}
 
 interface CarruselProps {
   cards: CardData[];
@@ -29,6 +31,117 @@ interface CarruselProps {
 interface DestacadasProps {
   destacadas: DestacadaData[];
 }
+
+// ===== COMPONENTE MODAL PARA DETALLES DE CARD =====
+interface ModalProps {
+  card: CardData | null;
+  onClose: () => void;
+}
+
+const CardModal: React.FC<ModalProps> = ({ card, onClose }) => {
+  // Bloquear scroll del body cuando el modal está abierto
+  useEffect(() => {
+    if (card) {
+      // Guardar el valor actual del overflow y padding-right del body
+      const originalOverflow = document.body.style.overflow;
+      const originalPaddingRight = document.body.style.paddingRight;
+      
+      // Calcular el ancho de la barra de scroll para evitar el desplazamiento del contenido
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      
+      // Bloquear el scroll del body y mantener el espacio de la barra de scroll
+      document.body.style.overflow = 'hidden';
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      
+      // Cerrar modal con tecla ESC
+      const handleEscKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          onClose();
+        }
+      };
+
+      document.addEventListener('keydown', handleEscKey);
+      
+      return () => {
+        // Restaurar el scroll del body cuando el modal se cierra
+        document.body.style.overflow = originalOverflow;
+        document.body.style.paddingRight = originalPaddingRight;
+        document.removeEventListener('keydown', handleEscKey);
+      };
+    }
+  }, [card, onClose]);
+
+  if (!card) return null;
+
+  return (
+    <div className={styles['modal-overlay']} onClick={onClose}>
+      <div 
+        className={styles['modal-content']} 
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button 
+          className={styles['modal-close']}
+          onClick={onClose}
+          aria-label="Cerrar modal"
+        >
+          ×
+        </button>
+
+        <div className={styles['modal-body']}>
+          <div className={styles['modal-image-section']}>
+            <img 
+              src={card.image} 
+              alt={card.title}
+              className={styles['modal-image']}
+              onError={(e) => {
+                e.currentTarget.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xODAgMTUwSDI3MFYxODBIMTQwVjI3MEgyNzBWMzAwSDI0MFYyNDBIMTgwVjMwMEgyMTBWMzQwSDI3MFYzMDBIMzMwVjI3MEgyNDBWMTgwSDMzMFYxNTBIMjcwVjE4MEgxODBWMTUwWiIgZmlsbD0iI0RERERERCIvPgo8L3N2Zz4K';
+                e.currentTarget.alt = 'Imagen no disponible';
+              }}
+            />
+          </div>
+
+          <div className={styles['modal-info-section']}>
+            <span className={styles['modal-badge']}>
+              {card.category}
+            </span>
+
+            <h1 className={styles['modal-title']}>
+              {card.title}
+            </h1>
+
+            <div className={styles['modal-description-container']}>
+              <p className={styles['modal-description']}>
+                {card.description}
+              </p>
+            </div>
+
+            <div className={styles['modal-additional-info']}>
+              {card.participants && (
+                <div className={styles['modal-info-item']}>
+                  <strong>Participantes:</strong> {card.participants}
+                </div>
+              )}
+              
+              {card.people && (
+                <div className={styles['modal-info-item']}>
+                  <strong>Personas involucradas:</strong> {card.people}
+                </div>
+              )}
+            </div>
+
+            <div className={styles['modal-actions']}>
+              <button className={styles['modal-action-btn']}>
+                Compartir
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 // ===== COMPONENTE DESTACADAS =====
 export const Destacadas: React.FC<DestacadasProps> = ({ destacadas }) => {
@@ -113,17 +226,22 @@ export const Destacadas: React.FC<DestacadasProps> = ({ destacadas }) => {
   );
 };
 
-// ===== COMPONENTE CARD (MANTENIDO) =====
+// ===== COMPONENTE CARD =====
 export const Card: React.FC<CardProps> = ({ 
   image, 
   category, 
   title, 
   description, 
   participants, 
-  people 
+  people,
+  onClick
 }) => {
   return (
-    <div className={styles['card-item']}>
+    <div 
+      className={styles['card-item']}
+      onClick={onClick}
+      style={{ cursor: 'pointer' }}
+    >
       <div className={styles['card-image']}>
         <img 
           src={image} 
@@ -154,56 +272,98 @@ export const Card: React.FC<CardProps> = ({
   );
 };
 
-// ===== COMPONENTE CARRUSEL (MANTENIDO) =====
+// ===== COMPONENTE CARRUSEL CON MODAL =====
 export const Carrusel: React.FC<CarruselProps> = ({ cards }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [selectedCard, setSelectedCard] = useState<CardData | null>(null);
 
+  // Función para verificar el estado del scroll y actualizar botones
+  const checkScrollButtons = useCallback(() => {
+    if (!containerRef.current) return;
+    
+    const container = containerRef.current;
+    const currentScroll = container.scrollLeft;
+    const containerWidth = container.clientWidth;
+    const totalScrollWidth = container.scrollWidth;
+    
+    const canScrollLeft = currentScroll > 10;
+    setCanScrollLeft(canScrollLeft);
+    
+    const canScrollRight = currentScroll + containerWidth < totalScrollWidth - 10;
+    setCanScrollRight(canScrollRight);
+  }, []);
+
+  // Efecto para verificar los botones cuando cambia el tamaño, las cards o se hace scroll
+  useEffect(() => {
+    checkScrollButtons();
+    
+    const handleResize = () => {
+      setTimeout(checkScrollButtons, 100);
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [cards, checkScrollButtons]);
+
+  // Función para manejar click en una card
+  const handleCardClick = useCallback((card: CardData) => {
+    setSelectedCard(card);
+  }, []);
+
+  // Función para cerrar el modal
+  const handleCloseModal = useCallback(() => {
+    setSelectedCard(null);
+  }, []);
+
+  // Función de scroll con verificación de límites
   const scroll = (direction: "left" | "right") => {
-    if (containerRef.current) {
-      const container = containerRef.current;
-      const cardElements = container.children;
-      
-      if (cardElements.length > 0) {
-        const firstCard = cardElements[0] as HTMLElement;
-        const cardWidth = firstCard.offsetWidth;
-        const gap = 20;
-        const scrollAmount = cardWidth + gap;
-        
-        const currentScroll = container.scrollLeft;
-        const containerWidth = container.clientWidth;
-        const totalScrollWidth = container.scrollWidth;
-        const maxScroll = totalScrollWidth - containerWidth;
-        
-        const cardsPerView = Math.floor(containerWidth / scrollAmount);
-        
-        let targetScroll;
+    if (!containerRef.current) return;
 
-        if (direction === "left") {
-          targetScroll = Math.max(0, currentScroll - scrollAmount);
-        } else {
-          const currentCardIndex = Math.round(currentScroll / scrollAmount);
-          const totalCards = cardElements.length;
-          const maxCardIndex = totalCards - cardsPerView;
-          
-          if (currentCardIndex >= maxCardIndex) {
-            return;
-          }
-          
-          targetScroll = (currentCardIndex + 1) * scrollAmount;
-          targetScroll = Math.min(targetScroll, maxScroll);
-        }
-        
-        container.scrollTo({
-          left: targetScroll,
-          behavior: "smooth"
-        });
+    const container = containerRef.current;
+    const cardElements = container.children;
+    
+    if (cardElements.length === 0) return;
+
+    const firstCard = cardElements[0] as HTMLElement;
+    const cardWidth = firstCard.offsetWidth;
+    const gap = 20;
+    const scrollAmount = cardWidth + gap;
+    
+    const currentScroll = container.scrollLeft;
+    const containerWidth = container.clientWidth;
+    const totalScrollWidth = container.scrollWidth;
+    const maxScroll = totalScrollWidth - containerWidth;
+    
+    let targetScroll;
+
+    if (direction === "left") {
+      targetScroll = Math.max(0, currentScroll - scrollAmount);
+      if (targetScroll < 10) {
+        targetScroll = 0;
+      }
+    } else {
+      targetScroll = Math.min(maxScroll, currentScroll + scrollAmount);
+      if (targetScroll > maxScroll - 10) {
+        targetScroll = maxScroll;
       }
     }
+    
+    container.scrollTo({
+      left: targetScroll,
+      behavior: "smooth"
+    });
+
+    setTimeout(() => {
+      checkScrollButtons();
+    }, 300);
   };
 
+  // Event handlers para drag & drop
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
     if (!containerRef.current) return;
     
@@ -228,6 +388,7 @@ export const Carrusel: React.FC<CarruselProps> = ({ cards }) => {
     snapToNearestCard();
   }, []);
 
+  // Snap to nearest card después de arrastrar
   const snapToNearestCard = useCallback(() => {
     if (!containerRef.current) return;
     
@@ -254,8 +415,12 @@ export const Carrusel: React.FC<CarruselProps> = ({ cards }) => {
         left: targetScroll,
         behavior: "smooth"
       });
+
+      setTimeout(() => {
+        checkScrollButtons();
+      }, 300);
     }
-  }, []);
+  }, [checkScrollButtons]);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     if (!isDragging || !containerRef.current) return;
@@ -266,6 +431,7 @@ export const Carrusel: React.FC<CarruselProps> = ({ cards }) => {
     containerRef.current.scrollLeft = scrollLeft - walk;
   }, [isDragging, startX, scrollLeft]);
 
+  // Event handlers para touch
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     if (!containerRef.current) return;
     
@@ -287,40 +453,67 @@ export const Carrusel: React.FC<CarruselProps> = ({ cards }) => {
     snapToNearestCard();
   }, [snapToNearestCard]);
 
+  // Verificar scroll cuando el usuario hace scroll manualmente
+  const handleScroll = useCallback(() => {
+    checkScrollButtons();
+  }, [checkScrollButtons]);
+
   return (
-    <div className={styles['carrusel-wrapper']} role="region" aria-label="Carrusel de tarjetas">
-      <button 
-        className={`${styles['carrusel-nav-btn']} ${styles['carrusel-nav-prev']}`}
-        onClick={() => scroll("left")}
-        aria-label="Card anterior"
-      >
-        ‹
-      </button>
-      
-      <div 
-        className={styles['carrusel-container']}
-        ref={containerRef}
-        onMouseDown={handleMouseDown}
-        onMouseLeave={handleMouseLeave}
-        onMouseUp={handleMouseUp}
-        onMouseMove={handleMouseMove}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        tabIndex={0}
-      >
-        {cards.map((card) => (
-          <Card key={card.id} {...card} />
-        ))}
+    <>
+      <div className={styles['carrusel-wrapper']} role="region" aria-label="Carrusel de tarjetas">
+        {/* Botón izquierdo */}
+        <button 
+          className={`${styles['carrusel-nav-btn']} ${styles['carrusel-nav-prev']} ${
+            !canScrollLeft ? styles['carrusel-nav-disabled'] : ''
+          }`}
+          onClick={() => scroll("left")}
+          aria-label="Card anterior"
+          disabled={!canScrollLeft}
+        >
+          ‹
+        </button>
+        
+        {/* Contenedor del carrusel */}
+        <div 
+          className={styles['carrusel-container']}
+          ref={containerRef}
+          onMouseDown={handleMouseDown}
+          onMouseLeave={handleMouseLeave}
+          onMouseUp={handleMouseUp}
+          onMouseMove={handleMouseMove}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onScroll={handleScroll}
+          tabIndex={0}
+        >
+          {cards.map((card) => (
+            <Card 
+              key={card.id} 
+              {...card} 
+              onClick={() => handleCardClick(card)}
+            />
+          ))}
+        </div>
+        
+        {/* Botón derecho */}
+        <button 
+          className={`${styles['carrusel-nav-btn']} ${styles['carrusel-nav-next']} ${
+            !canScrollRight ? styles['carrusel-nav-disabled'] : ''
+          }`}
+          onClick={() => scroll("right")}
+          aria-label="Card siguiente"
+          disabled={!canScrollRight}
+        >
+          ›
+        </button>
       </div>
-      
-      <button 
-        className={`${styles['carrusel-nav-btn']} ${styles['carrusel-nav-next']}`}
-        onClick={() => scroll("right")}
-        aria-label="Card siguiente"
-      >
-        ›
-      </button>
-    </div>
+
+      {/* Modal para mostrar detalles de la card */}
+      <CardModal 
+        card={selectedCard} 
+        onClose={handleCloseModal} 
+      />
+    </>
   );
 };
