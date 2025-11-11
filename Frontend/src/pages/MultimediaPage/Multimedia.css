@@ -1,0 +1,249 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 📚 GUÍA DE ESTILOS - COMPONENTES MULTIMEDIA
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 
+ * Este archivo contiene todos los estilos para los componentes multimedia
+ * del Centro de Educación Ambiental San Emigdio.
+ * 
+ * SECCIONES PRINCIPALES:
+ * 1. Videos Destacados (.featured-video)
+ * 2. Grid de Videos (.more-videos-grid y .video-card)
+ * 3. Tarjetas de Video (.video-card)
+ * 4. Grid de Fotos (.fotos-container y .photo-card)
+ * 5. Tarjetas de Fotos (.photo-card)
+ * 6. Contenedor de Audios (.audios-container)
+ * 7. Tarjetas de Audio (.audio-card)
+ 
+ * INSTRUCCIONES DE USO:
+ * - Para agregar más videos: Usa la clase .more-videos-grid
+ * - Para agregar más fotos: Usa la clase .fotos-container
+ * - Para agregar audios: Usa la clase .audios-container
+ * - Todos los contenedores son responsive y se adaptan a móvil
+ * 
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
+
+
+/* =========================================
+   CONTENEDOR DEL VIDEO DESTACADO
+   ========================================= */
+
+/* Contenedor principal del video destacado */
+.featured-video-container {
+  width: 100%;                /* ocupa todo el ancho disponible */
+  max-width: 1200px;          /* limita el ancho máximo para pantallas grandes */
+  margin: 0 auto;             /* centra el contenedor horizontalmente */
+  padding: 0 10px;            /* evita que el contenido toque los bordes */
+}
+
+/* Estilo del iframe de YouTube del video destacado */
+.featured-video {
+  width: 100%;                /* ocupa todo el ancho del contenedor */
+  aspect-ratio: 16 / 9;       /* mantiene proporción widescreen */
+  border: none;               /* elimina borde del iframe */
+  border-radius: 22px;        /* esquinas redondeadas para estética */
+  display: block;             /* asegura que se comporte como bloque */
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22); /* sombra suave para profundidad */
+}
+
+/* =========================================
+   GRID DE MÁS VIDEOS
+   ========================================= */
+
+/* Contenedor para los videos adicionales en grid */
+.more-videos-grid {
+  width: 100%;                       /* ocupa todo el ancho disponible */
+  max-width: 1400px;                 /* ancho máximo del grid */
+  margin: 30px auto;                  /* centrado y separación vertical */
+  padding: 0 16px;                    /* separación horizontal */
+  display: grid;                      /* activa grid layout */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columnas responsivas */
+  gap: 28px;                          /* espacio entre tarjetas */
+  align-items: start;                 /* alinea tarjetas al inicio verticalmente */
+  justify-items: center;              /* centra cada tarjeta horizontalmente */
+}
+
+/* =========================================
+   TARJETA DE VIDEO
+   ========================================= */
+
+/* Tarjeta individual de video */
+.video-card {
+  background: #ffffff;                 /* fondo blanco */
+  border-radius: 18px;                 /* esquinas redondeadas */
+  padding: 14px;                       /* separación interna */
+  width: 100%;                         /* ocupa todo el ancho posible del grid */
+  max-width: 420px;                     /* ancho máximo de cada tarjeta */
+  display: flex;                        /* flex vertical */
+  flex-direction: column;               /* columnas verticales */
+  gap: 10px;                            /* espacio entre elementos internos */
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); /* sombra suave */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* animación hover */
+}
+
+/* Hover de la tarjeta de video para efecto de elevación */
+.video-card:hover {
+  transform: translateY(-4px);          /* sube ligeramente */
+  box-shadow: 0 6px 22px rgba(0,0,0,0.20); /* sombra más intensa */
+}
+
+/* Contenedor para mantener las esquinas redondeadas del iframe */
+.video-frame-container {
+  width: 100%;                /* ocupa todo el ancho */
+  aspect-ratio: 16 / 9;       /* mantiene proporción */
+  border-radius: 12px;        /* esquinas redondeadas */
+  overflow: hidden;           /* recorta contenido que sobresalga */
+}
+
+/* iframe del video dentro de la tarjeta */
+.video-iframe {
+  width: 100%;                /* ocupa todo el contenedor */
+  height: 100%;               /* altura completa del contenedor */
+  border: none;               /* sin borde */
+  display: block;             /* bloque para layout correcto */
+}
+
+/* Estilo del título de la tarjeta */
+.video-title {
+  font-size: 1rem;            /* tamaño de fuente estándar */
+  font-weight: 600;           /* seminegrita */
+  color: #1a1a1a;             /* color principal del texto */
+  margin: 0;                  /* sin margen adicional */
+  text-align: center;         /* centrado */
+}
+
+/* Estilo de la descripción de la tarjeta */
+.video-description {
+  font-size: 0.9rem;          /* ligeramente más pequeño que el título */
+  color: #555;                /* gris para subtítulo */
+  margin: 0;                  /* sin margen */
+  text-align: center;         /* centrado */
+  line-height: 1.3;           /* altura de línea para legibilidad */
+}
+
+/* =========================================
+   RESPONSIVE PARA VIDEOS
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .more-videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columnas en tablet */
+    max-width: 900px;                                  /* ancho máximo reducido */
+  }
+}
+
+@media (max-width: 640px) {
+  .more-videos-grid {
+    grid-template-columns: 1fr; /* 1 columna en móviles */
+    padding: 0 12px;            /* padding reducido */
+  }
+
+  .video-card {
+    max-width: 100%;            /* tarjeta ocupa todo el ancho disponible */
+  }
+
+  .video-frame-container {
+    border-radius: 10px;        /* esquinas más pequeñas en móvil */
+  }
+}
+
+/* =========================================
+   GRID DE FOTOS
+   ========================================= */
+
+/* Contenedor para las fotos en grid */
+.fotos-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columnas */
+  gap: 28px;
+  align-items: start;
+  justify-items: center;
+}
+
+/* Tarjeta individual de foto */
+.photo-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover en tarjeta de foto */
+.photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.20);
+}
+
+/* Imagen dentro de la tarjeta */
+.photo-img {
+  width: 100%;             /* ocupa todo el ancho de la tarjeta */
+  aspect-ratio: 16 / 9;    /* proporción de 16:9 */
+  border-radius: 12px;     /* esquinas redondeadas */
+  object-fit: cover;       /* recorta la imagen para llenar el contenedor */
+}
+
+/* =========================================
+   RESPONSIVE PARA FOTOS
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .fotos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columnas en tablet */
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fotos-container {
+    grid-template-columns: 1fr; /* 1 columna en móvil */
+    padding: 0 12px;
+  }
+
+  .photo-card {
+    max-width: 100%;            /* tarjeta ocupa todo el ancho */
+  }
+
+  .photo-img {
+    border-radius: 10px;        /* esquinas ligeramente menores */
+  }
+}
+
+
+/* =========================================
+   CONTENEDOR/TARJETA DE AUDIOS
+   ========================================= */
+.audios-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columnas */
+  gap: 28px;
+  align-items: start;
+  justify-items: center;
+}
+
+.audio-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
