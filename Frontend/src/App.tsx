@@ -3,7 +3,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/auth/Login';
 import UserTypeSelect from './pages/auth/UserTypeSelect';
-import RegisterVisitante from './pages/auth/RegisterVisitante';
+import RegisterVisitante from './pages/auth/register/RegisterVisitante';
 import ForgotPassword from './pages/auth/ForgotPassword';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/profile/Profile';

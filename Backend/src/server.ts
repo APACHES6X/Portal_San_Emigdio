@@ -30,6 +30,7 @@ import userRoutes from './routes/userRoutes';
 import educationRoutes from './routes/educationRoutes';
 import newsRoutes from './routes/newsRoutes';
 import multimediaRoutes from './routes/multimediaRoutes';
+import referenceDataRoutes from './routes/referenceDataRoutes';
 import { errorHandler } from './middleware/errorHandler';
 
 app.use('/api/auth', authRoutes);
@@ -37,6 +38,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/education', educationRoutes);
 app.use('/api/news', newsRoutes);
 app.use('/api/multimedia', multimediaRoutes);
+app.use('/api/reference', referenceDataRoutes);
 
 // Error handling
 app.use(errorHandler);

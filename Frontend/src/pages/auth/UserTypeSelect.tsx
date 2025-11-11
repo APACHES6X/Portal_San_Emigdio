@@ -218,7 +218,7 @@ const UserTypeSelect: React.FC = React.memo(() => {
         {/* Back Button / Botón de Retroceso */}
         <button
           onClick={handleBack}
-          className="userTypeBackButton"
+          className="userTypeBackButton backButton"
           type="button"
           aria-label="Volver a la página de inicio de sesión"
         >

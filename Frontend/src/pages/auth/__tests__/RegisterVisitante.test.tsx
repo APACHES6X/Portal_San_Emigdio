@@ -22,7 +22,9 @@ import { render, screen, fireEvent, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import RegisterVisitante from '../RegisterVisitante';
+import RegisterVisitante from '../register/RegisterVisitante';
+import ReferenceDataContext from '../../../contexts/ReferenceDataContext';
+import AuthContext from '../../../contexts/AuthContext';
 
 // ============================================
 // MOCKS
@@ -53,13 +55,45 @@ afterEach(() => {
 // ============================================
 
 /**
- * Helper para renderizar el componente con contexto de router
+ * Mocks compartidos de contexto para las pruebas de RegisterVisitante
+ */
+const mockRef = {
+  isLoading: false,
+  paises: [{ nombre: 'Colombia', id: 1, codigo_iso: 'COL' }],
+  departamentos: [],
+  tiposDocumento: [],
+  generos: [],
+  tiposSangre: [],
+  eps: [],
+  ciudadesPorDepartamento: {},
+  addEPS: vi.fn()
+};
+
+const mockAuth = {
+  user: null,
+  isAuthenticated: false,
+  isLoading: false,
+  error: null,
+  login: vi.fn(),
+  register: vi.fn(),
+  forgotPassword: vi.fn(),
+  resetPassword: vi.fn(),
+  logout: vi.fn(),
+  clearError: vi.fn()
+};
+
+/**
+ * Helper para renderizar el componente con router y providers mockeados
  */
 const renderRegisterVisitante = (props = {}) => {
   return render(
-    <BrowserRouter>
-      <RegisterVisitante {...props} />
-    </BrowserRouter>
+    <AuthContext.Provider value={mockAuth as any}>
+      <ReferenceDataContext.Provider value={mockRef as any}>
+        <BrowserRouter>
+          <RegisterVisitante {...props} />
+        </BrowserRouter>
+      </ReferenceDataContext.Provider>
+    </AuthContext.Provider>
   );
 };
 

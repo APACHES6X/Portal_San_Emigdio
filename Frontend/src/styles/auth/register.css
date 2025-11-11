@@ -61,7 +61,7 @@
   --register-font-size-sm: 0.875rem;
   --register-font-size-base: 1rem;
   --register-font-size-lg: 1.125rem;
-  --register-font-size-xl: 1.25rem;
+  --register-font-size-xl: 1.25rem; 
   --register-font-size-2xl: 1.5rem;
   
   --register-font-weight-normal: 400;
@@ -73,7 +73,7 @@
   --register-line-height-tight: 1.25;
   --register-line-height-base: 1.5;
   --register-line-height-relaxed: 1.75;
-  
+
   --register-letter-spacing-tight: -0.5px;
   --register-letter-spacing-base: -0.3px;
   --register-letter-spacing-wide: 0.01em;
@@ -253,7 +253,8 @@ body:has(.registerContainer) {
 }
 
 /* ============================================
- * PROGRESS SYSTEM
+ * PROGRESS INDICATOR
+ * Sistema de indicación de progreso
  * ============================================ */
 
 .registerProgressContainer {
@@ -264,10 +265,11 @@ body:has(.registerContainer) {
 }
 
 /* ============================================
- * PROGRESS STEPS
+ * PROGRESS BAR & STEPS
+ * Barra de progreso y pasos
  * ============================================ */
 
-.registerSteps {
+.registerProgressSteps {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -282,7 +284,7 @@ body:has(.registerContainer) {
   list-style: none;
 }
 
-.registerSteps::before {
+.registerProgressSteps::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -295,7 +297,7 @@ body:has(.registerContainer) {
   z-index: 0;
 }
 
-.registerSteps::after {
+.registerProgressSteps::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -308,32 +310,35 @@ body:has(.registerContainer) {
   transition: width var(--register-transition-slow) var(--register-ease-out);
 }
 
-.registerSteps[data-current-step="1"]::after { 
+.registerProgressSteps[data-current-step="1"]::after { 
   width: 0;
 }
 
-.registerSteps[data-current-step="2"]::after { 
+.registerProgressSteps[data-current-step="2"]::after { 
   width: calc((100% - var(--register-step-size)) * 0.333);
 }
 
-.registerSteps[data-current-step="3"]::after { 
+.registerProgressSteps[data-current-step="3"]::after { 
   width: calc((100% - var(--register-step-size)) * 0.666);
 }
 
-.registerSteps[data-current-step="4"]::after { 
+.registerProgressSteps[data-current-step="4"]::after { 
   width: calc(100% - var(--register-step-size));
 }
 
 /* ============================================
  * STEP CIRCLE
+ * Círculo de paso
  * ============================================ */
 
-.registerStep {
+.registerProgressStep {
   width: var(--register-step-size);
   height: var(--register-step-size);
   border-radius: var(--register-radius-full);
   background: var(--register-bg-white);
-  border: var(--register-border-thick) solid var(--register-border-secondary);
+  border-width: var(--register-border-thick);
+  border-style: solid;
+  border-color: var(--register-border-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -346,15 +351,16 @@ body:has(.registerContainer) {
   transition: all var(--register-transition-base) var(--register-ease-out);
 }
 
-.registerStep:not(.completed)::before {
+.registerProgressStep:not(.completed)::before {
   content: attr(data-step);
 }
 
 /* ============================================
  * ACTIVE STEP STATE 
+ * Estado de paso activo
  * ============================================ */
 
-.registerStep.active {
+.registerProgressStep.active {
   background: var(--register-primary);
   border-color: transparent;
   color: var(--register-bg-white);
@@ -363,9 +369,10 @@ body:has(.registerContainer) {
 
 /* ============================================
  * COMPLETED STEP STATE
+  * Estado de paso completado
  * ============================================ */
 
-.registerStep.completed {
+.registerProgressStep.completed {
   background-color: var(--register-success) !important;
   border: none !important;
   color: transparent !important;
@@ -375,7 +382,7 @@ body:has(.registerContainer) {
  * CHECKMARK ICON
  * ============================================ */
 
-.registerStep.completed svg {
+.registerProgressStep.completed svg {
   width: 18px;
   height: 18px;
   color: var(--register-bg-white);

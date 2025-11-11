@@ -139,18 +139,16 @@
  * ⚠️ NOTA: El fondo glass está definido en index.css (global)
  * ============================================ */
 .loginContainer {
-  height: 100vh;                               /* Full viewport height / Altura completa del viewport */
-  min-height: 100vh;                           /* Minimum viewport height / Altura mínima del viewport */
-  overflow: hidden;                            /* Hide overflow content / Ocultar contenido desbordado */
-  display: flex;                               /* Flexbox layout / Diseño flexbox */
-  align-items: center;                         /* Vertical centering / Centrado vertical */
-  justify-content: center;                     /* Horizontal centering / Centrado horizontal */
-  padding: var(--login-spacing-xl);            /* Container padding / Relleno del contenedor */
-  position: fixed;                             /* Fixed positioning / Posicionamiento fijo */
-  top: 0;                                      /* Align to top / Alinear arriba */
-  left: 0;                                     /* Align to left / Alinear a la izquierda */
-  right: 0;                                    /* Align to right / Alinear a la derecha */
-  bottom: 0;                                   /* Align to bottom / Alinear abajo */
+  padding-top: calc((100svh - var(--login-card-vh)) / 2 + env(safe-area-inset-top, 0));
+  padding-bottom: calc((100svh - var(--login-card-vh)) / 2 + env(safe-area-inset-bottom, 0));
+  min-height: 100svh;                           /* Prefer svh when supported (Mobile safe viewport) */
+  min-height: 100dvh;                           /* Fallback to dvh for other engines */
+  min-height: 100vh;                            /* Final fallback for older browsers */
+  overflow: hidden;                             /* Keep overall overflow hidden, inner card will scroll */
+  display: flex;                                /* Flexbox layout / Diseño flexbox */
+  align-items: center;                          /* Vertical centering / Centrado vertical */
+  justify-content: center;                      /* Horizontal centering / Centrado horizontal */
+  position: relative;                            /* Relative positioning to avoid viewport fixed issues */
 }
 
 /* ============================================
@@ -184,9 +182,9 @@
  * Contenedor de tarjeta con efecto glassmorphism
  * ============================================ */
 .loginWrapper {
-  width: 100%;                                 /* Full width / Ancho completo */
-  max-width: 480px;                            /* Maximum width constraint / Restricción de ancho máximo */
-  overflow: hidden;                            /* Hide overflow / Ocultar desbordamiento */
+  /* Responsive wrapper width: ensures a sensible minimum and caps at design max */
+  width: clamp(280px, 90vw, 480px);            /* Min 280px, up to 90% viewport, max 480px */
+  overflow: visible;                            /* Hide overflow / Ocultar desbordamiento */
   margin: 0 auto;                              /* Center horizontally / Centrar horizontalmente */
   position: relative;                          /* Relative positioning / Posicionamiento relativo */
   z-index: var(--login-z-content);             /* Content stacking order / Orden de apilamiento de contenido */
@@ -194,11 +192,13 @@
 
 /* Card with glassmorphism effect / Tarjeta con efecto glassmorphism */
 .loginCard {
+  max-height: calc(var(--login-card-vh) - 0px);
+  width: 100%; /* Ensure card fills the responsive wrapper */
   background: var(--login-bg-card);            /* Gradient background / Fondo degradado */
   border-radius: var(--login-radius-3xl);      /* Large rounded corners / Esquinas muy redondeadas */
   padding: 35px 40px;                          /* Card padding / Relleno de tarjeta */
-  height: 97vh;
-  min-height: 97vh;                           /* Maximum height / Altura máxima */
+  height: auto;                                /* Let content determine height */
+  box-sizing: border-box;                      /* Include padding in height calculations */
   transform: translateZ(0);                    /* Hardware acceleration / Aceleración de hardware */
   backface-visibility: hidden;                 /* Hide backface / Ocultar cara posterior */
   perspective: 1000px;                         /* 3D perspective / Perspectiva 3D */
@@ -255,10 +255,10 @@
  * Estilo del logo de la aplicación
  * ============================================ */
 .loginLogo {
-  width: 130px;                                /* Logo width / Ancho del logo */
-  height: 130px;                               /* Logo height / Altura del logo */
+  width: 120px;                                /* Logo width / Ancho del logo */
+  height: 120px;                               /* Logo height / Altura del logo */
   object-fit: contain;                         /* Maintain aspect ratio / Mantener relación de aspecto */
-  margin: 0 auto;                              /* Center horizontally / Centrar horizontalmente */
+  margin: -6px auto 0;                        /* top, horizontal center, bottom: allow upward shift */
   filter: var(--login-shadow-sm);              /* Drop shadow effect / Efecto de sombra */
   transition: transform var(--login-transition-normal); /* Smooth transform / Transformación suave */
 }
@@ -627,73 +627,6 @@
   }
 }
 
-/* ============================================
- * FOOTER LINKS / ENLACES DE PIE DE PÁGINA
- * All links aligned to the right side
- * Todos los enlaces alineados a la derecha
- * ============================================ */
-.loginFooterLinks {
-  position: fixed;                             /* Fixed positioning / Posicionamiento fijo */
-  bottom: var(--login-spacing-md);             /* Distance from bottom / Distancia desde abajo */
-  right: var(--login-spacing-xl);              /* Align to right / Alinear a la derecha */
-  display: flex;                               /* Flexbox layout / Diseño flexbox */
-  align-items: center;                         /* Center vertically / Centrar verticalmente */
-  z-index: var(--login-z-header);              /* Header stacking order / Orden de apilamiento del encabezado */
-  opacity: 0;                                  /* Start hidden / Comenzar oculto */
-  transform: translateY(20px);                 /* Start position below / Posición inicial abajo */
-  animation: loginFooterFadeIn 0.6s ease-out 0.4s forwards; /* Entrance animation with delay / Animación de entrada con retraso */
-}
-
-/* Footer links container / Contenedor de enlaces del footer */
-.loginFooterLinksContainer {
-  display: flex;                               /* Flexbox layout / Diseño flexbox */
-  align-items: center;                         /* Center vertically / Centrar verticalmente */
-  gap: var(--login-spacing-md);                /* Gap between items / Espacio entre elementos */
-}
-
-/* Footer fade-in animation / Animación de aparición del pie de página */
-@keyframes loginFooterFadeIn {
-  from {
-    opacity: 0;                                /* Start transparent / Comenzar transparente */
-    transform: translateY(20px);               /* Start position below / Posición inicial abajo */
-  }
-  to {
-    opacity: 1;                                /* End opaque / Terminar opaco */
-    transform: translateY(0);                  /* End position / Posición final */
-  }
-}
-
-/* Footer link / Enlace de pie de página */
-.loginFooterLinks a {
-  color: rgba(255, 255, 255, 0.85);            /* High contrast white text / Texto blanco de alto contraste */
-  font-family: var(--login-font-family);       /* Font family / Familia de fuentes */
-  font-size: var(--login-font-size-xs);        /* Extra small font size / Tamaño de fuente extra pequeño */
-  font-weight: var(--login-font-weight-medium); /* Medium weight / Peso medio */
-  text-decoration: none;                       /* No underline / Sin subrayado */
-  padding: var(--login-spacing-xs) var(--login-spacing-sm); /* Link padding / Relleno del enlace */
-  border-radius: var(--login-radius-sm);       /* Rounded corners / Esquinas redondeadas */
-  transition: all var(--login-transition-normal); /* Smooth transitions / Transiciones suaves */
-  backdrop-filter: blur(8px);                  /* Enhanced blur effect / Efecto de desenfoque mejorado */
-  -webkit-backdrop-filter: blur(8px);          /* Enhanced blur effect for Safari / Efecto de desenfoque mejorado para Safari */
-  background: rgba(255, 255, 255, 0.08);       /* Subtle white background / Fondo blanco sutil */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);   /* Text shadow for readability / Sombra de texto para legibilidad */
-}
-
-/* Footer link hover state / Estado hover del enlace de pie de página */
-.loginFooterLinks a:hover {
-  color: rgba(255, 255, 255, 1);               /* Full white on hover / Blanco completo en hover */
-  background: rgba(255, 255, 255, 0.15);       /* Lighter background / Fondo más claro */
-  transform: translateY(-2px);                 /* Lift effect / Efecto de elevación */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);   /* Shadow on hover / Sombra en hover */
-}
-
-/* Footer separator / Separador de pie de página */
-.loginFooterLinks span {
-  color: rgba(255, 255, 255, 0.6);             /* White separator / Separador blanco */
-  font-size: var(--login-font-size-xs);        /* Extra small font size / Tamaño de fuente extra pequeño */
-  opacity: 0.8;                                /* Slightly transparent / Ligeramente transparente */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);   /* Text shadow for readability / Sombra de texto para legibilidad */
-}
 
 /* ============================================
  * SCREEN READER ONLY / SOLO PARA LECTORES DE PANTALLA
@@ -717,7 +650,7 @@
  * Styles for tablet devices (768px and below)
  * Estilos para dispositivos tableta (768px y menos)
  * ============================================ */
-@media (max-width: 768px) {
+@media (max-width: 768px) and (min-width: 576px) and (orientation: portrait) {
   /* Container adjustments / Ajustes del contenedor */
   .loginContainer {
     padding: var(--login-spacing-lg);          /* Reduced padding / Relleno reducido */
@@ -753,15 +686,20 @@
   .loginFooterLinksContainer {
     gap: var(--login-spacing-sm);              /* Reduced gap / Espacio reducido */
   }
+
+  .loginSubmitButton {
+    max-width: 260px;                          /* Slightly larger max width / Ancho máximo ligeramente mayor */
+  }
 }
 
 /* ============================================
  * RESPONSIVE DESIGN - MOBILE / DISEÑO RESPONSIVE - MÓVIL
- * Styles for mobile devices (640px and below)
- * Estilos para dispositivos móviles (640px y menos)
+ * Estilos para dispositivos móviles (375px a 640px)
  * ============================================ */
-@media (max-width: 640px) {
+@media (max-width: 640px) and (min-width: 375px) and (orientation: portrait) {
   /* Container adjustments / Ajustes del contenedor */
+  /*Iphone 12 Pro*/
+
   .loginContainer {
     padding: var(--login-spacing-md);          /* Reduced padding / Relleno reducido */
   }
@@ -802,30 +740,45 @@
 
   /* Submit button adjustments / Ajustes de botón de envío */
   .loginSubmitButton {
-    max-width: 100%;                           /* Full width / Ancho completo */
+    max-width: 90%;                           /* Full width / Ancho completo */
     font-size: var(--login-font-size-base);    /* Base font size / Tamaño de fuente base */
-  }
-
-  /* Links adjustments / Ajustes de enlaces */
-  .loginLinks {
-    flex-direction: column;                    /* Vertical layout / Diseño vertical */
-    gap: var(--login-spacing-xs);              /* Reduced gap / Espacio reducido */
+    top: -15px;   /* Bottom margin / Margen inferior */
   }
 
   /* Footer links mobile adjustments / Ajustes móviles de enlaces de pie de página */
-  .loginFooterLinks {
-    bottom: var(--login-spacing-xs);           /* Very close to bottom / Muy cerca del fondo */
-    padding: 0 var(--login-spacing-sm);        /* Minimal horizontal padding / Relleno horizontal mínimo */
-    font-size: 11px;                           /* Smaller font / Fuente más pequeña */
+  .loginLinks {
+    margin-top: 10px;                            /* Reduced top margin / Margen superior reducido */
+    text-align: center;                          /* Center text / Centrar texto */
+    display: flex;                               /* Flexbox layout / Diseño flexbox */
+    align-items: center;                         /* Center vertically / Centrar verticalmente */
+    justify-content: center;                     /* Center horizontally / Centrar horizontalmente */
+    gap: var(--login-spacing-sm);                /* Gap between items / Espacio entre elementos */
+    flex-wrap: wrap;                           /* Smaller font / Fuente más pequeña */
   }
 
-  .loginFooterLinks a {
-    padding: 4px 6px;                          /* Smaller padding / Relleno más pequeño */
-    font-size: 11px;                           /* Smaller font / Fuente más pequeña */
+  .loginLinks a {
+    color: var(--login-text-link);               /* Link color / Color de enlace */
+    font-family: var(--login-font-family);       /* Font family / Familia de fuentes */
+    font-size: var(--login-font-size-base);      /* Base font size / Tamaño de fuente base */
+    font-weight: var(--login-font-weight-medium); /* Medium weight / Peso medio */
+    text-decoration: none;                       /* No underline / Sin subrayado */
+    letter-spacing: 0.25px;                      /* Letter spacing / Espaciado de letras */
+    padding: 4px var(--login-spacing-sm);        /* Link padding / Relleno del enlace */
+    border-radius: var(--login-radius-md);       /* Rounded corners / Esquinas redondeadas */
+    transition: all var(--login-transition-normal); /* Smooth transitions / Transiciones suaves */                      /* Smaller font / Fuente más pequeña */
   }
 
-  .loginFooterLinksContainer {
-    gap: var(--login-spacing-xs);              /* Minimal gap / Espacio mínimo */
+  .loginLinks a:hover {
+    background-color:rgba(240, 16, 16, 0.15);   /* Light background / Fondo claro */
+    color: var(--login-text-link-hover);         /* Hover color / Color hover */
+    text-decoration: none;                      /* No underline / Sin subrayado */
+  }
+
+  /* Link separator text / Texto separador de enlaces */
+  .loginLinks span {
+    font-family: var(--login-font-family);       /* Font family / Familia de fuentes */
+    font-size: var(--login-font-size-base);      /* Base font size / Tamaño de fuente base */
+    color: var(--login-text-title);              /* Title text color / Color de texto de título */
   }
 }
 
@@ -834,7 +787,7 @@
  * Styles for small mobile devices (375px and below)
  * Estilos para dispositivos móviles pequeños (375px y menos)
  * ============================================ */
-@media (max-width: 375px) {
+@media (max-width: 375px) and (min-width: 320px) and (orientation: portrait) {
   /* Container adjustments / Ajustes del contenedor */
   .loginContainer {
     padding: 0.75rem;                          /* Minimal padding / Relleno mínimo */
@@ -889,8 +842,8 @@
 
   /* Submit button adjustments / Ajustes de botón de envío */
   .loginSubmitButton {
-    margin-top: var(--login-spacing-xl);       /* Top margin / Margen superior */
     height: 44px;                              /* Smaller height / Altura más pequeña */
+    top: -50px;
   }
 }
 
@@ -911,6 +864,7 @@
     scroll-behavior: auto !important;          /* Auto scroll / Desplazamiento automático */
   }
 }
+
 
 /* ============================================
  * HIGH CONTRAST MODE / MODO DE ALTO CONTRASTE
@@ -960,7 +914,7 @@
  * Optimizations for retina/high DPI screens
  * Optimizaciones para pantallas retina/alta DPI
  * ============================================ */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi), (min-resolution: 2dppx) {
   /* === FULL PAGE OPTIMIZATION / OPTIMIZACIÓN DE PÁGINA COMPLETA === */
   
   /* Background image optimization / Optimización de imagen de fondo */
@@ -1091,7 +1045,7 @@ a:hover [class*=" heroicon-"] {
  * Additional optimizations for 4K and 8K displays
  * Optimizaciones adicionales para pantallas 4K y 8K
  * ============================================ */
-@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 288dpi) {
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 288dpi), (min-width: 3840px) and (min-height: 2160px) {
   /* Enhanced sharpness for 4K+ displays / Nitidez mejorada para pantallas 4K+ */
   
   /* Background ultra-quality / Ultra-calidad de fondo */
@@ -1141,8 +1095,9 @@ a:hover [class*=" heroicon-"] {
  * Support for very old phones and smartwatches
  * Soporte para teléfonos muy antiguos y smartwatches
  * ============================================ */
-@media (max-width: 320px) {
+@media (min-height: 360px) and (max-height: 700px) and (orientation: portrait) {
   /* Minimal layout for ultra-small screens / Diseño mínimo para pantallas ultra-pequeñas */
+  /* Iphone SE*/
   
   .loginContainer {
     padding: 0.5rem;                           /* Minimal padding / Padding mínimo */
@@ -1155,8 +1110,8 @@ a:hover [class*=" heroicon-"] {
   }
   
   .loginLogo {
-    width: 60px;                               /* Smallest logo / Logo más pequeño */
-    height: 60px;                              /* Smallest logo / Logo más pequeño */
+    width: 80px;                               /* Smallest logo / Logo más pequeño */
+    height: 80px;                              /* Smallest logo / Logo más pequeño */
   }
   
   .loginLogoContainer {
@@ -1169,7 +1124,7 @@ a:hover [class*=" heroicon-"] {
   }
   
   .loginSubtitle {
-    font-size: 12px;                           /* Ultra-small subtitle / Subtítulo ultra-pequeño */
+    font-size: 13px;                           /* Ultra-small subtitle / Subtítulo ultra-pequeño */
     margin-bottom: 6px;                        /* Minimal margin / Margen mínimo */
   }
   
@@ -1189,13 +1144,14 @@ a:hover [class*=" heroicon-"] {
   }
   
   .loginInputLabel {
-    font-size: 11px;                           /* Smaller label / Etiqueta más pequeña */
+    font-size: 14px;                           /* Smaller label / Etiqueta más pequeña */
   }
   
   .loginSubmitButton {
     height: 40px;                              /* Compact button / Botón compacto */
-    font-size: 13px;                           /* Smaller font / Fuente más pequeña */
-    margin-top: var(--login-spacing-md);       /* Reduced margin / Margen reducido */
+    max-width: 240px;                          /* Slightly larger max width / Ancho más ligeramente mayor */
+    font-size: 14px;                           /* Smaller font / Fuente más pequeña */
+    top: -20px;                                /* Minimal margin / Margen mínimo */
   }
   
   .loginLinks {
@@ -1213,7 +1169,7 @@ a:hover [class*=" heroicon-"] {
  * Support for 21:9, 32:9 and ultra-wide displays
  * Soporte para pantallas 21:9, 32:9 y ultra-anchas
  * ============================================ */
-@media (min-width: 2560px) {
+@media (min-width: 2560px) and (min-height: 900px) and (orientation: landscape) {
   /* Optimize for ultra-wide displays / Optimizar para pantallas ultra-anchas */
   
   .loginContainer {
@@ -1277,7 +1233,7 @@ a:hover [class*=" heroicon-"] {
  * Optimizations for landscape mode on mobile devices
  * Optimizaciones para modo horizontal en dispositivos móviles
  * ============================================ */
-@media (max-width: 768px) and (orientation: landscape) {
+@media (min-width: 481px) and (max-width: 768px) and (orientation: landscape) {
   /* Optimize for landscape mobile / Optimizar para móvil horizontal */
   
   .loginContainer {
@@ -1324,6 +1280,12 @@ a:hover [class*=" heroicon-"] {
     right: auto;                               /* Remove fixed position / Quitar posición fija */
     margin-top: var(--login-spacing-md);       /* Add top margin / Agregar margen superior */
     justify-content: center;                   /* Center links / Centrar enlaces */
+  }
+
+  .loginSubmitButton {
+    height: 40px;                              /* Compact button / Botón compacto */
+    font-size: 13px;                           /* Smaller font / Fuente más pequeña */
+    top: -50px;                                /* Minimal margin / Margen mínimo */
   }
 }
 
@@ -1392,7 +1354,7 @@ a:hover [class*=" heroicon-"] {
   
   .loginCard {
     background: rgba(255, 255, 255, 0.98);     /* Solid background fallback / Fondo sólido de respaldo */
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15); /* Enhanced shadow / Sombra mejorada */
+    box-shadow: 0 8px 32px rgb(0, 0, 0); /* Enhanced shadow / Sombra mejorada */
   }
 }
 
@@ -1457,16 +1419,6 @@ a:hover [class*=" heroicon-"] {
   }
 }
 
-/* ============================================
- * FOCUS MANAGEMENT / GESTIÓN DE FOCO
- * Enhanced focus states for accessibility
- * Estados de foco mejorados para accesibilidad
- * ============================================ */
-
-/* Focus within for containers / Foco dentro para contenedores */
-.loginCard:focus-within {
-  box-shadow: 0 0 0 3px rgba(65, 93, 252, 0.1);
-}
 
 /* ============================================
  * PRINT STYLES / ESTILOS DE IMPRESIÓN
@@ -1587,3 +1539,4 @@ a:hover [class*=" heroicon-"] {
 /* ============================================
  * END OF FILE / FIN DEL ARCHIVO
  * ============================================ */
+

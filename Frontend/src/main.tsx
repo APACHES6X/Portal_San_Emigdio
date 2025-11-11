@@ -4,9 +4,12 @@ import App from './App';
 import './index.css';
 // Import global app styles (background, helpers)
 import './assets/styles/global.css';
+import { ReferenceDataProvider } from './contexts/ReferenceDataContext';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <ReferenceDataProvider>
+      <App />
+    </ReferenceDataProvider>
   </React.StrictMode>,
 );

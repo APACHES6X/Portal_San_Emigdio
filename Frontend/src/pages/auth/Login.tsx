@@ -292,10 +292,7 @@ const Login: React.FC<LoginProps> = ({ onSuccess, redirectPath = '/dashboard' })
 
   return (
     <div className="loginContainer" data-testid="login-container">
-      {/* Skip link para accesibilidad */}
-      <a href="#login-form" className="loginSkipLink">
-        Ir al formulario de inicio de sesión
-      </a>
+      {/* Skip link removed per design — access via keyboard can use headings/ARIA */}
 
       <div className="loginWrapper">
         <div className="loginCard" role="main" aria-labelledby="login-title">

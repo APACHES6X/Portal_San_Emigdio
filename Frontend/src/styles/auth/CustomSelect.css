@@ -1,0 +1,672 @@
+/**
+ * ============================================
+ * CUSTOM SELECT STYLES - Radix UI
+ * Portal CEA San Emigdio
+ * Estilos para select dropdown personalizado
+ * Custom select dropdown styles
+ * ============================================
+ */
+
+/* ============================================
+ * SELECT CONTAINER / CONTENEDOR DEL SELECT
+ * ============================================ */
+
+.customSelectGroup {
+  position: relative;
+  margin-bottom: 1.5rem; /* Default spacing same as .registerInputGroup */
+  min-height: 80px;
+}
+
+/* Match responsive behavior of .registerInputGroup: when inside the form's
+   two-column grid (.registerInputRow) the bottom margin is removed so fields
+   align nicely in rows. Apply only at the same breakpoint used in registerForm.css. */
+@media (min-width: 480px) {
+  .registerInputRow .customSelectGroup {
+    margin-bottom: 0;
+  }
+}
+
+/* ============================================
+ * SELECT TRIGGER (CAMPO) / TRIGGER DEL SELECT
+ * Matches registerInputField styling
+ * Coincide con el estilo de registerInputField
+ * ============================================ */
+
+.customSelectTrigger {
+  all: unset; /* Reset all styles / Resetear todos los estilos */
+  box-sizing: border-box;
+  width: 100%;
+  height: 54px;
+  padding: 13px 40px 13px 15px; /* Optimized space for icon / Espacio optimizado para ícono */
+  font-size: 16px;
+  color: transparent; 
+  background-color: #ffffff;
+  border: 1.5px solid #dadce0;
+  border-radius: 16px;
+  outline: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Show text when has value / Mostrar texto cuando tiene valor */
+.customSelectTrigger[data-has-value] {
+  color: #202124;
+}
+
+/* Focus state / Estado de foco */
+.customSelectTrigger:focus,
+.customSelectTrigger[data-state="open"] {
+  border-color: var(--register-border-focus);
+  background-color: var(--register-bg-white);
+  box-shadow: 0 0 0 1px var(--register-border-focus);
+}
+
+/* Error state / Estado de error */
+.customSelectTrigger.error {
+  border-color: var(--register-border-error);
+  box-shadow: 0 0 0 1px var(--register-border-error);
+  background-color: var(--register-error-bg);
+}
+
+.customSelectTrigger.error:focus {
+  box-shadow: 0 0 0 1px var(--register-border-error);
+}
+
+/* Disabled state / Estado deshabilitado */
+.customSelectTrigger:disabled {
+  background-color: var(--register-bg-disabled);
+  color: #9e9e9e;
+  cursor: not-allowed;
+  /* Mantener bordes visibles: no reducir opacidad completa */
+  opacity: 1;
+  /* Usar un color de borde específico para estado disabled */
+  border-color: var(--register-border-disabled, #d0d5db);
+  /* Dejar que el contenedor padre capture el hover/tooltip cuando esté deshabilitado */
+  pointer-events: none;
+}
+
+
+/* ============================================
+ * DROPDOWN ICON / ÍCONO DEL DROPDOWN
+ * Chevron icon positioning and animation
+ * Posicionamiento y animación del ícono chevron
+ * ============================================ */
+
+.customSelectIcon {
+  position: absolute;
+  right: 15px; /* Closer to edge / Más cerca del borde */
+  top: 50%;
+  font-size: 18px;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+  transition: transform var(--register-transition-base);
+}
+
+/* Rotate icon when open / Rotar ícono cuando está abierto */
+.customSelectTrigger[data-state="open"] .customSelectIcon {
+  transform: translateY(-50%) rotate(180deg);
+  color: #415dfc;
+}
+
+/* ============================================
+ * FLOATING LABEL / ETIQUETA FLOTANTE
+ * Matches registerInputLabel behavior
+ * Coincide con comportamiento de registerInputLabel
+ * ============================================ */
+
+.customSelectLabel {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  font-size: var(--register-font-size-base);
+  color: var(--register-text-secondary);
+  pointer-events: none;
+  transition: all var(--register-transition-base);
+  background-color: rgba(255, 255, 255, 0.98);
+  padding: 0;
+  z-index: 1;
+}
+
+/* Float label when has value or focused / Flotar label cuando tiene valor o está enfocado */
+.customSelectLabel.floated,
+.customSelectTrigger:focus + .customSelectLabel,
+.customSelectTrigger[data-state="open"] + .customSelectLabel {
+  top: -9px;
+  left: 12px;
+  font-size: var(--register-font-size-sm);
+  padding: 0 6px;
+  color: var(--register-primary);
+  font-weight: var(--register-font-weight-medium);
+}
+
+/* ============================================
+ * DROPDOWN CONTENT / CONTENIDO DEL DROPDOWN
+}
+
+/* ============================================
+ * DROPDOWN CONTENT / CONTENIDO DEL DROPDOWN
+ * ¡AQUÍ ES DONDE TIENES CONTROL TOTAL! 🎨
+ * HERE IS WHERE YOU HAVE FULL CONTROL! 🎨
+ * ============================================ */
+
+.customSelectContent {
+  overflow: hidden;
+  width: 200px;
+  min-width: 100px; /* Ancho mínimo para legibilidad */
+  max-width: 280px; /* Ancho máximo para evitar excesos */
+  border-radius: 12px;
+  border: 1.5px solid #e9e0e0;
+  /* 🎨 DISEÑO MEJORADO: Sombra elegante multi-capa */
+  box-shadow: 0 4px 12px rgba(65, 93, 252, 0.20), 
+              0 2px 6px rgba(65, 93, 252, 0.15),
+              0 14px 32px rgba(65, 93, 252, 0.15) !important;
+  z-index: 1000;
+  margin-left: -2px;
+  margin-bottom: 4px;
+  animation: slideupIn 0.2s ease;
+  background: linear-gradient(
+    to bottom,
+    #f0f2ff 0%,
+    #f8f9ff 8%,
+    #ffffff 15%,
+    #ffffff 100%
+  );
+}
+
+/* 🎨 Animación suave SOLO para el contenedor - Sin afectar items internos */
+@keyframes slideupIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ============================================
+ * VIEWPORT SIN SCROLL
+ * 🎨 LISTA COMPACTA SIN SCROLL - PARA LISTAS CORTAS
+ * ============================================ */
+.customSelectViewport {
+  padding: 8px 12px 14px 8px;
+  max-height: 300px;
+  overflow-y: visible;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+ * VIEWPORT CON SCROLL (SOLO PARA EPS)
+ * 🎨 SCROLLBAR ULTRA-PREMIUM - SOLO CUANDO SE NECESITA
+ * ============================================ */
+
+.customSelectViewport.withScroll {
+  padding: 8px 12px 10px 8px ; 
+  max-height: 260px ;
+  overflow-y: scroll ; 
+  overflow-x: hidden !important;
+  scroll-behavior: smooth !important;
+}
+
+/* ============================================
+ * CUSTOM SCROLLBAR / SCROLLBAR PERSONALIZADO
+ * 🎨 SCROLLBAR ULTRA-PREMIUM Y SIEMPRE VISIBLE - SOLO PARA .withScroll
+ * Diseño elegante, moderno y sofisticado
+ * ============================================ */
+.customSelectViewport.withScroll {
+  scrollbar-width: thin;  /* Tamaño del scrollbar */
+  scrollbar-color: rgba(74, 107, 252, 1) rgba(240, 242, 255, 1); /* Thumb y track */
+}
+
+/* ============================================
+ * DROPDOWN ITEMS / ELEMENTOS DEL DROPDOWN
+ * Full control over each option
+ * Control total sobre cada opción
+ * ============================================ */
+
+.customSelectItem {
+  font-size: 16px;
+  color: #202124;
+  border-radius: 16px;
+  margin-left: -1px;
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  padding: 10px 38px 10px 14px;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  margin-top: 4.6px; 
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 🎨 Estado hover REAL (solo cuando el mouse pasa encima): Efecto completo */
+.customSelectItem:hover {
+  background: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  );
+  color: #415dfc;
+  font-weight: 500;
+  transform: translateX(3px) scale(1.0);
+}
+
+/* 🎨 Estado highlighted (navegación por teclado): Sin efectos visuales */
+.customSelectItem[data-highlighted] {
+  outline: none; /* Solo remover outline del navegador */
+}
+
+/* 🎨 Estado seleccionado más compacto y sutil */
+.customSelectItem[data-state="checked"] {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 0.14) 0%,
+    rgba(99, 128, 252, 0.1) 50%,
+    rgba(74, 107, 252, 0.12) 100%
+  );
+  border: 3px solid rgba(0, 47, 255, 0.35);  /* Primary border / Borde primario */
+  font-weight: 600;                            /* Bold font / Fuente negrita */
+  color: #415dfc;                              /* Primary color / Color primario */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  transform: translateX(0);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-left: 0px;
+
+}
+
+.customSelectItem[data-state="checked"]:hover {
+  background: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  );
+  /* 🎨 MOVIMIENTO CON REBOTE: Solo en hover real */
+  transform: translateX(3px) scale(1.0);
+}
+
+/* ============================================
+ * SELECTED INDICATOR / INDICADOR DE SELECCIÓN
+ * Checkmark icon for selected item
+ * Ícono de check para item seleccionado
+ * ============================================ */
+.customSelectItemIndicator {
+  position: absolute;
+  right: 6px;
+  top: 30%;
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center ;
+  pointer-events: none; 
+  justify-content: center;
+  color: #415dfc; 
+}
+
+
+/* ============================================
+ * CAMPO MES - STEP 2 (FECHA DE NACIMIENTO)
+ * Estilos específicos solo para el campo de mes
+ * Optimized spacing for month field only
+ * ============================================ */
+
+/* 🎯 Trigger del campo Mes: Padding optimizado */
+.custom-select-mes .customSelectTrigger {
+  padding: 13px 40px 13px 15px !important; /* Optimized space for month field / Espacio optimizado para campo mes */
+}
+
+/* 🎯 Ícono del campo Mes: Posición ajustada */
+.custom-select-mes .customSelectIcon {
+  right: 8px !important;
+  font-size: 16px; /* Closer to edge for month field / Más cerca del borde para campo mes */
+  top: 50%;
+}
+
+/* Rotate icon when open / Rotar ícono cuando está abierto */
+.custom-select-mes .customSelectTrigger[data-state="open"] .customSelectIcon {
+  transform: translateY(-40%) rotate(180deg);
+  color: #415dfc;
+}
+
+/* ============================================
+ * CAMPO DE PAÍSES - STEP 3
+ * Contenedor específico para select de países con banderas
+ * Country field with flags - wider dropdown
+ * ============================================ */
+
+/* 🎯 ANCHO EXPANDIDO: Usar atributo data para identificar el select de países */
+.customSelectContent[data-country-select="true"] {
+  /* 🎯 ANCHO EXPANDIDO: Ancho fijo para acomodar banderas + nombres largos */
+  width: 300px !important;
+  min-width: 200px !important;
+  max-width: 380px !important;
+}
+
+/* 🎨 CONTENEDOR DE BANDERA + NOMBRE EN DROPDOWN: Ancho completo */
+.customSelectItem .country-flag-container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: 100% !important;
+}
+
+/* 🎨 BANDERAS EN DROPDOWN: Tamaño optimizado */
+.country-flag,
+.country-flag[data-state="checked"] {
+  /* 🎯 TAMAÑO DE BANDERA: Más grande y proporcionada */
+  width: 24px;                                 /* Flag width / Ancho de bandera */
+  height: 20px;                                /* Flag height / Altura de bandera */
+  min-width: 30px;
+  min-height: 10px;
+  margin-left: -2px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* 🎨 CONTENEDOR DE BANDERA + NOMBRE EN TRIGGER: Ancho limitado */
+.customSelectTrigger .country-flag-container {
+  display: flex;
+  align-items: center;
+  margin-left: 0;
+  gap: 10px;
+  width: 182px;
+  max-width: 100%; /* Espacio para el ícono */
+  overflow: hidden;
+}
+
+/* 🎨 BANDERA EN TRIGGER (CAMPO CERRADO): Posicionada a la izquierda */
+.customSelectTrigger .country-flag-trigger {
+  width: 24px;                                 /* Flag width / Ancho de bandera */
+  height: 20px;                                /* Flag height / Altura de bandera */
+  min-width: 30px;
+  min-height: 10px;
+  border-radius: 6px;
+}
+
+/* 🎨 NOMBRES DE LOS PAISES EN EL TRIGGER */
+.customSelectTrigger .country-name {
+  font-size: 16px;
+  color: #202124;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1;
+}
+
+/* 🎨 NOMBRES DE LOS PAISES EN EL DROPDOWN */
+.country-name {
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ============================================
+ * ESTADOS PERSONALIZADOS PARA PAÍSES
+ * Custom states for country select
+ * ============================================ */
+
+.custom-select-pais.customSelectItem {
+  font-size: 16px;
+  color: #202124;
+  border-radius: 16px;
+  margin-left: -6px;
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  padding: 10px 38px 10px 14px;
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  margin-top: 6px;
+  width: 280px;
+  overflow: hidden;
+  margin-bottom: 4px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 🎨 ITEM DE PAÍS highlighted (navegación por teclado): Sin efectos visuales */
+.custom-select-pais.customSelectItem[data-highlighted] {
+  outline: none; /* Solo remover outline del navegador */
+}
+
+/* 🎨 ITEM DE PAÍS hover REAL (solo cuando el mouse pasa encima): Efecto completo */
+.custom-select-pais.customSelectItem:hover {
+  background: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  );
+  transform: translateX(3px) scale(1.0);
+  color: #415dfc;
+  font-weight: 500;
+  outline: none;
+}
+
+
+/* 🎨 ITEM DE PAÍS SELECCIONADO: Contenedor azul optimizado */
+.custom-select-pais.customSelectItem[data-state="checked"] {
+  padding: 10px 0px 10px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 0.14) 0%,
+    rgba(99, 128, 252, 0.1) 50%,
+    rgba(74, 107, 252, 0.12) 100%
+  );
+  border: 3px solid rgba(0, 47, 255, 0.35);  /* Primary border / Borde primario */
+  font-weight: 500;                            /* Bold font / Fuente negrita */
+  color: #415dfc;                              /* Primary color / Color primario */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  margin-left: -4px;
+  transform: translateX(0);
+}
+
+/* 🎨 BANDERA EN ITEM SELECCIONADO: Ajuste de posición */
+.custom-select-pais.customSelectItem[data-state="checked"] .country-flag {
+  /* Mantener posición normal sin compensación */
+  transform: translateX(-10px);
+}
+
+/* 🎨 NOMBRE EN ITEM SELECCIONADO: Ajuste de posición */
+.custom-select-pais.customSelectItem[data-state="checked"] .country-name {
+  /* Mantener posición normal sin compensación */
+  transform: translateX(-10px);
+}
+
+/* 🎨 ITEM DE PAÍS SELECCIONADO - HOVER: Efecto de hover optimizado */
+.custom-select-pais.customSelectItem[data-state="checked"]:hover {
+  background: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  );
+  /* 🎨 MOVIMIENTO CON REBOTE: Solo en hover real */
+  transform: translateX(3px) scale(1.0);
+  /* 🎨 TRANSICIÓN FLUIDA: Solo cuando hay hover */
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 🎯 CHECK ICON PARA PAÍSES: Posicionado y estilizado */
+.custom-select-pais .customSelectItemIndicator {
+  /* 🎯 POSICIÓN: Ajustada para el ancho mayor */
+  position: absolute;
+  right: 6px;
+  top: 30%;
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center ;
+  pointer-events: none; 
+  justify-content: center;
+  color: #415dfc; 
+}
+
+/* ============================================
+ * ERROR MESSAGE / MENSAJE DE ERROR
+ * Matches registerErrorMessage styling
+ * Coincide con el estilo de registerErrorMessage
+ * ============================================ */
+
+.customSelectError {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: var(--register-error-bg);
+  color: var(--register-border-error);
+  border-left: 3px solid var(--register-border-error);
+  border-radius: var(--register-radius-md);
+  font-size: 12.5px;
+  line-height: 1.5;
+  animation: registerErrorSlideIn var(--register-transition-base);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.customSelectErrorIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@keyframes registerErrorSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+ * TOOLTIP / TOOLTIP
+ * Estilos del Tooltip
+ * ============================================ */
+
+/* Wrapper que contiene el trigger y el tooltip estilizado */
+.custom-select-tooltip-wrapper {
+  position: relative;
+  display: block;
+}
+
+/* Tooltip estilizado (aparece instantáneamente al hover del wrapper) */
+.custom-tooltip {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #291aff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  /* añadir sombra también hacia arriba para que el borde superior se perciba */
+  box-shadow: 0 -6px 12px rgba(152, 161, 255, 0.25),
+              0 6px 18px rgba(152, 161, 255, 0.35),
+              0 2px 6px rgba(152, 161, 255, 0.35);
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.12s linear, transform 0.12s linear;
+  z-index: 2500;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.custom-tooltip::before {
+  /* capa de sombra con la silueta triangular (más ancha y difusa) */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 1px);
+  transform: translateX(-50%);
+  width: 26px;   /* un poco más ancho que la punta visible */
+  height: 14px;
+  background: rgba(152, 161, 255, 0.35);
+  line-height: 1.3;
+  clip-path: polygon(50% 100%, 0% 0%, 90% 0%);
+  filter: blur(2px);
+  opacity: 0.6;
+  z-index: 2500; /* detrás de la punta */
+  pointer-events: none;
+}
+
+.custom-tooltip::after {
+  /* punta visible como triángulo con clip-path; sombra sutil adicional */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(105% - 2px);
+  transform: translateX(-50%);
+  width: 20px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.98);
+  clip-path: polygon(50% 90%, 0% 0%, 90% 0%);
+  box-shadow: 0 4px 12px rgba(152, 161, 255, 0.24), 0 2px 6px rgba(152, 161, 255, 0.12);
+  z-index: 2500;
+  pointer-events: none;
+}
+
+/* Mostrar tooltip inmediatamente al posar sobre el wrapper */
+.custom-select-tooltip-wrapper:hover .custom-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ============================================
+ * RESPONSIVE DESIGN / DISEÑO RESPONSIVO
+ * ============================================ */
+
+@media (min-width: 480px) {
+  .customSelectViewport {
+    max-height: 260px; /* 🎯 Altura compacta en móviles horizontales */
+  }
+  
+  .customSelectViewport.withScroll {
+    max-height: 240px !important; /* 🎯 Altura compacta con scroll */
+  }
+}
+
+@media (min-width: 768px) {
+  .customSelectContent {
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.14), 
+                0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .customSelectViewport.withScroll {
+    max-height: 260px !important; /* 🎯 Altura compacta en tablets y escritorio */
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY / ACCESIBILIDAD
+ * Reduced motion preference
+ * Preferencia de movimiento reducido
+ * ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .customSelectContent {
+    animation-duration: 0.01ms !important;
+  }
+  
+  .customSelectItem,
+  .customSelectIcon {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+ * END OF FILE / FIN DEL ARCHIVO
+ * ============================================ */

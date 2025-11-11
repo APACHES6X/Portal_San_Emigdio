@@ -171,7 +171,7 @@
 .registerStepIcon {
   color: var(--register-primary);              /* Primary color / Color primario */
   flex-shrink: 0;                              /* Prevent icon from shrinking / Evitar que el ícono se encoja */
-  margin-top: 0px;                             /* Align with text baseline / Alinear con línea base del texto */
+  margin-top: 1px;                             /* Align with text baseline / Alinear con línea base del texto */
   width: 20px;                                 /* Icon width / Ancho del ícono */
   height: 20px;                                /* Icon height / Altura del ícono */
   position: relative;                          /* Position context for accent line / Contexto de posición para línea de acento */
@@ -186,11 +186,11 @@
 .registerFormStep h2::after {
   content: '';                                 /* Empty content for pseudo-element / Contenido vacío para pseudo-elemento */
   display: block;                              /* Block display / Visualización en bloque */
-  width: 28px;                                 /* Line width / Ancho de línea */
+  width: 18px;                                 /* Line width / Ancho de línea */
   height: 3px;                                 /* Line height / Altura de línea */
   position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
   bottom: -12px;                               /* Position below title / Posición debajo del título */
-  left: 0;                                     /* Align to left / Alinear a la izquierda */
+  left: 1px;                                     /* Align to left / Alinear a la izquierda */
   background: var(--register-bg-accent);       /* Gradient background / Fondo degradado */
   margin: var(--register-spacing-sm) 0 0;      /* Top margin / Margen superior */
   border-radius: var(--register-radius-sm);    /* Rounded corners / Esquinas redondeadas */
@@ -301,12 +301,12 @@
   border-left: 3px solid var(--register-border-error); /* Error left border / Borde izquierdo de error */
   border-radius: var(--register-radius-md);       /* Rounded corners / Esquinas redondeadas */
   font-size: 12.5px;                             /* Small font size / Tamaño de fuente pequeño */
-  line-height: 1.2;                            /* Line height / Altura de línea */
+  line-height: 1.5;                            /* Line height / Altura de línea */
   animation: registerErrorSlideIn var(--register-transition-base); /* Slide-in animation / Animación de deslizamiento */
   position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
   left: 0;                                     /* Left position / Posición izquierda */
   right: 0;                                    /* Right position / Posición derecha */
-  bottom: -6px;                                /* Bottom position / Posición inferior */
+  bottom: -8px;                                /* Bottom position / Posición inferior */
   z-index: 2;                                  /* Stacking order / Orden de apilamiento */
   pointer-events: none;                        /* Ignore pointer events / Ignorar eventos de puntero */
 }
@@ -431,6 +431,12 @@
   .registerInputRow .registerInputGroup {
     margin-bottom: 0;                          /* Remove bottom margin / Eliminar margen inferior */
   }
+
+  /* Special layout for name row: three columns when there is a phone field */
+  .registerInputRow.registerNameRow {
+    grid-template-columns: 1fr 1fr 1fr;       /* Three equal columns for name/document/phone */
+    align-items: start;                        /* Align items at top */
+  }
 }
 
 /* ============================================
@@ -483,7 +489,7 @@
 .registerDateHeader::after {
   content: '';                                 /* Empty content for pseudo-element / Contenido vacío para pseudo-elemento */
   display: block;                              /* Block display / Visualización en bloque */
-  width: 28px;                                 /* Line width / Ancho de línea */
+  width: 16px;                                 /* Line width / Ancho de línea */
   height: 3.5px;                               /* Line height / Altura de línea */
   position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
   top: 22px;                                   /* Top position / Posición superior */
@@ -522,6 +528,24 @@
   padding: 0px;                                /* No padding / Sin relleno */
 }
 
+/* Contenedor del teléfono dentro de la sección de fecha
+   Por defecto (móvil) ocupa 100% y se coloca debajo del bloque de fecha.
+   En pantallas >= 768px se sitúa a la derecha del bloque de fecha y conserva ancho fijo. */
+.registerPhoneContainer {
+  width: 100%;
+  margin-top: var(--register-spacing-md);
+}
+
+@media (min-width: 768px) {
+  .registerPhoneContainer {
+    flex: 0 0 34%;               /* Ocupa ~34% del ancho a la derecha */
+    max-width: 360px;           /* Ancho máximo razonable */
+    margin-top: 0;              /* Ajustar alineación con el bloque de fecha */
+    margin-left: var(--register-spacing-lg);
+    align-self: flex-start;     /* Alinear al tope del contenedor */
+  }
+}
+
 /* ============================================
  * DATE FIELDS / CAMPOS DE FECHA
  * Container for day, month, year inputs
@@ -551,60 +575,14 @@
 /* Date input field styling / Estilo de campo de entrada de fecha */
 .registerDateInput .inputField {
   padding: var(--register-spacing-sm) var(--register-spacing-md); /* Field padding / Relleno del campo */
-  font-size: var(--register-font-size-sm);     /* Small font size / Tamaño de fuente pequeño */
+  font-size: var(--register-font-size-base) !important; /* Base font size - fixed / Tamaño de fuente base - fijo */
 }
 
-/* ============================================
- * DATE ERROR MESSAGE / MENSAJE DE ERROR DE FECHA
- * Error message for date fields group
- * Mensaje de error para grupo de campos de fecha
- * Aligned with date fields container
- * Alineado con contenedor de campos de fecha
- * ============================================ */
-
-.registerDateErrorMessage {
-  width: 100%;                                 /* Full width / Ancho completo */
-  flex-basis: 100%;                            /* Full flex basis / Base flex completa */
-  order: 4;                                    /* Display order / Orden de visualización */
-  margin-top: -56px;                           /* Negative margin for positioning / Margen negativo para posicionamiento */
-  padding-left: 0;                             /* No left padding / Sin relleno izquierdo */
+/* Date input field - prevent font size changes on interaction / Evitar cambios de tamaño al interactuar */
+.registerDateInput .registerInputField {
+  font-size: var(--register-font-size-base) !important; /* Base font size - fixed / Tamaño de fuente base - fijo */
 }
 
-/* Override error message styles for date / Sobrescribir estilos de mensaje de error para fecha */
-.registerDateErrorMessage .registerErrorMessage {
-  position: static !important;                 /* Change from absolute to static / Cambiar de absoluto a estático */
-  left: auto !important;                       /* Remove left / Remover izquierda */
-  right: auto !important;                      /* Remove right / Remover derecha */
-  bottom: auto !important;                     /* Remove bottom / Remover inferior */
-  z-index: auto !important;                    /* Remove z-index / Remover z-index */
-  pointer-events: auto !important;             /* Allow interactions / Permitir interacciones */
-  width: 100%;                                 /* Full width of container / Ancho completo del contenedor */
-  margin: 0;                                   /* No margin / Sin margen */
-}
-
-/* Override multiline for date / Sobrescribir multilínea para fecha */
-.registerDateErrorMessage .registerErrorMessage.multiline {
-  bottom: auto !important;                     /* Remove bottom from multiline / Removerinferior de multilínea */
-}
-
-/* ============================================
- * PHONE INPUT / ENTRADA DE TELÉFONO
- * Phone number input with country selector
- * Entrada de número de teléfono con selector de país
- * High z-index for dropdown visibility
- * Z-index alto para visibilidad del dropdown
- * ============================================ */
-
-.registerPhoneInput {
-  flex: 1;                                     /* Flex grow / Crecimiento flex */
-  width: 100%;                                 /* Full width / Ancho completo */
-  position: relative;                          /* Relative positioning / Posicionamiento relativo */
-  isolation: isolate;                          /* Create new stacking context / Crear nuevo contexto de apilamiento */
-  z-index: 999999999;                          /* Very high z-index / Z-index muy alto */
-  transform: translateZ(0);                    /* Force GPU composition / Forzar composición de GPU */
-  perspective: 1000px;                         /* Improve transform performance / Mejorar rendimiento de transformaciones */
-  backface-visibility: hidden;                 /* Additional optimization / Optimización adicional */
-}
 
 /* ============================================
  * PASSWORD TOGGLE / INTERRUPTOR DE CONTRASEÑA
@@ -912,6 +890,137 @@
   }
 }
 
+/* Subtle entrance animation for phone dropdown: very small translate + fade-in */
+@keyframes gentleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.997);
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ============================================
+  * PHONE INPUT FIELD / CAMPO DE ENTRADA DE TELÉFONO
+ * ============================================ */
+/* PHONE INPUT - specific overrides to position the floating label to the right
+   so the flag + country code (left) remains visually outside the label area. */
+.phoneInputGroup .registerInputLabel {
+  /* Default (empty) state: push label to the right so the divider/button appears to the left */
+  left: 100px; /* increased to match wider selector so text doesn't overlap */
+  transition: all 0.3s ease;
+}
+
+/* Country selector button positioned: visual divider is implemented separately */
+.phoneInputGroup .countrySelectorButton {
+  position: absolute;
+  left: 0px; /* keep the selector at the left edge */
+  width: 37%; /* increased selector width so 3-digit codes fit comfortably */
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: flex-start; /* ensure left alignment inside the selector */
+  align-items: center;
+  gap: 0px;
+  padding: 0 8px;
+  cursor: pointer;
+  z-index: 3; /* above divider so clicks register */
+  height: calc(100% - 4px);
+}
+
+.phoneInputGroup .countrySelectorButton[disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Flecha del selector de países - ChevronDown icon */
+.phoneInputGroup .countrySelectorButton .countrySelectorArrow {
+  display: inline-flex; /* Flex para centrar el SVG */
+  position: absolute;
+  margin-left: 64px;
+  top: 50%;
+  color: #666; /* Mismo color que CustomSelect */
+  flex-shrink: 0; /* Evitar que se encoja */
+  transition: transform var(--register-transition-base); /* Transición suave igual que CustomSelect */
+  transform: translateY(-50%); /* Posición inicial igual que CustomSelect */
+}
+
+/* Rotate icon when open - Misma animación que CustomSelect */
+.phoneInputGroup .countrySelectorButton[data-state = 'open'] .countrySelectorArrow {
+  transform: translateY(-50%) rotate(180deg); /* Misma transformación que CustomSelect */
+  color: #415dfc; /* Color primario cuando está abierto */
+}
+
+/* Independent vertical divider between selector and input */
+.phone-divider {
+  position: absolute;
+  left: 90px; /* selector left (0) + selector width (128) */
+  top: 1px;
+  bottom: 12px;
+  width: 1px;
+  height: 97%;
+  background: rgba(0,0,0,0.12);
+  border-radius: 1px;
+  z-index: 2; /* below button but above input background */
+  pointer-events: none; /* allow clicks to pass to selector/input */
+}
+
+/* Ensure the input text starts to the right of the divider */
+.phoneInputGroup .registerInputField {
+  padding-left: 95px !important; /* Optimizado: divider left + gap; !important to win specificity */
+  padding-right: 8px !important; /* Más espacio a la derecha para números largos */
+  text-align: left; /* ensure text starts at left of input area */
+  box-sizing: border-box;
+  font-size: 16px; /* Tamaño de fuente ligeramente más pequeño para acomodar más dígitos */
+}
+
+/* ----- Selector-specific small elements: keep selector visuals independent from dropdown list ----- */
+/* ----- Elementos pequeños específicos del selector: mantener los elementos visuales del selector independientes de la lista desplegable ----- */
+
+.phoneInputGroup .countrySelectorButton .selectorFlagWrapper {
+  width: 34px; /* fixed space for the flag */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.phoneInputGroup .countrySelectorButton .selectorFlagWrapper .phone-country-flag,
+.phoneInputGroup .countrySelectorButton .selectorFlagWrapper img {                                /* Flag width / Ancho de bandera */
+  height: 19px;                                /* Flag height / Altura de bandera */
+  min-height: 10px;
+  flex-shrink: 0;
+  top: 0px;
+  border-radius: 6px;
+  margin-left: -10px;
+  bottom: 20px;
+}
+
+/* Código de país dentro del botón del selector */
+.phoneInputGroup .countrySelectorButton .selectorCountryCode {
+  font-size: 14px;
+  font-weight: 500;
+  top: 30%;
+  transform: translateX(-4px);
+  margin-left: 32px;
+  color: var(--register-text-secondary);
+  white-space: nowrap; /* keep +XXX together */
+  width: 10px;
+  height: auto;
+  min-width: 30px;
+  max-width: 30px;
+  display: inline-block;
+  text-align: right;   /* align the plus/number to the right within the area */
+  will-change: transform; /* hint for smoother transforms */
+  position: absolute;
+}
+
+
 /* ============================================
  * PHONE COUNTRY DROPDOWN - ELITE PREMIUM DESIGN
  * DROPDOWN DE PAÍS DE TELÉFONO - DISEÑO ELITE PREMIUM
@@ -925,41 +1034,36 @@
   position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
   top: auto;                                   /* Auto top / Superior automático */
   bottom: 100%;                                /* Position above input / Posicionar sobre entrada */
-  left: 0;                                     /* Align to left / Alinear a la izquierda */
-  width: 80%;                                  /* 80% width / 80% de ancho */
-  max-width: 180px;                            /* Maximum width / Ancho máximo */
-  margin-bottom: 6px;                          /* Bottom spacing / Espaciado inferior */
-  
-  /* Optimized gradient: More subtle and professional / Degradado optimizado: Más sutil y profesional */
-  background: linear-gradient(
-    to bottom,
-    #fafbff 0%,
-    #ffffff 20%,
-    #ffffff 100%
-  );
-  
-  z-index: 1000;                               /* High z-index for visibility / Z-index alto para visibilidad */
-  transform-origin: bottom left;               /* Transform origin / Origen de transformación */
-  transform: translateZ(0);                    /* Force GPU composition / Forzar composición de GPU */
-  border-radius: 12px;                         /* Rounded corners / Esquinas redondeadas */
-  border: 1px solid rgba(74, 107, 252, 0.12);  /* Light border / Borde claro */
-  
-  /* Optimized shadow: More natural and soft / Sombra optimizada: Más natural y suave */
-  box-shadow: 
-    0 8px 24px rgba(0, 0, 0, 0.06),            /* Main shadow / Sombra principal */
-    0 4px 12px rgba(0, 0, 0, 0.04),            /* Secondary shadow / Sombra secundaria */
-    0 2px 6px rgba(74, 107, 252, 0.08),        /* Blue tint / Tinte azul */
-    0 0 0 1px rgba(74, 107, 252, 0.05);        /* Border highlight / Resaltado de borde */
-  
-  /* Optimized animation: More fluid / Animación optimizada: Más fluida */
-  animation: slideUpIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  
-  /* Fixed padding container (no scroll here) / Contenedor con padding fijo (sin scroll aquí) */
-  padding: 1px 2px 1px 1px;                    /* Minimal padding / Relleno mínimo */
+  left: -2px;                                     /* Align to left / Alinear a la izquierda */
+  width: 180px;                                  /* 80% width / 80% de ancho */
+  min-width: 100px; /* Ancho mínimo para legibilidad */
+  max-width: 280px; /* Ancho máximo para evitar excesos */
+  margin-bottom: 8px;                          /* Bottom spacing / Espaciado inferior */
+  flex-shrink: 0;                           /* Prevent shrinking / Prevenir encogimiento */
   max-height: 280px;                           /* Maximum height / Altura máxima */
   overflow: hidden;                            /* Hide overflow / Ocultar desbordamiento */
   display: flex;                               /* Flexbox layout / Diseño flexbox */
   flex-direction: column;                      /* Vertical layout / Diseño vertical */
+  animation: gentleFadeIn 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  will-change: opacity, transform;
+  /* Match CustomSelect content: gradient, border and radius for consistent card look */
+  background: linear-gradient(
+    to bottom,
+    #f0f2ff 0%,
+    #f8f9ff 8%,
+    #ffffff 15%,
+    #ffffff 100%
+  );
+  z-index: 1000;                               /* High z-index for visibility / Z-index alto para visibilidad */
+  transform-origin: bottom left;               /* Transform origin / Origen de transformación */
+  transform: translateZ(0);                    /* Force GPU composition / Forzar composición de GPU */
+  border-radius: 12px;                         /* Rounded corners / Esquinas redondeadas */
+  border: 1.5px solid #e0e3e9;                 /* Match CustomSelect border thickness/color */
+  /* Shadow matched to CustomSelect (.customSelectContent) for visual consistency */
+  box-shadow: 0 4px 12px rgba(65, 93, 252, 0.20), 
+              0 2px 6px rgba(65, 93, 252, 0.15),
+              0 14px 32px rgba(65, 93, 252, 0.15) !important;
 }
 
 /* ============================================
@@ -975,7 +1079,7 @@
   overflow-x: hidden;                          /* Hide horizontal scroll / Ocultar desplazamiento horizontal */
   scroll-behavior: smooth;                     /* Smooth scrolling / Desplazamiento suave */
   padding-right: 8px;                          /* Right padding for scrollbar / Relleno derecho para scrollbar */
-  padding-bottom: 0px;                         /* No bottom padding / Sin relleno inferior */
+  margin-top: 6px;
 }
 
 /* ============================================
@@ -1040,67 +1144,93 @@
   transform: scaleX(1.15);                     /* Expand horizontally / Expandir horizontalmente */
 }
 
+
 /* ============================================
- * PHONE COUNTRY OPTION - ELITE ITEM DESIGN
- * OPCIÓN DE PAÍS DE TELÉFONO - DISEÑO ELITE
- * Individual country option styling
- * Estilo de opción de país individual
- * Matching CustomSelect items
- * Coincidiendo con elementos de CustomSelect
+  * PHONE COUNTRY OPTION / OPCIÓN DE PAÍS DE TELÉFONO
+  * Base styling for country options
+  * Estilo base para opciones de países
  * ============================================ */
 
-.phone-country-option {
+.phone-country-option .phone-country-code {
+  flex-shrink: 0;                              /* Prevent shrinking / Prevenir encogimiento */
+  font-size: 17px;                             /* Font size / Tamaño de fuente */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  overflow: hidden;                            /* Prevent overflow / Prevenir desbordamiento */
+  font-weight: 600;                            /* Bold font / Fuente negrita */
+  max-height: 30px;                           /* Maximum height / Altura máxima */
+  height: 23px;
+  text-align: center;                          /* Center text / Centrar texto */
+  padding-right: 30px;                        /* Less space before scrollbar / Menos espacio antes del scrollbar */
+
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth color transition / Transición suave de color */
+}
+
+
+/* ============================================
+ * BANDERA DE lA LISTA DESPLEGABLE DE PAÍS DE TELÉFONO
+ * Flag styling for phone dropdown list
+ * Estilo de bandera para la lista desplegable de países de teléfono
+ * ============================================ */
+
+.phone-country-option .phone-country-flag {
+  width: 24px;                                 /* Flag width / Ancho de bandera */
+  height: 20px;                                /* Flag height / Altura de bandera */
+  min-width: 30px;
+  min-height: 10px;
+  border-radius: 6px;                          /* Rounded corners / Esquinas redondeadas */
+  flex-shrink: 0;                              /* Prevent shrinking / Prevenir encogimiento */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
+  position: relative;                          /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
+  overflow: hidden;                            /* Contain gradient / Contener degradado */
+  text-align: center;
+  transform: translateX(0px);
+  bottom: 2px;
+}
+
+
+/* ============================================
+  * PHONE COUNTRY OPTION / OPCIÓN DE PAÍS DE TELÉFONO
+  * Base styling for country options
+ * ============================================ */
+ .phone-country-option {
   z-index: 1; 
   box-sizing: border-box;                      /* Border box sizing / Tamaño de caja de borde */
   display: flex;                               /* Flexbox layout / Diseño flexbox */
   align-items: center;                         /* Center vertically / Centrar verticalmente */
   justify-content: space-between;              /* Space between items / Espacio entre elementos */
-  gap: 12px;                                   /* Gap between elements / Espacio entre elementos */
-  width: 100%;                                 /* Full width / Ancho completo */
+  width: 160px;                                 /* Full width / Ancho completo */
   padding: 14px 20px 8px 10px;                  /* Reduced vertical padding / Relleno vertical reducido */
+  height: 47px;                                /* Fixed height for consistency / Altura fija para consistencia */
   line-height: 1.2;                            /* Line height / Altura de línea */
   color: #424242;                              /* Dark text color / Color de texto oscuro */
   cursor: pointer;                             /* Pointer cursor / Cursor de puntero */
   user-select: none;                           /* Prevent text selection / Prevenir selección de texto */
   border-radius: 16px;                         /* Rounded corners / Esquinas redondeadas */
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
-  margin-bottom: 7px;                          /* Space between options / Espacio entre opciones */
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-bottom: 8px;                          /* Space between options / Espacio entre opciones */
   position: relative;                          /* Relative positioning for check / Posicionamiento relativo para check */
-  
-  /* Subtle hover effect / Efecto hover sutil */
-  border: 1px solid transparent;               /* Transparent border / Borde transparente */
+  margin-left: 2px;                            /* Slight left margin / Margen izquierdo ligero */
 }
 
 /* Country option hover state / Estado hover de opción de país */
 .phone-country-option:hover {
-  border-color: rgba(74, 107, 252, 0.1);       /* Light border / Borde claro */
-  transform: translateX(3px);                  /* Slide right / Deslizar a la derecha */
-}
-
-/* Hover glow effect for flag / Efecto de brillo hover para bandera */
-.phone-country-option:hover .phone-country-flag::before {
-  content: '';                                 /* Empty content / Contenido vacío */
-  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
-  inset: -1px;                                 /* Cover flag / Cubrir bandera */
-  background: linear-gradient(
-    135deg,
-    rgba(74, 107, 252, 0.15) 0%,
-    rgba(99, 128, 252, 0.08) 100%
+    background: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
   );
-  border-radius: inherit;                      /* Inherit border radius / Heredar radio de borde */
-  pointer-events: none;                        /* Ignore pointer events / Ignorar eventos de puntero */
-  opacity: 0;                                  /* Start transparent / Comenzar transparente */
-  animation: fadeIn 0.2s ease forwards;        /* Fade in animation / Animación de desvanecimiento */
+  color: #415dfc;
+  font-weight: 500;
+  outline: none;
+  transform: translateX(3px) scale(1.0);        /* Slide right / Deslizar a la derecha */
 }
 
-/* ============================================
- * SELECTED COUNTRY OPTION / OPCIÓN DE PAÍS SELECCIONADA
- * Styling for currently selected country
- * Estilo para país actualmente seleccionado
- * With shimmer animation
- * Con animación de brillo
- * ============================================ */
+.phone-country-option .phone-country-flag
+{
+  transform: translateX(3px);                  /* Compensate flag movement / Compensar movimiento de bandera */
+}
 
+/* Selected country option / Opción de país seleccionada */
 .phone-country-option.selected {
   background: linear-gradient(
     135deg,
@@ -1108,93 +1238,50 @@
     rgba(99, 128, 252, 0.1) 50%,
     rgba(74, 107, 252, 0.12) 100%
   );
-  border: 3px solid rgba(74, 107, 252, 0.35);  /* Primary border / Borde primario */
+  border: 3px solid rgba(0, 47, 255, 0.35);  /* Primary border / Borde primario */
   font-weight: 600;                            /* Bold font / Fuente negrita */
   color: #415dfc;                              /* Primary color / Color primario */
   position: relative;                          /* Relative positioning / Posicionamiento relativo */
-  
-  /* Inner shadow for depth / Sombra interior para profundidad */
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),    /* Top highlight / Resaltado superior */
-    inset 0 -1px 2px rgba(74, 107, 252, 0.1),  /* Bottom shadow / Sombra inferior */
-    0 2px 8px rgba(74, 107, 252, 0.15);        /* Outer shadow / Sombra exterior */
-  
-  /* Shimmer effect / Efecto de brillo */
-  background-size: 200% 100%;                  /* Large background for animation / Fondo grande para animación */
-  animation: shimmer 3s ease-in-out infinite;  /* Shimmer animation / Animación de brillo */
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-left: 4px;
 }
 
-/* Shimmer animation for selected / Animación de brillo para seleccionado */
-@keyframes shimmer {
-  0%, 100% {
-    background-position: 0% 50%;               /* Start position / Posición inicial */
-  }
-  50% {
-    background-position: 100% 50%;             /* Middle position / Posición media */
-  }
-}
-
-/* Check icon for selected option / Ícono de verificación para opción seleccionada */
-.phone-country-option.selected::before {
-  content: '✓';                                /* Check mark / Marca de verificación */
-  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
-  right: 12px;                                 /* Right position / Posición derecha */
-  top: 50%;                                    /* Vertical center / Centro vertical */
-  transform: translateY(-50%);                 /* Center vertically / Centrar verticalmente */
-  font-size: 16px;                             /* Font size / Tamaño de fuente */
-  font-weight: bold;                           /* Bold weight / Peso negrita */
-  color: #4a6bfc;                              /* Primary color / Color primario */
-  opacity: 0.9;                                /* Slight transparency / Ligera transparencia */
+/* Compensar el movimiento del contenedor para que el contenido permanezca en su lugar */
+.phone-country-option.selected .phone-country-flag {
+  /* Mover el contenido a la derecha para compensar el movimiento del contenedor */
+  transform: translateX(-2px);
 }
 
 /* Selected option hover state / Estado hover de opción seleccionada */
 .phone-country-option.selected:hover {
-  background: linear-gradient(
-    135deg,
+  background: linear-gradient( 135deg,
     rgba(74, 107, 252, 0.2) 0%,
     rgba(99, 128, 252, 0.15) 50%,
     rgba(74, 107, 252, 0.18) 100%
   );
-  border-color: rgba(74, 107, 252, 0.45);      /* Darker border / Borde más oscuro */
-  transform: translateX(4px);                  /* Slide right / Deslizar a la derecha */
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),    /* Enhanced top highlight / Resaltado superior mejorado */
-    inset 0 -1px 3px rgba(74, 107, 252, 0.15), /* Enhanced bottom shadow / Sombra inferior mejorada */
-    0 3px 12px rgba(74, 107, 252, 0.25);       /* Enhanced outer shadow / Sombra exterior mejorada */
+  transform: translateX(3px) scale(1.0);                  /* Slide right / Deslizar a la derecha */    /* Enhanced outer shadow / Sombra exterior mejorada */
 }
-/* ============================================
- * PHONE COUNTRY FLAG / BANDERA DE PAÍS DE TELÉFONO
- * ============================================ */
 
-.phone-country-flag {
-  width: 32px;                                 /* Flag width / Ancho de bandera */
-  height: 23px;                                /* Flag height / Altura de bandera */
-  border-radius: 6px;                          /* Rounded corners / Esquinas redondeadas */
-  flex-shrink: 0;                              /* Prevent shrinking / Prevenir encogimiento */
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
-  position: relative;                          /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
-  overflow: hidden;                            /* Contain gradient / Contener degradado */
-  text-align: center;
-  bottom: 2px;
-}
 
 /* ============================================
- * PHONE COUNTRY CODE / CÓDIGO DE PAÍS DE TELÉFONO
+ * CHECK ICON FOR SELECTED OPTION / ÍCONO DE VERIFICACIÓN PARA OPCIÓN SELECCIONADA
+ * SVG icon from Lucide React (same as CustomSelect)
+ * Ícono SVG de Lucide React (igual que CustomSelect)
  * ============================================ */
 
-.phone-country-code {
-  font-size: 16px;                             /* Font size / Tamaño de fuente */
-  position: relative;                          /* Relative positioning / Posicionamiento relativo */
-  overflow: hidden;                            /* Prevent overflow / Prevenir desbordamiento */
-  font-weight: 600;                            /* Bold font / Fuente negrita */
-  max-height: 40px;                           /* Maximum height / Altura máxima */
-  height: 22px;
-  color: inherit;                              /* Inherit color / Heredar color */
-  text-align: center;                          /* Center text / Centrar texto */
-  padding-right: 20px;                        /* Less space before scrollbar / Menos espacio antes del scrollbar */
-  margin-left: 20px;                           /* Push code to the right / Empujar código a la derecha */
-  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth color transition / Transición suave de color */
+/* 🎯 Mismo estilo del check que CustomSelect (SVG de Lucide React) */
+.phone-country-check-icon {
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  top: 33%;                                   /* Top position / Posición superior */
+  font-size: 18px;
+  right: 10px;                                 /* Right position (igual que CustomSelect) / Posición derecha */
+  color: #415dfc;                              /* 🎯 Color azul primario */
+  display: inline-flex;                        /* 🎯 Flex para centrado perfecto */
+  align-items: center;                         /* 🎯 Alinear verticalmente */
+  justify-content: center;                     /* 🎯 Centrar horizontalmente */
+  pointer-events: none;                        /* Ignore pointer events / Ignorar eventos de puntero */
 }
+
 
 /* ============================================
  * SUMMARY SECTION / SECCIÓN DE RESUMEN
@@ -1294,11 +1381,32 @@
   /* Date fields adjustments / Ajustes de campos de fecha */
   .registerDateFields {
     flex: 2;                                   /* Larger flex grow / Mayor crecimiento flex */
+    align-items: flex-start;                   /* Align date inputs to top */
   }
   
   /* Phone input adjustments / Ajustes de entrada de teléfono */
   .registerPhoneInput {
     flex: 2;                                   /* Larger flex grow / Mayor crecimiento flex */
+    display: flex;                             /* Flex container so we can align its content */
+    align-items: flex-start;                   /* Align phone input to top to match date fields */
+  }
+
+  /* Ensure the phone input field uses same sizing as other inputs */
+  .registerPhoneInput .registerInputField,
+  .registerPhoneInput .inputField {
+    height: 54px;                              /* Match input height */
+    padding: 13px 15px;                        /* Match input padding */
+    box-sizing: border-box;
+  }
+
+  /* Align the date column and phone column to top in the row */
+  .registerInputRow.registerBirthDateContent {
+    align-items: flex-start;
+  }
+
+  /* Remove extra top margin from date container on larger screens so both columns start at same baseline */
+  .registerBirthDateContainer {
+    margin-top: 0;
   }
 }
 
