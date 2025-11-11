@@ -2,7 +2,7 @@ import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'ax
 import { refreshToken } from './authService';
 
 const api: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3001/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -11,12 +11,25 @@ const api: AxiosInstance = axios.create({
 // Interceptor para añadir el token a las peticiones
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const user = localStorage.getItem('user');
-    if (user) {
-      const { token } = JSON.parse(user);
-      if (token && config.headers) {
-        config.headers.Authorization = `Bearer ${token}`;
+    // Intentar obtener el token de dos formas:
+    // 1. Directamente de localStorage['token']
+    // 2. Del objeto usuario en localStorage
+    let token = localStorage.getItem('token');
+    
+    if (!token) {
+      const user = localStorage.getItem('user');
+      if (user) {
+        try {
+          const userData = JSON.parse(user);
+          token = userData.token;
+        } catch (e) {
+          // Ignore parse errors
+        }
       }
+    }
+    
+    if (token && config.headers) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },

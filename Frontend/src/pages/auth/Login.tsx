@@ -208,14 +208,31 @@ const Login: React.FC<LoginProps> = ({ onSuccess, redirectPath = '/dashboard' })
       setErrors({});
 
       try {
-        // TODO: Implementar llamada a API de autenticación
-        // const response = await authService.login(formData);
+        // Importar servicio de autenticación
+        const { loginUser } = await import('../../services/authService');
         
-        // Simulación de API call (REMOVER en producción)
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        // Llamada real a API de autenticación
+        const response = await loginUser({
+          email: formData.documento, // El campo documento contiene el email
+          password: formData.password
+        });
 
-        // Simular éxito (REMOVER en producción)
-        console.log('Login exitoso:', formData);
+        // Guardar token en localStorage (ya se hace en loginUser, pero confirmamos)
+        localStorage.setItem('token', response.token);
+        
+        // Guardar datos del usuario en localStorage con la estructura correcta
+        const userData = {
+          ...response.user,
+          createdAt: response.user.createdAt || new Date().toISOString(),
+          updatedAt: response.user.updatedAt || new Date().toISOString()
+        };
+        
+        localStorage.setItem('user', JSON.stringify({
+          user: userData,
+          token: response.token
+        }));
+
+        console.log('Login exitoso:', userData);
 
         // Callback de éxito
         onSuccess?.();
@@ -230,10 +247,12 @@ const Login: React.FC<LoginProps> = ({ onSuccess, redirectPath = '/dashboard' })
 
         if (error instanceof Error) {
           // Personalizar mensaje según el tipo de error
-          if (error.message.includes('credentials')) {
+          if (error.message.includes('credentials') || error.message.includes('no encontrado') || error.message.includes('incorrecta')) {
             errorMessage = ERROR_MESSAGES.INVALID_CREDENTIALS;
-          } else if (error.message.includes('network')) {
+          } else if (error.message.includes('network') || error.message.includes('ERR_NETWORK')) {
             errorMessage = ERROR_MESSAGES.NETWORK_ERROR;
+          } else {
+            errorMessage = error.message;
           }
         }
 

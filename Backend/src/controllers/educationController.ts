@@ -178,21 +178,51 @@ export const getMaterial = async (req: Request, res: Response) => {
 
 export const createNewMaterial = async (req: Request, res: Response) => {
   try {
-    const newMaterial = await createMaterial(req.body);
-    res.status(201).json({ status: 'success', data: newMaterial });
-  } catch (error) {
-    res.status(500).json({ status: 'error', message: 'Error al crear material' });
+    const materialData: any = { ...req.body };
+
+    // Si hay archivo, agregar la ruta
+    if (req.file) {
+      materialData.urlarchivo = `${req.protocol}://${req.get('host')}/uploads/materials/${req.file.filename}`;
+      materialData.tipoarchivo = req.file.mimetype;
+    }
+
+    console.log('Datos a guardar:', materialData);
+
+    const newMaterial = await createMaterial(materialData);
+
+    res.status(201).json({
+      status: 'success',
+      message: 'Material creado exitosamente',
+      data: newMaterial,
+    });
+  } catch (error: any) {
+    console.error('Error al crear material:', error);
+    res.status(500).json({ 
+      status: 'error', 
+      message: error.message || 'Error al crear material' 
+    });
   }
 };
+
 
 export const updateMaterialById = async (req: Request, res: Response) => {
   try {
     const id = parseInt(req.params.id);
-    const updated = await updateMaterial(id, req.body);
+    const materialData: any = { ...req.body };
+
+    // Si hay archivo nuevo, actualizar la ruta
+    if (req.file) {
+      materialData.urlarchivo = `${req.protocol}://${req.get('host')}/uploads/materials/${req.file.filename}`;
+      materialData.tipoarchivo = req.file.mimetype;
+    }
+
+    const updated = await updateMaterial(id, materialData);
     if (!updated) return res.status(404).json({ status: 'error', message: 'Material no encontrado' });
+    
     res.json({ status: 'success', data: updated });
-  } catch (error) {
-    res.status(500).json({ status: 'error', message: 'Error al actualizar material' });
+  } catch (error: any) {
+    console.error('Error al actualizar material:', error);
+    res.status(500).json({ status: 'error', message: error.message || 'Error al actualizar material' });
   }
 };
 

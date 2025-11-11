@@ -7,8 +7,21 @@ export interface RegisterData extends Omit<BaseUser, 'id'> {
 
 export const loginUser = async ({ email, password }: LoginCredentials): Promise<AuthResponse> => {
   try {
-    const response = await api.post<AuthResponse>('/auth/login', { email, password });
-    return response.data;
+    const response = await api.post<{ status: string; data: AuthResponse }>('/auth/login', { email, password });
+
+    // Extract data from the response wrapper
+    const authData = response.data.data || response.data;
+
+    // 👇 Aquí guardamos el usuario con su token en localStorage
+    if (authData && authData.token) {
+      localStorage.setItem('token', authData.token);
+      localStorage.setItem('user', JSON.stringify({
+        user: authData.user,
+        token: authData.token
+      }));
+    }
+
+    return authData;
   } catch (error) {
     if (error instanceof Error) {
       throw new Error(`Error al iniciar sesión: ${error.message}`);
@@ -17,10 +30,24 @@ export const loginUser = async ({ email, password }: LoginCredentials): Promise<
   }
 };
 
+
 export const registerUser = async (userData: RegisterData): Promise<AuthResponse> => {
   try {
-    const response = await api.post<AuthResponse>('/auth/register', userData);
-    return response.data;
+    const response = await api.post<{ status: string; data: AuthResponse }>('/auth/register', userData);
+    
+    // Extract data from the response wrapper
+    const authData = response.data.data || response.data;
+    
+    // 👇 Guardar el usuario con su token en localStorage
+    if (authData && authData.token) {
+      localStorage.setItem('token', authData.token);
+      localStorage.setItem('user', JSON.stringify({
+        user: authData.user,
+        token: authData.token
+      }));
+    }
+    
+    return authData;
   } catch (error) {
     if (error instanceof Error) {
       throw new Error(`Error al registrar usuario: ${error.message}`);

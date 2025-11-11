@@ -51,8 +51,8 @@ router.delete('/activities/:id', authMiddleware, deleteActivityById);
 
 router.get('/materials', getAllMaterials);
 router.get('/materials/:id', getMaterial);
-router.post('/materials', authMiddleware, createNewMaterial);
-router.put('/materials/:id', authMiddleware, updateMaterialById);
+router.post('/materials', authMiddleware, upload.single('file'), createNewMaterial);
+router.put('/materials/:id', authMiddleware, upload.single('file'), updateMaterialById);
 router.delete('/materials/:id', authMiddleware, deleteMaterialById);
 
 
@@ -62,9 +62,9 @@ router.delete('/materials/:id', authMiddleware, deleteMaterialById);
 
 router.get('/articles', getAllArticles);
 router.get('/articles/:id', getArticle);
-router.post('/articles', upload.single('file'),createNewArticle);
-router.put('/articles/:id',upload.single('file'), updateExistingArticle);
-router.delete('/articles/:id', deleteExistingArticle);
+router.post('/articles', authMiddleware, upload.single('file'),createNewArticle);
+router.put('/articles/:id',authMiddleware, upload.single('file'),updateExistingArticle);
+router.delete('/articles/:id',authMiddleware,deleteExistingArticle);
 
 
 /* =====================================================
