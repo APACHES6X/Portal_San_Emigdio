@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict 3DXdWkxFISU3LqMxALkOOLDmcocHw4Na9t8ii8ZYcxv77op4dy1MYrqSsDO7SF0
+\restrict hWhNPXrgZoiLNh2H3l6KIh5nvm27nQB5GJeg6Ud3ua3jaPnZ6Zfaout6VBaSToJ
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.6
 
--- Started on 2025-11-11 14:37:05
+-- Started on 2025-11-14 00:48:44
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -62,7 +62,7 @@ CREATE SEQUENCE public.actividad_actividadid_seq
 ALTER SEQUENCE public.actividad_actividadid_seq OWNER TO postgres;
 
 --
--- TOC entry 5175 (class 0 OID 0)
+-- TOC entry 5198 (class 0 OID 0)
 -- Dependencies: 218
 -- Name: actividad_actividadid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -101,7 +101,7 @@ CREATE SEQUENCE public.actividadmultimedia_id_seq
 ALTER SEQUENCE public.actividadmultimedia_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5176 (class 0 OID 0)
+-- TOC entry 5199 (class 0 OID 0)
 -- Dependencies: 220
 -- Name: actividadmultimedia_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -147,7 +147,7 @@ CREATE SEQUENCE public.articulo_cientifico_articuloid_seq
 ALTER SEQUENCE public.articulo_cientifico_articuloid_seq OWNER TO postgres;
 
 --
--- TOC entry 5177 (class 0 OID 0)
+-- TOC entry 5200 (class 0 OID 0)
 -- Dependencies: 222
 -- Name: articulo_cientifico_articuloid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -186,7 +186,7 @@ CREATE SEQUENCE public.ciudad_ciudadid_seq
 ALTER SEQUENCE public.ciudad_ciudadid_seq OWNER TO postgres;
 
 --
--- TOC entry 5178 (class 0 OID 0)
+-- TOC entry 5201 (class 0 OID 0)
 -- Dependencies: 224
 -- Name: ciudad_ciudadid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -225,7 +225,7 @@ CREATE SEQUENCE public.departamento_id_seq
 ALTER SEQUENCE public.departamento_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5179 (class 0 OID 0)
+-- TOC entry 5202 (class 0 OID 0)
 -- Dependencies: 226
 -- Name: departamento_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -263,7 +263,7 @@ CREATE SEQUENCE public.empresa_empresaid_seq
 ALTER SEQUENCE public.empresa_empresaid_seq OWNER TO postgres;
 
 --
--- TOC entry 5180 (class 0 OID 0)
+-- TOC entry 5203 (class 0 OID 0)
 -- Dependencies: 228
 -- Name: empresa_empresaid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -302,13 +302,28 @@ CREATE SEQUENCE public.eps_epsid_seq
 ALTER SEQUENCE public.eps_epsid_seq OWNER TO postgres;
 
 --
--- TOC entry 5181 (class 0 OID 0)
+-- TOC entry 5204 (class 0 OID 0)
 -- Dependencies: 230
 -- Name: eps_epsid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.eps_epsid_seq OWNED BY public.eps.epsid;
 
+
+--
+-- TOC entry 267 (class 1259 OID 18437)
+-- Name: faq; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.faq (
+    id integer NOT NULL,
+    pregunta text NOT NULL,
+    respuesta text NOT NULL,
+    fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.faq OWNER TO postgres;
 
 --
 -- TOC entry 231 (class 1259 OID 18032)
@@ -340,7 +355,7 @@ CREATE SEQUENCE public.genero_generoid_seq
 ALTER SEQUENCE public.genero_generoid_seq OWNER TO postgres;
 
 --
--- TOC entry 5182 (class 0 OID 0)
+-- TOC entry 5205 (class 0 OID 0)
 -- Dependencies: 232
 -- Name: genero_generoid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -383,7 +398,7 @@ CREATE SEQUENCE public.material_educativo_materialid_seq
 ALTER SEQUENCE public.material_educativo_materialid_seq OWNER TO postgres;
 
 --
--- TOC entry 5183 (class 0 OID 0)
+-- TOC entry 5206 (class 0 OID 0)
 -- Dependencies: 234
 -- Name: material_educativo_materialid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -427,7 +442,7 @@ CREATE SEQUENCE public.multimedia_multimediaid_seq
 ALTER SEQUENCE public.multimedia_multimediaid_seq OWNER TO postgres;
 
 --
--- TOC entry 5184 (class 0 OID 0)
+-- TOC entry 5207 (class 0 OID 0)
 -- Dependencies: 236
 -- Name: multimedia_multimediaid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -470,7 +485,7 @@ CREATE SEQUENCE public.noticia_noticiaid_seq
 ALTER SEQUENCE public.noticia_noticiaid_seq OWNER TO postgres;
 
 --
--- TOC entry 5185 (class 0 OID 0)
+-- TOC entry 5208 (class 0 OID 0)
 -- Dependencies: 238
 -- Name: noticia_noticiaid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -509,7 +524,7 @@ CREATE SEQUENCE public.noticiamultimedia_id_seq
 ALTER SEQUENCE public.noticiamultimedia_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5186 (class 0 OID 0)
+-- TOC entry 5209 (class 0 OID 0)
 -- Dependencies: 240
 -- Name: noticiamultimedia_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -548,7 +563,7 @@ CREATE SEQUENCE public.pais_paisid_seq
 ALTER SEQUENCE public.pais_paisid_seq OWNER TO postgres;
 
 --
--- TOC entry 5187 (class 0 OID 0)
+-- TOC entry 5210 (class 0 OID 0)
 -- Dependencies: 242
 -- Name: pais_paisid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -597,12 +612,37 @@ CREATE SEQUENCE public.persona_personaid_seq
 ALTER SEQUENCE public.persona_personaid_seq OWNER TO postgres;
 
 --
--- TOC entry 5188 (class 0 OID 0)
+-- TOC entry 5211 (class 0 OID 0)
 -- Dependencies: 244
 -- Name: persona_personaid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.persona_personaid_seq OWNED BY public.persona.personaid;
+
+
+--
+-- TOC entry 266 (class 1259 OID 18436)
+-- Name: preguntas_frecuentes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.preguntas_frecuentes_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.preguntas_frecuentes_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5212 (class 0 OID 0)
+-- Dependencies: 266
+-- Name: preguntas_frecuentes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.preguntas_frecuentes_id_seq OWNED BY public.faq.id;
 
 
 --
@@ -655,7 +695,7 @@ CREATE SEQUENCE public.reserva_detalle_reservadetalleid_seq
 ALTER SEQUENCE public.reserva_detalle_reservadetalleid_seq OWNER TO postgres;
 
 --
--- TOC entry 5189 (class 0 OID 0)
+-- TOC entry 5213 (class 0 OID 0)
 -- Dependencies: 247
 -- Name: reserva_detalle_reservadetalleid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -680,12 +720,54 @@ CREATE SEQUENCE public.reserva_reservaid_seq
 ALTER SEQUENCE public.reserva_reservaid_seq OWNER TO postgres;
 
 --
--- TOC entry 5190 (class 0 OID 0)
+-- TOC entry 5214 (class 0 OID 0)
 -- Dependencies: 248
 -- Name: reserva_reservaid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.reserva_reservaid_seq OWNED BY public.reserva.reservaid;
+
+
+--
+-- TOC entry 265 (class 1259 OID 18426)
+-- Name: testimonios; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.testimonios (
+    id integer NOT NULL,
+    nombre_usuario character varying(100) NOT NULL,
+    correo character varying(150),
+    mensaje text NOT NULL,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    aprobado boolean DEFAULT false
+);
+
+
+ALTER TABLE public.testimonios OWNER TO postgres;
+
+--
+-- TOC entry 264 (class 1259 OID 18425)
+-- Name: testimonios_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.testimonios_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.testimonios_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5215 (class 0 OID 0)
+-- Dependencies: 264
+-- Name: testimonios_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.testimonios_id_seq OWNED BY public.testimonios.id;
 
 
 --
@@ -719,7 +801,7 @@ CREATE SEQUENCE public.tipos_documento_id_seq
 ALTER SEQUENCE public.tipos_documento_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5191 (class 0 OID 0)
+-- TOC entry 5216 (class 0 OID 0)
 -- Dependencies: 250
 -- Name: tipos_documento_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -757,7 +839,7 @@ CREATE SEQUENCE public.tipos_sangre_id_seq
 ALTER SEQUENCE public.tipos_sangre_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5192 (class 0 OID 0)
+-- TOC entry 5217 (class 0 OID 0)
 -- Dependencies: 252
 -- Name: tipos_sangre_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -795,7 +877,7 @@ CREATE SEQUENCE public.tipousuario_tipousuarioid_seq
 ALTER SEQUENCE public.tipousuario_tipousuarioid_seq OWNER TO postgres;
 
 --
--- TOC entry 5193 (class 0 OID 0)
+-- TOC entry 5218 (class 0 OID 0)
 -- Dependencies: 254
 -- Name: tipousuario_tipousuarioid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -837,7 +919,7 @@ CREATE SEQUENCE public.token_recuperacion_tokenid_seq
 ALTER SEQUENCE public.token_recuperacion_tokenid_seq OWNER TO postgres;
 
 --
--- TOC entry 5194 (class 0 OID 0)
+-- TOC entry 5219 (class 0 OID 0)
 -- Dependencies: 256
 -- Name: token_recuperacion_tokenid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -879,7 +961,7 @@ CREATE SEQUENCE public.usuario_usuarioid_seq
 ALTER SEQUENCE public.usuario_usuarioid_seq OWNER TO postgres;
 
 --
--- TOC entry 5195 (class 0 OID 0)
+-- TOC entry 5220 (class 0 OID 0)
 -- Dependencies: 263
 -- Name: usuario_usuarioid_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -966,7 +1048,7 @@ CREATE VIEW public.v_paises AS
 ALTER VIEW public.v_paises OWNER TO postgres;
 
 --
--- TOC entry 4862 (class 2604 OID 18108)
+-- TOC entry 4872 (class 2604 OID 18108)
 -- Name: actividad actividadid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -974,7 +1056,7 @@ ALTER TABLE ONLY public.actividad ALTER COLUMN actividadid SET DEFAULT nextval('
 
 
 --
--- TOC entry 4865 (class 2604 OID 18109)
+-- TOC entry 4875 (class 2604 OID 18109)
 -- Name: actividadmultimedia id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -982,7 +1064,7 @@ ALTER TABLE ONLY public.actividadmultimedia ALTER COLUMN id SET DEFAULT nextval(
 
 
 --
--- TOC entry 4866 (class 2604 OID 18110)
+-- TOC entry 4876 (class 2604 OID 18110)
 -- Name: articulo_cientifico articuloid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -990,7 +1072,7 @@ ALTER TABLE ONLY public.articulo_cientifico ALTER COLUMN articuloid SET DEFAULT 
 
 
 --
--- TOC entry 4870 (class 2604 OID 18111)
+-- TOC entry 4880 (class 2604 OID 18111)
 -- Name: ciudad ciudadid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -998,7 +1080,7 @@ ALTER TABLE ONLY public.ciudad ALTER COLUMN ciudadid SET DEFAULT nextval('public
 
 
 --
--- TOC entry 4871 (class 2604 OID 18112)
+-- TOC entry 4881 (class 2604 OID 18112)
 -- Name: departamento departamentoid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1006,7 +1088,7 @@ ALTER TABLE ONLY public.departamento ALTER COLUMN departamentoid SET DEFAULT nex
 
 
 --
--- TOC entry 4872 (class 2604 OID 18113)
+-- TOC entry 4882 (class 2604 OID 18113)
 -- Name: empresa empresaid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1014,7 +1096,7 @@ ALTER TABLE ONLY public.empresa ALTER COLUMN empresaid SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 4873 (class 2604 OID 18114)
+-- TOC entry 4883 (class 2604 OID 18114)
 -- Name: eps epsid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1022,7 +1104,15 @@ ALTER TABLE ONLY public.eps ALTER COLUMN epsid SET DEFAULT nextval('public.eps_e
 
 
 --
--- TOC entry 4875 (class 2604 OID 18115)
+-- TOC entry 4913 (class 2604 OID 18440)
+-- Name: faq id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.faq ALTER COLUMN id SET DEFAULT nextval('public.preguntas_frecuentes_id_seq'::regclass);
+
+
+--
+-- TOC entry 4885 (class 2604 OID 18115)
 -- Name: genero generoid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1030,7 +1120,7 @@ ALTER TABLE ONLY public.genero ALTER COLUMN generoid SET DEFAULT nextval('public
 
 
 --
--- TOC entry 4876 (class 2604 OID 18116)
+-- TOC entry 4886 (class 2604 OID 18116)
 -- Name: material_educativo materialid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1038,7 +1128,7 @@ ALTER TABLE ONLY public.material_educativo ALTER COLUMN materialid SET DEFAULT n
 
 
 --
--- TOC entry 4878 (class 2604 OID 18117)
+-- TOC entry 4888 (class 2604 OID 18117)
 -- Name: multimedia multimediaid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1046,7 +1136,7 @@ ALTER TABLE ONLY public.multimedia ALTER COLUMN multimediaid SET DEFAULT nextval
 
 
 --
--- TOC entry 4881 (class 2604 OID 18118)
+-- TOC entry 4891 (class 2604 OID 18118)
 -- Name: noticia noticiaid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1054,7 +1144,7 @@ ALTER TABLE ONLY public.noticia ALTER COLUMN noticiaid SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 4885 (class 2604 OID 18119)
+-- TOC entry 4895 (class 2604 OID 18119)
 -- Name: noticiamultimedia id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1062,7 +1152,7 @@ ALTER TABLE ONLY public.noticiamultimedia ALTER COLUMN id SET DEFAULT nextval('p
 
 
 --
--- TOC entry 4886 (class 2604 OID 18120)
+-- TOC entry 4896 (class 2604 OID 18120)
 -- Name: pais paisid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1070,7 +1160,7 @@ ALTER TABLE ONLY public.pais ALTER COLUMN paisid SET DEFAULT nextval('public.pai
 
 
 --
--- TOC entry 4887 (class 2604 OID 18121)
+-- TOC entry 4897 (class 2604 OID 18121)
 -- Name: persona personaid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1078,7 +1168,7 @@ ALTER TABLE ONLY public.persona ALTER COLUMN personaid SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 4888 (class 2604 OID 18122)
+-- TOC entry 4898 (class 2604 OID 18122)
 -- Name: reserva reservaid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1086,7 +1176,7 @@ ALTER TABLE ONLY public.reserva ALTER COLUMN reservaid SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 4890 (class 2604 OID 18123)
+-- TOC entry 4900 (class 2604 OID 18123)
 -- Name: reserva_detalle reservadetalleid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1094,7 +1184,15 @@ ALTER TABLE ONLY public.reserva_detalle ALTER COLUMN reservadetalleid SET DEFAUL
 
 
 --
--- TOC entry 4892 (class 2604 OID 18125)
+-- TOC entry 4910 (class 2604 OID 18429)
+-- Name: testimonios id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.testimonios ALTER COLUMN id SET DEFAULT nextval('public.testimonios_id_seq'::regclass);
+
+
+--
+-- TOC entry 4902 (class 2604 OID 18125)
 -- Name: tipos_documento id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1102,7 +1200,7 @@ ALTER TABLE ONLY public.tipos_documento ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
--- TOC entry 4893 (class 2604 OID 18126)
+-- TOC entry 4903 (class 2604 OID 18126)
 -- Name: tipos_sangre id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1110,7 +1208,7 @@ ALTER TABLE ONLY public.tipos_sangre ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
--- TOC entry 4894 (class 2604 OID 18127)
+-- TOC entry 4904 (class 2604 OID 18127)
 -- Name: tipousuario tipousuarioid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1118,7 +1216,7 @@ ALTER TABLE ONLY public.tipousuario ALTER COLUMN tipousuarioid SET DEFAULT nextv
 
 
 --
--- TOC entry 4895 (class 2604 OID 18128)
+-- TOC entry 4905 (class 2604 OID 18128)
 -- Name: token_recuperacion tokenid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1126,7 +1224,7 @@ ALTER TABLE ONLY public.token_recuperacion ALTER COLUMN tokenid SET DEFAULT next
 
 
 --
--- TOC entry 4898 (class 2604 OID 18371)
+-- TOC entry 4908 (class 2604 OID 18371)
 -- Name: usuario usuarioid; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -1134,7 +1232,7 @@ ALTER TABLE ONLY public.usuario ALTER COLUMN usuarioid SET DEFAULT nextval('publ
 
 
 --
--- TOC entry 5128 (class 0 OID 17995)
+-- TOC entry 5147 (class 0 OID 17995)
 -- Dependencies: 217
 -- Data for Name: actividad; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1148,7 +1246,7 @@ COPY public.actividad (actividadid, nombre, descripcion, fecha, hora, cupomaximo
 
 
 --
--- TOC entry 5130 (class 0 OID 18003)
+-- TOC entry 5149 (class 0 OID 18003)
 -- Dependencies: 219
 -- Data for Name: actividadmultimedia; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1158,7 +1256,7 @@ COPY public.actividadmultimedia (id, actividadid, multimediaid) FROM stdin;
 
 
 --
--- TOC entry 5132 (class 0 OID 18007)
+-- TOC entry 5151 (class 0 OID 18007)
 -- Dependencies: 221
 -- Data for Name: articulo_cientifico; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1171,7 +1269,7 @@ COPY public.articulo_cientifico (articuloid, titulo, resumen, palabrasclave, rev
 
 
 --
--- TOC entry 5134 (class 0 OID 18015)
+-- TOC entry 5153 (class 0 OID 18015)
 -- Dependencies: 223
 -- Data for Name: ciudad; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1706,7 +1804,7 @@ COPY public.ciudad (ciudadid, nombreciudad, departamentoid) FROM stdin;
 
 
 --
--- TOC entry 5136 (class 0 OID 18019)
+-- TOC entry 5155 (class 0 OID 18019)
 -- Dependencies: 225
 -- Data for Name: departamento; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1748,7 +1846,7 @@ COPY public.departamento (departamentoid, nombre, paisid) FROM stdin;
 
 
 --
--- TOC entry 5138 (class 0 OID 18023)
+-- TOC entry 5157 (class 0 OID 18023)
 -- Dependencies: 227
 -- Data for Name: empresa; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1768,7 +1866,7 @@ COPY public.empresa (empresaid, nombreempresa) FROM stdin;
 
 
 --
--- TOC entry 5140 (class 0 OID 18027)
+-- TOC entry 5159 (class 0 OID 18027)
 -- Dependencies: 229
 -- Data for Name: eps; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1792,7 +1890,17 @@ COPY public.eps (epsid, nombreeps, estado) FROM stdin;
 
 
 --
--- TOC entry 5142 (class 0 OID 18032)
+-- TOC entry 5192 (class 0 OID 18437)
+-- Dependencies: 267
+-- Data for Name: faq; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.faq (id, pregunta, respuesta, fecha_creacion) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5161 (class 0 OID 18032)
 -- Dependencies: 231
 -- Data for Name: genero; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1805,7 +1913,7 @@ COPY public.genero (generoid, nombregenero) FROM stdin;
 
 
 --
--- TOC entry 5144 (class 0 OID 18036)
+-- TOC entry 5163 (class 0 OID 18036)
 -- Dependencies: 233
 -- Data for Name: material_educativo; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1819,7 +1927,7 @@ COPY public.material_educativo (materialid, usuarioid, titulo, descripcion, tipo
 
 
 --
--- TOC entry 5146 (class 0 OID 18042)
+-- TOC entry 5165 (class 0 OID 18042)
 -- Dependencies: 235
 -- Data for Name: multimedia; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1841,7 +1949,7 @@ COPY public.multimedia (multimediaid, usuarioid, titulo, descripcion, tipoarchiv
 
 
 --
--- TOC entry 5148 (class 0 OID 18049)
+-- TOC entry 5167 (class 0 OID 18049)
 -- Dependencies: 237
 -- Data for Name: noticia; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1856,7 +1964,7 @@ COPY public.noticia (noticiaid, titulo, descripcion, fechapublicacion, usuarioid
 
 
 --
--- TOC entry 5150 (class 0 OID 18058)
+-- TOC entry 5169 (class 0 OID 18058)
 -- Dependencies: 239
 -- Data for Name: noticiamultimedia; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1866,7 +1974,7 @@ COPY public.noticiamultimedia (id, noticiaid, multimediaid) FROM stdin;
 
 
 --
--- TOC entry 5152 (class 0 OID 18062)
+-- TOC entry 5171 (class 0 OID 18062)
 -- Dependencies: 241
 -- Data for Name: pais; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1949,7 +2057,7 @@ COPY public.pais (paisid, nombrepais, prefijo_telefono) FROM stdin;
 
 
 --
--- TOC entry 5154 (class 0 OID 18066)
+-- TOC entry 5173 (class 0 OID 18066)
 -- Dependencies: 243
 -- Data for Name: persona; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1959,7 +2067,7 @@ COPY public.persona (personaid, nombres, apellidos, fechanacimiento, tiposangre,
 
 
 --
--- TOC entry 5156 (class 0 OID 18070)
+-- TOC entry 5175 (class 0 OID 18070)
 -- Dependencies: 245
 -- Data for Name: reserva; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1969,7 +2077,7 @@ COPY public.reserva (reservaid, usuarioid, fechavisita, horavisita, cantidadpers
 
 
 --
--- TOC entry 5157 (class 0 OID 18075)
+-- TOC entry 5176 (class 0 OID 18075)
 -- Dependencies: 246
 -- Data for Name: reserva_detalle; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1979,7 +2087,17 @@ COPY public.reserva_detalle (reservadetalleid, reservaid, personaid, estado) FRO
 
 
 --
--- TOC entry 5160 (class 0 OID 18085)
+-- TOC entry 5190 (class 0 OID 18426)
+-- Dependencies: 265
+-- Data for Name: testimonios; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.testimonios (id, nombre_usuario, correo, mensaje, fecha, aprobado) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5179 (class 0 OID 18085)
 -- Dependencies: 249
 -- Data for Name: tipos_documento; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -1995,7 +2113,7 @@ COPY public.tipos_documento (id, nombre, codigo) FROM stdin;
 
 
 --
--- TOC entry 5162 (class 0 OID 18089)
+-- TOC entry 5181 (class 0 OID 18089)
 -- Dependencies: 251
 -- Data for Name: tipos_sangre; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -2013,7 +2131,7 @@ COPY public.tipos_sangre (id, tipo) FROM stdin;
 
 
 --
--- TOC entry 5164 (class 0 OID 18093)
+-- TOC entry 5183 (class 0 OID 18093)
 -- Dependencies: 253
 -- Data for Name: tipousuario; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -2027,7 +2145,7 @@ COPY public.tipousuario (tipousuarioid, nombretipo) FROM stdin;
 
 
 --
--- TOC entry 5166 (class 0 OID 18097)
+-- TOC entry 5185 (class 0 OID 18097)
 -- Dependencies: 255
 -- Data for Name: token_recuperacion; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -2037,7 +2155,7 @@ COPY public.token_recuperacion (tokenid, usuario_id, codigo_verificacion, fecha_
 
 
 --
--- TOC entry 5168 (class 0 OID 18366)
+-- TOC entry 5187 (class 0 OID 18366)
 -- Dependencies: 262
 -- Data for Name: usuario; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -2047,7 +2165,7 @@ COPY public.usuario (usuarioid, personaid, tipousuarioid, email, password, fecha
 
 
 --
--- TOC entry 5196 (class 0 OID 0)
+-- TOC entry 5221 (class 0 OID 0)
 -- Dependencies: 218
 -- Name: actividad_actividadid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2056,7 +2174,7 @@ SELECT pg_catalog.setval('public.actividad_actividadid_seq', 4, true);
 
 
 --
--- TOC entry 5197 (class 0 OID 0)
+-- TOC entry 5222 (class 0 OID 0)
 -- Dependencies: 220
 -- Name: actividadmultimedia_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2065,7 +2183,7 @@ SELECT pg_catalog.setval('public.actividadmultimedia_id_seq', 1, false);
 
 
 --
--- TOC entry 5198 (class 0 OID 0)
+-- TOC entry 5223 (class 0 OID 0)
 -- Dependencies: 222
 -- Name: articulo_cientifico_articuloid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2074,7 +2192,7 @@ SELECT pg_catalog.setval('public.articulo_cientifico_articuloid_seq', 3, true);
 
 
 --
--- TOC entry 5199 (class 0 OID 0)
+-- TOC entry 5224 (class 0 OID 0)
 -- Dependencies: 224
 -- Name: ciudad_ciudadid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2083,7 +2201,7 @@ SELECT pg_catalog.setval('public.ciudad_ciudadid_seq', 528, true);
 
 
 --
--- TOC entry 5200 (class 0 OID 0)
+-- TOC entry 5225 (class 0 OID 0)
 -- Dependencies: 226
 -- Name: departamento_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2092,7 +2210,7 @@ SELECT pg_catalog.setval('public.departamento_id_seq', 32, true);
 
 
 --
--- TOC entry 5201 (class 0 OID 0)
+-- TOC entry 5226 (class 0 OID 0)
 -- Dependencies: 228
 -- Name: empresa_empresaid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2101,7 +2219,7 @@ SELECT pg_catalog.setval('public.empresa_empresaid_seq', 10, true);
 
 
 --
--- TOC entry 5202 (class 0 OID 0)
+-- TOC entry 5227 (class 0 OID 0)
 -- Dependencies: 230
 -- Name: eps_epsid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2110,7 +2228,7 @@ SELECT pg_catalog.setval('public.eps_epsid_seq', 14, true);
 
 
 --
--- TOC entry 5203 (class 0 OID 0)
+-- TOC entry 5228 (class 0 OID 0)
 -- Dependencies: 232
 -- Name: genero_generoid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2119,7 +2237,7 @@ SELECT pg_catalog.setval('public.genero_generoid_seq', 3, true);
 
 
 --
--- TOC entry 5204 (class 0 OID 0)
+-- TOC entry 5229 (class 0 OID 0)
 -- Dependencies: 234
 -- Name: material_educativo_materialid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2128,7 +2246,7 @@ SELECT pg_catalog.setval('public.material_educativo_materialid_seq', 4, true);
 
 
 --
--- TOC entry 5205 (class 0 OID 0)
+-- TOC entry 5230 (class 0 OID 0)
 -- Dependencies: 236
 -- Name: multimedia_multimediaid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2137,7 +2255,7 @@ SELECT pg_catalog.setval('public.multimedia_multimediaid_seq', 13, true);
 
 
 --
--- TOC entry 5206 (class 0 OID 0)
+-- TOC entry 5231 (class 0 OID 0)
 -- Dependencies: 238
 -- Name: noticia_noticiaid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2146,7 +2264,7 @@ SELECT pg_catalog.setval('public.noticia_noticiaid_seq', 5, true);
 
 
 --
--- TOC entry 5207 (class 0 OID 0)
+-- TOC entry 5232 (class 0 OID 0)
 -- Dependencies: 240
 -- Name: noticiamultimedia_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2155,7 +2273,7 @@ SELECT pg_catalog.setval('public.noticiamultimedia_id_seq', 1, false);
 
 
 --
--- TOC entry 5208 (class 0 OID 0)
+-- TOC entry 5233 (class 0 OID 0)
 -- Dependencies: 242
 -- Name: pais_paisid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2164,7 +2282,7 @@ SELECT pg_catalog.setval('public.pais_paisid_seq', 73, true);
 
 
 --
--- TOC entry 5209 (class 0 OID 0)
+-- TOC entry 5234 (class 0 OID 0)
 -- Dependencies: 244
 -- Name: persona_personaid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2173,7 +2291,16 @@ SELECT pg_catalog.setval('public.persona_personaid_seq', 3, true);
 
 
 --
--- TOC entry 5210 (class 0 OID 0)
+-- TOC entry 5235 (class 0 OID 0)
+-- Dependencies: 266
+-- Name: preguntas_frecuentes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.preguntas_frecuentes_id_seq', 1, false);
+
+
+--
+-- TOC entry 5236 (class 0 OID 0)
 -- Dependencies: 247
 -- Name: reserva_detalle_reservadetalleid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2182,7 +2309,7 @@ SELECT pg_catalog.setval('public.reserva_detalle_reservadetalleid_seq', 1, false
 
 
 --
--- TOC entry 5211 (class 0 OID 0)
+-- TOC entry 5237 (class 0 OID 0)
 -- Dependencies: 248
 -- Name: reserva_reservaid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2191,7 +2318,16 @@ SELECT pg_catalog.setval('public.reserva_reservaid_seq', 1, false);
 
 
 --
--- TOC entry 5212 (class 0 OID 0)
+-- TOC entry 5238 (class 0 OID 0)
+-- Dependencies: 264
+-- Name: testimonios_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.testimonios_id_seq', 1, false);
+
+
+--
+-- TOC entry 5239 (class 0 OID 0)
 -- Dependencies: 250
 -- Name: tipos_documento_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2200,7 +2336,7 @@ SELECT pg_catalog.setval('public.tipos_documento_id_seq', 6, true);
 
 
 --
--- TOC entry 5213 (class 0 OID 0)
+-- TOC entry 5240 (class 0 OID 0)
 -- Dependencies: 252
 -- Name: tipos_sangre_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2209,7 +2345,7 @@ SELECT pg_catalog.setval('public.tipos_sangre_id_seq', 8, true);
 
 
 --
--- TOC entry 5214 (class 0 OID 0)
+-- TOC entry 5241 (class 0 OID 0)
 -- Dependencies: 254
 -- Name: tipousuario_tipousuarioid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2218,7 +2354,7 @@ SELECT pg_catalog.setval('public.tipousuario_tipousuarioid_seq', 4, true);
 
 
 --
--- TOC entry 5215 (class 0 OID 0)
+-- TOC entry 5242 (class 0 OID 0)
 -- Dependencies: 256
 -- Name: token_recuperacion_tokenid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2227,7 +2363,7 @@ SELECT pg_catalog.setval('public.token_recuperacion_tokenid_seq', 1, false);
 
 
 --
--- TOC entry 5216 (class 0 OID 0)
+-- TOC entry 5243 (class 0 OID 0)
 -- Dependencies: 263
 -- Name: usuario_usuarioid_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -2236,7 +2372,7 @@ SELECT pg_catalog.setval('public.usuario_usuarioid_seq', 1, false);
 
 
 --
--- TOC entry 4903 (class 2606 OID 18131)
+-- TOC entry 4918 (class 2606 OID 18131)
 -- Name: actividad actividad_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2245,7 +2381,7 @@ ALTER TABLE ONLY public.actividad
 
 
 --
--- TOC entry 4905 (class 2606 OID 18133)
+-- TOC entry 4920 (class 2606 OID 18133)
 -- Name: actividadmultimedia actividadmultimedia_actividadid_multimediaid_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2254,7 +2390,7 @@ ALTER TABLE ONLY public.actividadmultimedia
 
 
 --
--- TOC entry 4907 (class 2606 OID 18135)
+-- TOC entry 4922 (class 2606 OID 18135)
 -- Name: actividadmultimedia actividadmultimedia_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2263,7 +2399,7 @@ ALTER TABLE ONLY public.actividadmultimedia
 
 
 --
--- TOC entry 4909 (class 2606 OID 18137)
+-- TOC entry 4924 (class 2606 OID 18137)
 -- Name: articulo_cientifico articulo_cientifico_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2272,7 +2408,7 @@ ALTER TABLE ONLY public.articulo_cientifico
 
 
 --
--- TOC entry 4911 (class 2606 OID 18139)
+-- TOC entry 4926 (class 2606 OID 18139)
 -- Name: ciudad ciudad_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2281,7 +2417,7 @@ ALTER TABLE ONLY public.ciudad
 
 
 --
--- TOC entry 4913 (class 2606 OID 18141)
+-- TOC entry 4928 (class 2606 OID 18141)
 -- Name: departamento departamento_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2290,7 +2426,7 @@ ALTER TABLE ONLY public.departamento
 
 
 --
--- TOC entry 4915 (class 2606 OID 18143)
+-- TOC entry 4930 (class 2606 OID 18143)
 -- Name: empresa empresa_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2299,7 +2435,7 @@ ALTER TABLE ONLY public.empresa
 
 
 --
--- TOC entry 4917 (class 2606 OID 18145)
+-- TOC entry 4932 (class 2606 OID 18145)
 -- Name: eps eps_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2308,7 +2444,7 @@ ALTER TABLE ONLY public.eps
 
 
 --
--- TOC entry 4919 (class 2606 OID 18147)
+-- TOC entry 4934 (class 2606 OID 18147)
 -- Name: genero genero_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2317,7 +2453,7 @@ ALTER TABLE ONLY public.genero
 
 
 --
--- TOC entry 4921 (class 2606 OID 18149)
+-- TOC entry 4936 (class 2606 OID 18149)
 -- Name: material_educativo material_educativo_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2326,7 +2462,7 @@ ALTER TABLE ONLY public.material_educativo
 
 
 --
--- TOC entry 4923 (class 2606 OID 18151)
+-- TOC entry 4938 (class 2606 OID 18151)
 -- Name: multimedia multimedia_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2335,7 +2471,7 @@ ALTER TABLE ONLY public.multimedia
 
 
 --
--- TOC entry 4925 (class 2606 OID 18153)
+-- TOC entry 4940 (class 2606 OID 18153)
 -- Name: noticia noticia_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2344,7 +2480,7 @@ ALTER TABLE ONLY public.noticia
 
 
 --
--- TOC entry 4927 (class 2606 OID 18155)
+-- TOC entry 4942 (class 2606 OID 18155)
 -- Name: noticiamultimedia noticiamultimedia_noticiaid_multimediaid_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2353,7 +2489,7 @@ ALTER TABLE ONLY public.noticiamultimedia
 
 
 --
--- TOC entry 4929 (class 2606 OID 18157)
+-- TOC entry 4944 (class 2606 OID 18157)
 -- Name: noticiamultimedia noticiamultimedia_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2362,7 +2498,7 @@ ALTER TABLE ONLY public.noticiamultimedia
 
 
 --
--- TOC entry 4931 (class 2606 OID 18159)
+-- TOC entry 4946 (class 2606 OID 18159)
 -- Name: pais pais_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2371,7 +2507,7 @@ ALTER TABLE ONLY public.pais
 
 
 --
--- TOC entry 4933 (class 2606 OID 18161)
+-- TOC entry 4948 (class 2606 OID 18161)
 -- Name: persona persona_numerodocumento_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2380,7 +2516,7 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4935 (class 2606 OID 18163)
+-- TOC entry 4950 (class 2606 OID 18163)
 -- Name: persona persona_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2389,7 +2525,16 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4939 (class 2606 OID 18165)
+-- TOC entry 4976 (class 2606 OID 18445)
+-- Name: faq preguntas_frecuentes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.faq
+    ADD CONSTRAINT preguntas_frecuentes_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4954 (class 2606 OID 18165)
 -- Name: reserva_detalle reserva_detalle_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2398,7 +2543,7 @@ ALTER TABLE ONLY public.reserva_detalle
 
 
 --
--- TOC entry 4937 (class 2606 OID 18167)
+-- TOC entry 4952 (class 2606 OID 18167)
 -- Name: reserva reserva_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2407,7 +2552,16 @@ ALTER TABLE ONLY public.reserva
 
 
 --
--- TOC entry 4941 (class 2606 OID 18171)
+-- TOC entry 4974 (class 2606 OID 18435)
+-- Name: testimonios testimonios_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.testimonios
+    ADD CONSTRAINT testimonios_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4956 (class 2606 OID 18171)
 -- Name: tipos_documento tipos_documento_codigo_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2416,7 +2570,7 @@ ALTER TABLE ONLY public.tipos_documento
 
 
 --
--- TOC entry 4943 (class 2606 OID 18173)
+-- TOC entry 4958 (class 2606 OID 18173)
 -- Name: tipos_documento tipos_documento_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2425,7 +2579,7 @@ ALTER TABLE ONLY public.tipos_documento
 
 
 --
--- TOC entry 4945 (class 2606 OID 18175)
+-- TOC entry 4960 (class 2606 OID 18175)
 -- Name: tipos_sangre tipos_sangre_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2434,7 +2588,7 @@ ALTER TABLE ONLY public.tipos_sangre
 
 
 --
--- TOC entry 4947 (class 2606 OID 18177)
+-- TOC entry 4962 (class 2606 OID 18177)
 -- Name: tipos_sangre tipos_sangre_tipo_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2443,7 +2597,7 @@ ALTER TABLE ONLY public.tipos_sangre
 
 
 --
--- TOC entry 4949 (class 2606 OID 18179)
+-- TOC entry 4964 (class 2606 OID 18179)
 -- Name: tipousuario tipousuario_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2452,7 +2606,7 @@ ALTER TABLE ONLY public.tipousuario
 
 
 --
--- TOC entry 4951 (class 2606 OID 18181)
+-- TOC entry 4966 (class 2606 OID 18181)
 -- Name: token_recuperacion token_recuperacion_codigo_verificacion_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2461,7 +2615,7 @@ ALTER TABLE ONLY public.token_recuperacion
 
 
 --
--- TOC entry 4953 (class 2606 OID 18183)
+-- TOC entry 4968 (class 2606 OID 18183)
 -- Name: token_recuperacion token_recuperacion_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2470,7 +2624,7 @@ ALTER TABLE ONLY public.token_recuperacion
 
 
 --
--- TOC entry 4955 (class 2606 OID 18373)
+-- TOC entry 4970 (class 2606 OID 18373)
 -- Name: usuario usuario_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2479,7 +2633,7 @@ ALTER TABLE ONLY public.usuario
 
 
 --
--- TOC entry 4957 (class 2606 OID 18375)
+-- TOC entry 4972 (class 2606 OID 18375)
 -- Name: usuario usuario_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2488,7 +2642,7 @@ ALTER TABLE ONLY public.usuario
 
 
 --
--- TOC entry 4958 (class 2606 OID 18188)
+-- TOC entry 4977 (class 2606 OID 18188)
 -- Name: actividadmultimedia actividadmultimedia_actividadid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2497,7 +2651,7 @@ ALTER TABLE ONLY public.actividadmultimedia
 
 
 --
--- TOC entry 4959 (class 2606 OID 18193)
+-- TOC entry 4978 (class 2606 OID 18193)
 -- Name: actividadmultimedia actividadmultimedia_multimediaid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2506,7 +2660,7 @@ ALTER TABLE ONLY public.actividadmultimedia
 
 
 --
--- TOC entry 4961 (class 2606 OID 18198)
+-- TOC entry 4980 (class 2606 OID 18198)
 -- Name: departamento departamento_paisid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2515,7 +2669,7 @@ ALTER TABLE ONLY public.departamento
 
 
 --
--- TOC entry 4960 (class 2606 OID 18203)
+-- TOC entry 4979 (class 2606 OID 18203)
 -- Name: ciudad fk_ciudad_departamento; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2524,7 +2678,7 @@ ALTER TABLE ONLY public.ciudad
 
 
 --
--- TOC entry 4967 (class 2606 OID 18208)
+-- TOC entry 4986 (class 2606 OID 18208)
 -- Name: persona fk_persona_ciudad; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2533,7 +2687,7 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4968 (class 2606 OID 18401)
+-- TOC entry 4987 (class 2606 OID 18401)
 -- Name: persona fk_persona_documento; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2542,7 +2696,7 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4969 (class 2606 OID 18213)
+-- TOC entry 4988 (class 2606 OID 18213)
 -- Name: persona fk_persona_empresa; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2551,7 +2705,7 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4970 (class 2606 OID 18218)
+-- TOC entry 4989 (class 2606 OID 18218)
 -- Name: persona fk_persona_eps; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2560,7 +2714,7 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4971 (class 2606 OID 18223)
+-- TOC entry 4990 (class 2606 OID 18223)
 -- Name: persona fk_persona_genero; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2569,7 +2723,7 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4972 (class 2606 OID 18416)
+-- TOC entry 4991 (class 2606 OID 18416)
 -- Name: persona fk_persona_sangre; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2578,7 +2732,7 @@ ALTER TABLE ONLY public.persona
 
 
 --
--- TOC entry 4976 (class 2606 OID 18376)
+-- TOC entry 4995 (class 2606 OID 18376)
 -- Name: usuario fk_usuario_persona; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2587,7 +2741,7 @@ ALTER TABLE ONLY public.usuario
 
 
 --
--- TOC entry 4977 (class 2606 OID 18381)
+-- TOC entry 4996 (class 2606 OID 18381)
 -- Name: usuario fk_usuario_tipousuario; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2596,7 +2750,7 @@ ALTER TABLE ONLY public.usuario
 
 
 --
--- TOC entry 4962 (class 2606 OID 18386)
+-- TOC entry 4981 (class 2606 OID 18386)
 -- Name: material_educativo material_usuario_fk; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2605,7 +2759,7 @@ ALTER TABLE ONLY public.material_educativo
 
 
 --
--- TOC entry 4963 (class 2606 OID 18391)
+-- TOC entry 4982 (class 2606 OID 18391)
 -- Name: multimedia multimedia_usuario_fk; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2614,7 +2768,7 @@ ALTER TABLE ONLY public.multimedia
 
 
 --
--- TOC entry 4964 (class 2606 OID 18396)
+-- TOC entry 4983 (class 2606 OID 18396)
 -- Name: noticia noticia_usuario_fk; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2623,7 +2777,7 @@ ALTER TABLE ONLY public.noticia
 
 
 --
--- TOC entry 4965 (class 2606 OID 18263)
+-- TOC entry 4984 (class 2606 OID 18263)
 -- Name: noticiamultimedia noticiamultimedia_multimediaid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2632,7 +2786,7 @@ ALTER TABLE ONLY public.noticiamultimedia
 
 
 --
--- TOC entry 4966 (class 2606 OID 18268)
+-- TOC entry 4985 (class 2606 OID 18268)
 -- Name: noticiamultimedia noticiamultimedia_noticiaid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2641,7 +2795,7 @@ ALTER TABLE ONLY public.noticiamultimedia
 
 
 --
--- TOC entry 4974 (class 2606 OID 18273)
+-- TOC entry 4993 (class 2606 OID 18273)
 -- Name: reserva_detalle reserva_detalle_personaid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2650,7 +2804,7 @@ ALTER TABLE ONLY public.reserva_detalle
 
 
 --
--- TOC entry 4975 (class 2606 OID 18278)
+-- TOC entry 4994 (class 2606 OID 18278)
 -- Name: reserva_detalle reserva_detalle_reservaid_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2659,7 +2813,7 @@ ALTER TABLE ONLY public.reserva_detalle
 
 
 --
--- TOC entry 4973 (class 2606 OID 18406)
+-- TOC entry 4992 (class 2606 OID 18406)
 -- Name: reserva reserva_usuario_fk; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2667,11 +2821,11 @@ ALTER TABLE ONLY public.reserva
     ADD CONSTRAINT reserva_usuario_fk FOREIGN KEY (usuarioid) REFERENCES public.usuario(usuarioid);
 
 
--- Completed on 2025-11-11 14:37:05
+-- Completed on 2025-11-14 00:48:44
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 3DXdWkxFISU3LqMxALkOOLDmcocHw4Na9t8ii8ZYcxv77op4dy1MYrqSsDO7SF0
+\unrestrict hWhNPXrgZoiLNh2H3l6KIh5nvm27nQB5GJeg6Ud3ua3jaPnZ6Zfaout6VBaSToJ
 
