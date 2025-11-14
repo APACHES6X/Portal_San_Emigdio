@@ -9,6 +9,7 @@ export interface Noticia {
   fechapublicacion?: Date | null;
   usuarioid?: number | null;
   estado: boolean;
+  destacada: boolean;
 }
 
 // ====== OBTENER TODAS ======
@@ -27,6 +28,13 @@ export const getNoticiaById = async (id: number): Promise<Noticia | null> => {
   );
   return res.rowCount > 0 ? res.rows[0] : null;
 };
+
+export const getNoticiaDestacada = async () => {
+  const result = await pool.query(
+    `SELECT * FROM noticia WHERE estado = true AND destacada = true ORDER BY fechapublicacion DESC LIMIT 1`
+  );
+  return result.rows[0];
+}
 
 // ====== CREAR ======
 export const createNoticia = async (data: Omit<Noticia, 'noticiaid'>): Promise<Noticia> => {

@@ -13,6 +13,13 @@ export const getActivityById = async (id: number) => {
   return result.rows[0];
 };
 
+export const getActividadDestacada = async () => {
+  const result = await pool.query(
+    `SELECT * FROM actividad WHERE destacada = true ORDER BY actividadid ASC`
+  );
+  return result.rows;
+};
+
 // Crear una nueva actividad
 export const createActivity = async (data: any) => {
   const { nombre, descripcion, fecha, hora, cupomaximo, estado } = data;
