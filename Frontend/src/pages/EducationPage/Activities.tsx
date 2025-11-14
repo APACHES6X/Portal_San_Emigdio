@@ -1,184 +1,345 @@
 import React, { useEffect, useState } from 'react';
-import { Activity } from '../../types/activity';
-import { ActivityService } from '../../services/activityService';
-import Navbar from '../../components/layout/Navbar';
+import { Plus, Edit2, Trash2, Eye, ArrowLeft, X } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { message, Spin, Popconfirm } from 'antd';
 import { usePageTheme } from '../../hooks/usePageTheme';
+import { ActivityService } from '../../services/activityService';
+import { ActivityModal } from '../../components/activities/ActivityModal';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
-import Button from '../../components/Button/Button';
 
-// 🔹 Función auxiliar para mapear el estado del backend a algo consistente
-const mapStatus = (status: string) => {
-  const s = status.toLowerCase();
-  if (s === 'pendiente') return 'upcoming';
-  if (s === 'en curso') return 'ongoing';
-  return 'completed';
-};
-
-// 🔹 Combina la fecha (ISO) y la hora (HH:mm:ss) en una sola fecha válida
-const combineFechaHora = (fechaISO: string, hora: string) => {
-  const fecha = new Date(fechaISO);
-  const [hours, minutes, seconds] = hora.split(':').map(Number);
-  fecha.setHours(hours, minutes, seconds);
-  return fecha.toISOString();
-};
-
+interface Actividad {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  tipoActividad: string;
+  archivo: string;
+}
 
 const Activities: React.FC = () => {
-  const [activities, setActivities] = useState<Activity[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  
+  const [actividades, setActividades] = useState<Actividad[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [modalLoading, setModalLoading] = useState(false);
+
+  const navigate = useNavigate();
   usePageTheme('main-pages', 'pages-educacion');
 
   useEffect(() => {
-    loadActivities();
+    loadActividades();
   }, []);
 
-  const loadActivities = async () => {
+  const loadActividades = async () => {
     try {
-      const data: any[] = await ActivityService.getAllActivities();
-      console.log('Datos recibidos del backend:', JSON.stringify(data, null, 2));
-
-      const mappedActivities: Activity[] = data.map((act) => ({
-        id: act.actividadid,
-        title: act.nombre,
-        description: act.descripcion,
-        startDate: combineFechaHora(act.fecha, act.hora),
-        endDate: combineFechaHora(act.fecha, act.hora),
-        location: 'Lugar no especificado',
-        image: '',
-        capacity: act.cupomaximo,
-        registeredCount: 0,
-        status: mapStatus(act.estado),
+      setLoading(true);
+      const data = await ActivityService.getAllActivities();
+      const actividadesTransformadas = (data as any[]).map((a: any) => ({
+        id: a.actividadid?.toString() || a.id?.toString() || '',
+        titulo: a.nombre || a.titulo || '',
+        descripcion: a.descripcion || '',
+        tipoActividad: a.tipo || 'Actividad',
+        archivo: a.urlarchivo || ''
       }));
-
-      setActivities(mappedActivities);
-      setError(null);
+      setActividades(actividadesTransformadas);
     } catch (err) {
-      setError('Error al cargar las actividades');
-      console.error('Error:', err);
+      console.error(err);
+      message.error('Error al cargar actividades');
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen">
-        <Navbar />
-        <div className="main-content flex justify-center items-center">
-          <LoadingSpinner />
-        </div>
-      </div>
-    );
-  }
+  const [showModal, setShowModal] = useState(false);
+  const [modalMode, setModalMode] = useState<'create' | 'edit' | 'view'>('create');
+  const [selectedActividad, setSelectedActividad] = useState<Actividad | null>(null);
+  const [formData, setFormData] = useState({
+    titulo: '',
+    descripcion: '',
+    tipoActividad: '',
+    archivo: ''
+  });
 
-  if (error) {
-    return (
-      <div className="min-h-screen">
-        <Navbar />
-        <div className="main-content">
-          <div className="text-center text-red-600">
-            <p>{error}</p>
-            <Button 
-              onClick={loadActivities}
-              className="mt-4"
+  const handleOpenModal = (mode: 'create' | 'edit' | 'view', actividad?: Actividad) => {
+    setModalMode(mode);
+    if (actividad) {
+      setSelectedActividad(actividad);
+      setFormData({
+        titulo: actividad.titulo,
+        descripcion: actividad.descripcion,
+        tipoActividad: actividad.tipoActividad,
+        archivo: actividad.archivo
+      });
+    } else {
+      setFormData({ titulo: '', descripcion: '', tipoActividad: '', archivo: '' });
+    }
+    setShowModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+    setSelectedActividad(null);
+    setFormData({ titulo: '', descripcion: '', tipoActividad: '', archivo: '' });
+  };
+
+  const handleSubmit = async (values: any) => {
+    if (!values.titulo || !values.descripcion || !values.tipoActividad || !values.archivo) {
+      message.error('Por favor complete todos los campos');
+      return;
+    }
+
+    setModalLoading(true);
+    try {
+      if (modalMode === 'create') {
+        const newActividad: Actividad = {
+          id: Date.now().toString(),
+          ...values
+        };
+        setActividades([...actividades, newActividad]);
+        message.success('Actividad creada exitosamente');
+      } else if (modalMode === 'edit' && selectedActividad) {
+        setActividades(actividades.map(a => 
+          a.id === selectedActividad.id ? { ...a, ...values } : a
+        ));
+        message.success('Actividad actualizada exitosamente');
+      }
+      handleCloseModal();
+    } catch (error) {
+      console.error('Error:', error);
+      message.error(modalMode === 'create' ? 'Error al crear la actividad' : 'Error al actualizar la actividad');
+    } finally {
+      setModalLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    try {
+      setActividades(actividades.filter(a => a.id !== id));
+      message.success('Actividad eliminada exitosamente');
+    } catch (error) {
+      console.error('Error:', error);
+      message.error('Error al eliminar la actividad');
+    }
+  };
+
+  if (loading && actividades.length === 0) return <LoadingSpinner />;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <button 
+              onClick={() => navigate('/dashboard')}
+              className="flex items-center text-gray-600 hover:text-gray-900 transition-colors">
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              <span className="text-sm font-medium">Volver al dashboard</span>
+            </button>
+            
+            <h1 className="text-3xl font-bold text-gray-900">Actividades</h1>
+            
+            <button
+              onClick={() => handleOpenModal('create')}
+              className="flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
             >
-              Reintentar
-            </Button>
+              <Plus className="w-5 h-5 mr-2" />
+              Nueva actividad
+            </button>
           </div>
         </div>
       </div>
-    );
-  }
 
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <div className="main-content">
-        <h1 className="secciones-main-title">Actividades Educativas</h1>
-        <p className="secciones-main-subtitle">
-          Explora nuestras actividades y únete a experiencias enriquecedoras en la naturaleza.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-          {activities.map((activity) => (
-            <div 
-              key={activity.id}
-              className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
-            >
-              {activity.image && (
-                <img
-                  src={activity.image}
-                  alt={activity.title}
-                  className="w-full h-48 object-cover"
-                />
-              )}
-              <div className="p-6">
-                <div className="flex justify-between items-start mb-4">
-                  <h3 className="text-xl font-semibold text-gray-800">
-                    {activity.title}
-                  </h3>
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    activity.status === 'upcoming' ? 'bg-green-100 text-green-800' :
-                    activity.status === 'ongoing' ? 'bg-blue-100 text-blue-800' :
-                    'bg-gray-100 text-gray-800'
-                  }`}>
-                    {activity.status === 'upcoming' ? 'Próximamente' :
-                     activity.status === 'ongoing' ? 'En curso' :
-                     'Completado'}
-                  </span>
-                </div>
-                
-                <p className="text-gray-600 mb-4">
-                  {activity.description}
-                </p>
-                
-                <div className="border-t pt-4">
-                  <div className="flex items-center text-sm text-gray-500 mb-2">
-                    <i className="far fa-calendar mr-2"></i>
-                    <span>
-                      {new Date(activity.startDate).toLocaleDateString('es-ES', {
-                        weekday: 'long',
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric'
-                        })} – {new Date(activity.startDate).toLocaleTimeString('es-ES', {
-                        hour: '2-digit',
-                        minute: '2-digit'
-                        })}
-
-                    </span>
-                  </div>
+      {/* Content */}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <Spin size="large" />
+          </div>
+        ) : actividades.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">No hay actividades disponibles.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 gap-6">
+            {actividades.map((actividad) => (
+              <div
+                key={actividad.id}
+                className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
+              >
+                <div className="p-6">
+                  <h2 className="text-xl font-bold text-gray-900 mb-4">{actividad.titulo}</h2>
                   
-                  <div className="flex items-center text-sm text-gray-500 mb-2">
-                    <i className="fas fa-map-marker-alt mr-2"></i>
-                    <span>{activity.location}</span>
+                  <div className="space-y-3 mb-8">
+                    <div className="flex items-start">
+                      <span className="text-sm font-medium text-gray-500 w-32">Descripción:</span>
+                      <span className="text-sm text-gray-700 flex-1">{actividad.descripcion}</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-sm font-medium text-gray-500 w-32">Tipo:</span>
+                      <span className="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-medium">
+                        {actividad.tipoActividad}
+                      </span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-sm font-medium text-gray-500 w-32">Recurso:</span>
+                      <span className="text-sm text-gray-700 truncate flex-1">{actividad.archivo}</span>
+                    </div>
                   </div>
-                  
-                  <div className="flex items-center text-sm text-gray-500">
-                    <i className="fas fa-users mr-2"></i>
-                    <span>{activity.registeredCount} / {activity.capacity} participantes</span>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleOpenModal('view', actividad)}
+                      className="flex-1 flex items-center justify-center px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium"
+                    >
+                      <Eye className="w-4 h-4 mr-2" />
+                      Ver
+                    </button>
+                    <button
+                      onClick={() => handleOpenModal('edit', actividad)}
+                      className="p-2.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors"
+                    >
+                      <Edit2 className="w-4 h-4" />
+                    </button>
+                    <Popconfirm
+                      title="¿Estás seguro de eliminar esta actividad?"
+                      description="Esta acción no se puede deshacer."
+                      onConfirm={() => handleDelete(actividad.id)}
+                      okText="Sí"
+                      cancelText="No"
+                    >
+                      <button
+                        className="p-2.5 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors"
+                        title="Eliminar"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </Popconfirm>
                   </div>
                 </div>
-
-                <Button 
-                  onClick={() => {/* TODO: Implementar inscripción/detalles */}}
-                  className="mt-4 w-full"
-                >
-                  {activity.status === 'upcoming' ? 'Inscribirse' : 'Ver detalles'}
-                </Button>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {activities.length === 0 && (
-          <div className="text-center text-gray-500 mt-8">
-            <p>No hay actividades disponibles en este momento.</p>
+            ))}
           </div>
         )}
       </div>
+
+      {/* Modal */}
+      {showModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center rounded-t-2xl">
+              <h2 className="text-2xl font-bold text-gray-900">
+                {modalMode === 'create' && 'Nueva Actividad'}
+                {modalMode === 'edit' && 'Editar Actividad'}
+                {modalMode === 'view' && 'Detalles de la Actividad'}
+              </h2>
+              <button
+                onClick={handleCloseModal}
+                className="text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="p-6">
+              {modalMode === 'view' ? (
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Título</label>
+                    <p className="text-gray-900 text-lg">{selectedActividad?.titulo}</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Descripción</label>
+                    <p className="text-gray-700">{selectedActividad?.descripcion}</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Tipo de Actividad</label>
+                    <span className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-medium">
+                      {selectedActividad?.tipoActividad}
+                    </span>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Recurso</label>
+                    <p className="text-gray-700">{selectedActividad?.archivo}</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Título *
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.titulo}
+                      onChange={(e) => setFormData({ ...formData, titulo: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                      placeholder="Ingrese el título de la actividad"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Descripción *
+                    </label>
+                    <textarea
+                      value={formData.descripcion}
+                      onChange={(e) => setFormData({ ...formData, descripcion: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none"
+                      placeholder="Descripción de la actividad"
+                      rows={4}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Tipo de Actividad *
+                    </label>
+                    <select
+                      value={formData.tipoActividad}
+                      onChange={(e) => setFormData({ ...formData, tipoActividad: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                    >
+                      <option value="">Seleccione un tipo</option>
+                      <option value="Taller">Taller</option>
+                      <option value="Conferencia">Conferencia</option>
+                      <option value="Excursión">Excursión</option>
+                      <option value="Seminario">Seminario</option>
+                      <option value="Práctica">Práctica</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Recurso / Enlace *
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.archivo}
+                      onChange={(e) => setFormData({ ...formData, archivo: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                      placeholder="https://ejemplo.com/recurso"
+                    />
+                  </div>
+
+                  <div className="flex gap-3 pt-4">
+                    <button
+                      onClick={handleCloseModal}
+                      className="flex-1 px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      onClick={handleSubmit}
+                      disabled={modalLoading}
+                      className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {modalLoading ? 'Guardando...' : (modalMode === 'create' ? 'Crear' : 'Guardar Cambios')}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

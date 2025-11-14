@@ -1,13 +1,38 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "../../components/layout/Navbar";
 import { Carrusel, Destacadas } from "../../components/Card/Card";
 import Button from "../../components/Button/Button";
 import { usePageTheme } from "../../hooks/usePageTheme";
+import { MaterialService } from "../../services/materialService";
+import { MaterialEducativo } from "../../types/material";
+import { message, Spin } from "antd";
 
 import carrusel2 from '../../assets/images/carrusel/placeholder2.png';
 
 function EducationPage() {
     usePageTheme('main-pages', 'pages-educacion');
+    
+    // Estado para materiales académicos
+    const [materials, setMaterials] = useState<MaterialEducativo[]>([]);
+    const [loadingMaterials, setLoadingMaterials] = useState(true);
+
+    // Cargar materiales al montar el componente
+    useEffect(() => {
+        const loadMaterials = async () => {
+            try {
+                setLoadingMaterials(true);
+                const data = await MaterialService.getAllMaterials();
+                setMaterials(data);
+            } catch (error) {
+                console.error('Error al cargar materiales:', error);
+                message.error('No se pudieron cargar los materiales académicos');
+            } finally {
+                setLoadingMaterials(false);
+            }
+        };
+
+        loadMaterials();
+    }, []);
 
     // Datos para Destacadas
     const noticiasDestacadas = [
@@ -137,7 +162,25 @@ function EducationPage() {
                 {/* SECCIÓN CARRUSEL - DEBAJO DE DESTACADAS */}
                 <h2 className="secciones-main-title">Material Académico</h2>
                 <div>
-                    <Carrusel cards={noticias} />
+                    {loadingMaterials ? (
+                        <div className="flex justify-center py-8">
+                            <Spin size="large" tip="Cargando materiales académicos..." />
+                        </div>
+                    ) : materials.length > 0 ? (
+                        <Carrusel cards={materials.map(material => ({
+                            id: material.materialid,
+                            image: material.urlarchivo || carrusel2,
+                            category: material.tipo || "Material",
+                            title: material.titulo,
+                            description: material.descripcion || "Sin descripción",
+                            participants: "Disponible",
+                            people: "Material educativo",
+                        }))} />
+                    ) : (
+                        <p className="text-center text-gray-500 py-8">
+                            No hay materiales académicos disponibles en este momento.
+                        </p>
+                    )}
                 </div>
 
                 {/* SECCIÓN CARRUSEL - DEBAJO DE DESTACADAS */}
@@ -157,4 +200,4 @@ function EducationPage() {
     );
 }
 
-export default EducationPage;
+export default EducationPage;

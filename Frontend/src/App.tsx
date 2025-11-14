@@ -14,8 +14,10 @@ import ArticlesPage from './pages/ArticlesPage/ArticlesPage';
 import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
 import Videos from './pages/MultimediaPage/Videos';
 import Fotos from './pages/MultimediaPage/Fotos';
+import PhotosPage from './pages/MultimediaPage/photos';
 import Audios from './pages/MultimediaPage/Audios';
 import NoticiaPage from './pages/NoticiaPage/NoticiaPage';
+import Deshboard from './pages/Dashboard';
 
 
 import './App.css';
@@ -43,6 +45,7 @@ const App: React.FC = () => {
           <Route path="/multimedia/videos" element={<Videos />} />
           <Route path="/multimedia/fotos" element={<Fotos />} />
           <Route path="/multimedia/audios" element={<Audios />} /> 
+          <Route path="/multimedia/photos" element={<PhotosPage />} />
 
           {/* Rutas de Noticias */}
           <Route path="/noticias" element={<NoticiaPage />} />

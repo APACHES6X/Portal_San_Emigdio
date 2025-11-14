@@ -51,9 +51,9 @@ router.delete('/activities/:id', authMiddleware, deleteActivityById);
 
 router.get('/materials', getAllMaterials);
 router.get('/materials/:id', getMaterial);
-router.post('/materials', authMiddleware, upload.single('file'), createNewMaterial);
-router.put('/materials/:id', authMiddleware, upload.single('file'), updateMaterialById);
-router.delete('/materials/:id', authMiddleware, deleteMaterialById);
+router.post('/materials', upload.single('file'), createNewMaterial);
+router.put('/materials/:id', upload.single('file'), updateMaterialById);
+router.delete('/materials/:id', deleteMaterialById);
 
 
 /* =====================================================
