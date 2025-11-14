@@ -54,12 +54,12 @@ export const MaterialService = {
 
   updateMaterial: async (id: number, formData: FormData): Promise<MaterialEducativo> => {
     try {
-      const token = localStorage.getItem('token');
+    
 
       const response = await axios.put(`${API_URL}/education/materials/${id}`, formData, {
         headers: { 
           'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${token}`,
+        
         },
       });
 
@@ -72,13 +72,10 @@ export const MaterialService = {
 
  deleteMaterial: async (id: number): Promise<void> => {
       try {
-        const token = localStorage.getItem("token");
-        if (!token) throw new Error("No token found");
+       
 
         await axios.delete(`${API_URL}/education/materials/${id}`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+         
         });
       } catch (error) {
         console.error(`Error deleting material ${id}:`, error);
