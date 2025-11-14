@@ -122,15 +122,15 @@ const useCardsData = (handleCardClick: (title: string, path?: string) => void) =
       icon: <Microscope className="w-6 h-6 text-gray-700" />, 
       title: 'Artículos Científicos', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Artículos Científicos', '/scientific-articles'),
-      path: '/scientific-articles'
+      onClick: () => handleCardClick('Artículos Científicos', 'education/articuloscientificos'),
+      path: 'education/articuloscientificos'
     },
     { 
       icon: <GraduationCap className="w-6 h-6 text-gray-700" />, 
       title: 'Capacitaciones', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Capacitaciones', '/trainings'),
-      path: '/trainings'
+      onClick: () => handleCardClick('Capacitaciones', 'education/capacitaciones'),
+      path: 'education/capacitaciones'
     },
   ];
 
@@ -139,8 +139,8 @@ const useCardsData = (handleCardClick: (title: string, path?: string) => void) =
       icon: <PlayCircle className="w-6 h-6 text-gray-700" />, 
       title: 'Videos', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Videos', 'multimedia/videos'),
-      path: 'multimedia/videos'
+      onClick: () => handleCardClick('Videos', 'multimedia/videos-dashboard'),
+      path: 'multimedia/videos-dashboard'
     },
     { 
       icon: <Camera className="w-6 h-6 text-gray-700" />, 
@@ -153,8 +153,8 @@ const useCardsData = (handleCardClick: (title: string, path?: string) => void) =
       icon: <Headphones className="w-6 h-6 text-gray-700" />, 
       title: 'Audios', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Audios', '/audios'),
-      path: '/audios'
+      onClick: () => handleCardClick('Audios', '/multimedia/audios-dashboard'),
+      path: '/multimedia/audios-dashboard'
     },
   ];
 
@@ -163,22 +163,22 @@ const useCardsData = (handleCardClick: (title: string, path?: string) => void) =
       icon: <Globe className="w-6 h-6 text-gray-700" />, 
       title: 'Ambientales', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Ambientales', '/environmental-news'),
-      path: '/environmental-news'
+      onClick: () => handleCardClick('Ambientales', '/noticias/ambiental-dashboard'),
+      path: '/noticias/ambiental-dashboard'
     },
     { 
       icon: <Calendar className="w-6 h-6 text-gray-700" />, 
       title: 'Eventos', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Eventos', '/events'),
-      path: '/events'
+      onClick: () => handleCardClick('Eventos', '/noticias/eventos-dashboard'),
+      path: '/noticias/eventos-dashboard'
     },
     { 
       icon: <UsersRound className="w-6 h-6 text-gray-700" />, 
       title: 'Comunidad', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Comunidad', '/community'),
-      path: '/community'
+      onClick: () => handleCardClick('Comunidad', '/noticias/comunidad-dashboard'),
+      path: '/noticias/comunidad-dashboard'
     },
   ];
 
@@ -225,11 +225,12 @@ const createEqualHeightColumns = (cards: Card[], maxCount: number) => {
 const Dashboard: React.FC = () => {
   const { activeMenu, setActiveMenu, handleCardClick } = useNavigation();
   const { educacionCards, multimediaCards, noticiasCards } = useCardsData(handleCardClick);
+  const navigate = useNavigate();
 
   const menuItems: MenuItem[] = [
     { icon: <Database className="w-5 h-5 text-gray-300" />, label: 'Crud', active: true },
     { icon: <ChartColumn className="w-5 h-5 text-gray-600" />, label: 'Impacto ambiental', active: false },
-    { icon: <Settings className="w-5 h-5 text-gray-600" />, label: 'Ajustes', active: false },
+
   ];
 
   // Encontrar el número máximo de cards en cualquier sección
@@ -262,7 +263,12 @@ const Dashboard: React.FC = () => {
           {menuItems.map((item, idx) => (
             <button
               key={idx}
-              onClick={() => setActiveMenu(item.label.toLowerCase())}
+              onClick={() => {
+                setActiveMenu(item.label.toLowerCase());
+                if (item.label === 'Impacto ambiental') {
+                  navigate('/estadistica-ambiental/metricas');
+                }
+              }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl mb-2 transition-all duration-200 ${
                 item.active
                   ? 'bg-gradient-to-r from-gray-800 to-gray-900 text-white shadow-lg shadow-gray-800/30'

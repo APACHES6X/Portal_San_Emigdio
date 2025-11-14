@@ -17,7 +17,7 @@ router.get('/', getAllNoticias);
 router.get('/:id', getNoticia);
 
 // POST /api/news - crear noticia (requiere auth)
-router.post('/', authMiddleware, createNewNoticia);
+router.post('/', createNewNoticia);
 
 // PUT /api/news/:id - actualizar noticia (requiere auth)
 router.put('/:id', authMiddleware, updateNoticiaById);

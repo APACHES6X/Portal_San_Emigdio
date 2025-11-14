@@ -443,8 +443,18 @@
     background-size: cover;
 }
 
-  
+  /* Fondo gris para Activities - sin verde, sin imagen */
+  body.activities-page {
+    background: #f3f4f6;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
 
+  /* Ocultar el overlay de blur en activities-page */
+  body.activities-page::before {
+    display: none;
+  }
 
   /* Asegurar que no haya imagen de fondo en las páginas principales */
   body.main-page::before {

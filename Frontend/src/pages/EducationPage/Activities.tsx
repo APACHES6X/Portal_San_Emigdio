@@ -21,7 +21,7 @@ const Activities: React.FC = () => {
   const [modalLoading, setModalLoading] = useState(false);
 
   const navigate = useNavigate();
-  usePageTheme('main-pages', 'pages-educacion');
+  usePageTheme('activities-page');
 
   useEffect(() => {
     loadActividades();
