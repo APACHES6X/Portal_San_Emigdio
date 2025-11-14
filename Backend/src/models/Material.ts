@@ -12,6 +12,13 @@ export const getMaterialById = async (id: number) => {
   return result.rows[0];
 };
 
+export const getMaterialDestacado = async () => {
+  const result = await pool.query(
+    `SELECT * FROM material_educativo WHERE destacada = true ORDER BY materialid ASC`
+  );
+  return result.rows;
+}
+
 // ====== CREAR NUEVO MATERIAL ======
 export const createMaterial = async (data: any) => {
   const { usuarioid, titulo, descripcion, tipo, urlarchivo } = data;
