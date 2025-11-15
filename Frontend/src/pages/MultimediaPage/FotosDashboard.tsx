@@ -3,18 +3,18 @@ import { Plus, Edit2, Trash2, Eye, ArrowLeft, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { message, Spin, Popconfirm } from 'antd';
 import { usePageTheme } from '../../hooks/usePageTheme';
-import { photoService } from '../../services/photoService';
+import { fotoService } from '../../services/fotoService';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 
-interface PhotoItem {
+interface FotoItem {
   id: string;
   title: string;
   description: string;
   url: string;
 }
 
-const PhotosPage: React.FC = () => {
-  const [photos, setPhotos] = useState<PhotoItem[]>([]);
+const FotosPage: React.FC = () => {
+  const [fotos, setFotos] = useState<FotoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalLoading, setModalLoading] = useState(false);
 
@@ -22,20 +22,20 @@ const PhotosPage: React.FC = () => {
   usePageTheme('main-pages', 'pages-multimedia');
 
   useEffect(() => {
-    loadPhotos();
+    loadFotos();
   }, []);
 
-  const loadPhotos = async () => {
+  const loadFotos = async () => {
     try {
       setLoading(true);
-      const data = await photoService.getAll();
+      const data = await fotoService.getAll();
       const transformed = (data || []).map((p: any) => ({
         id: p.photoid?.toString() || p.id?.toString() || '',
         title: p.title || p.nombre || '',
         description: p.description || p.resumen || '',
         url: p.url || p.urlarchivo || ''
       }));
-      setPhotos(transformed);
+      setFotos(transformed);
     } catch (err) {
       console.error(err);
       message.error('Error al cargar fotos');
@@ -46,14 +46,14 @@ const PhotosPage: React.FC = () => {
 
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState<'create' | 'edit' | 'view'>('create');
-  const [selectedPhoto, setSelectedPhoto] = useState<PhotoItem | null>(null);
+  const [selectedFoto, setSelectedFoto] = useState<FotoItem | null>(null);
   const [formData, setFormData] = useState({ title: '', description: '', url: '' });
 
-  const handleOpenModal = (mode: 'create' | 'edit' | 'view', photo?: PhotoItem) => {
+  const handleOpenModal = (mode: 'create' | 'edit' | 'view', foto?: FotoItem) => {
     setModalMode(mode);
-    if (photo) {
-      setSelectedPhoto(photo);
-      setFormData({ title: photo.title, description: photo.description, url: photo.url });
+    if (foto) {
+      setSelectedFoto(foto);
+      setFormData({ title: foto.title, description: foto.description, url: foto.url });
     } else {
       setFormData({ title: '', description: '', url: '' });
     }
@@ -62,7 +62,7 @@ const PhotosPage: React.FC = () => {
 
   const handleCloseModal = () => {
     setShowModal(false);
-    setSelectedPhoto(null);
+    setSelectedFoto(null);
     setFormData({ title: '', description: '', url: '' });
   };
 
@@ -81,15 +81,15 @@ const PhotosPage: React.FC = () => {
       };
 
       if (modalMode === 'create') {
-        await photoService.create(payload);
+        await fotoService.create(payload);
         message.success('Foto creada exitosamente');
-      } else if (modalMode === 'edit' && selectedPhoto) {
-        const id = parseInt(selectedPhoto.id);
-        await photoService.update(id, payload);
+      } else if (modalMode === 'edit' && selectedFoto) {
+        const id = parseInt(selectedFoto.id);
+        await fotoService.update(id, payload);
         message.success('Foto actualizada exitosamente');
       }
 
-      await loadPhotos();
+      await loadFotos();
       handleCloseModal();
     } catch (error) {
       console.error('Error:', error);
@@ -102,8 +102,8 @@ const PhotosPage: React.FC = () => {
   const handleDelete = async (id: string) => {
     try {
       const numId = parseInt(id);
-      await photoService.delete(numId);
-      await loadPhotos();
+      await fotoService.delete(numId);
+      await loadFotos();
       message.success('Foto eliminada exitosamente');
     } catch (error) {
       console.error('Error:', error);
@@ -141,41 +141,41 @@ const PhotosPage: React.FC = () => {
 
       {/* Content */}
       <div className="max-w-7xl mx-auto px-6 py-8">
-        {photos.length === 0 ? (
+        {fotos.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-gray-500 text-lg">No hay fotos disponibles.</p>
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-6">
-            {photos.map((p) => (
+            {fotos.map((f) => (
               <div
-                key={p.id}
+                key={f.id}
                 className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
               >
                 <div className="p-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">{p.title}</h2>
+                  <h2 className="text-xl font-bold text-gray-900 mb-4">{f.title}</h2>
                   
                   <div className="space-y-3 mb-8">
                     <div className="flex items-start">
                       <span className="text-sm font-medium text-gray-500 w-32">Descripción:</span>
-                      <span className="text-sm text-gray-700 flex-1">{p.description}</span>
+                      <span className="text-sm text-gray-700 flex-1">{f.description}</span>
                     </div>
                     <div className="flex items-center">
                       <span className="text-sm font-medium text-gray-500 w-32">Ver:</span>
-                      <a className="text-sm text-blue-600 truncate flex-1" href={p.url} target="_blank" rel="noreferrer">Abrir foto</a>
+                      <a className="text-sm text-blue-600 truncate flex-1" href={f.url} target="_blank" rel="noreferrer">Abrir foto</a>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => handleOpenModal('view', p)}
+                      onClick={() => handleOpenModal('view', f)}
                       className="flex-1 flex items-center justify-center px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium"
                     >
                       <Eye className="w-4 h-4 mr-2" />
                       Ver
                     </button>
                     <button
-                      onClick={() => handleOpenModal('edit', p)}
+                      onClick={() => handleOpenModal('edit', f)}
                       className="p-2.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -183,7 +183,7 @@ const PhotosPage: React.FC = () => {
                     <Popconfirm
                       title="¿Estás seguro de eliminar esta foto?"
                       description="Esta acción no se puede deshacer."
-                      onConfirm={() => handleDelete(p.id)}
+                      onConfirm={() => handleDelete(f.id)}
                       okText="Sí"
                       cancelText="No"
                     >
@@ -225,15 +225,15 @@ const PhotosPage: React.FC = () => {
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Título</label>
-                    <p className="text-gray-900 text-lg">{selectedPhoto?.title}</p>
+                    <p className="text-gray-900 text-lg">{selectedFoto?.title}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Descripción</label>
-                    <p className="text-gray-700">{selectedPhoto?.description}</p>
+                    <p className="text-gray-700">{selectedFoto?.description}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Foto</label>
-                    <a className="text-blue-600" href={selectedPhoto?.url} target="_blank" rel="noreferrer">Abrir foto</a>
+                    <a className="text-blue-600" href={selectedFoto?.url} target="_blank" rel="noreferrer">Abrir foto</a>
                   </div>
                 </div>
               ) : (
@@ -296,4 +296,4 @@ const PhotosPage: React.FC = () => {
   );
 };
 
-export default PhotosPage;
+export default FotosPage;

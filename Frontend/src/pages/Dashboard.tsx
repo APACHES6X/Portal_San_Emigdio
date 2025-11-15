@@ -146,8 +146,8 @@ const useCardsData = (handleCardClick: (title: string, path?: string) => void) =
       icon: <Camera className="w-6 h-6 text-gray-700" />, 
       title: 'Fotos', 
       color: 'from-gray-100 to-gray-200 border border-gray-300',
-      onClick: () => handleCardClick('Fotos', 'multimedia/photos'),
-      path: 'multimedia/photos'
+      onClick: () => handleCardClick('Fotos', 'multimedia/fotos-dashboard'),
+      path: 'multimedia/fotos-dashboard'
     },
     { 
       icon: <Headphones className="w-6 h-6 text-gray-700" />, 

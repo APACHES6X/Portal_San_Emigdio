@@ -8,41 +8,29 @@ import ForgotPassword from './pages/auth/ForgotPassword';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/profile/Profile';
 
+/* Páginas de Educación */
 import EducationPage from './pages/EducationPage/EducationPage';
-
 import Activities from './pages/EducationPage/Activities';
-
 import Materials from './pages/EducationPage/Materials';
-
 import ArticlesPage from './pages/ArticlesPage/ArticlesPage';
 import ArticleScientifics from './pages/EducationPage/articleScientifics';
-
-
 import Capacitaciones from './pages/EducationPage/Capacitaciones';
 
-
+/* Páginas de Multimedia */
 import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
-
-
-import MultimediaPageCRUD from './pages/MultimediaPage/MultimediaPageCRUD';
-
+import MultimediaCrud from './pages/MultimediaPage/MultimediaCrud';
 import Videos from './pages/MultimediaPage/Videos';
 import VideosDashboard from './pages/MultimediaPage/VideosDashboard';
-
 import Fotos from './pages/MultimediaPage/Fotos';
-import PhotosPage from './pages/MultimediaPage/photosDashboard';
-
+import FotosDashboard from './pages/MultimediaPage/FotosDashboard';
 import Audios from './pages/MultimediaPage/Audios';
 import AudiosDashboard from './pages/MultimediaPage/AudiosDashboard';
 
+/* Páginas de Noticias */
 import NoticiaPage from './pages/NoticiaPage/NoticiaPage';
 import AmbientalDashboard from './pages/NoticiaPage/AmbientalDashboard';
 import EventosDashboard from './pages/NoticiaPage/EventosDashboard';
 import ComunidadDashboard from './pages/NoticiaPage/ComunidadDashboard';
-
-
-
-import Deshboard from './pages/Dashboard';
 import MetricasAmbiental from './pages/EstadisticaAmbiental/MetricasAmbiental';
 
 
@@ -71,11 +59,11 @@ const App: React.FC = () => {
 
           {/* Rutas de Multimedia */}
           <Route path="/multimedia" element={<MultimediaPage />} />
-          <Route path="/multimedia/admin" element={<MultimediaPageCRUD />} />
+          <Route path="/multimedia/admin" element={<MultimediaCrud />} />
           <Route path="/multimedia/videos" element={<Videos />} />
           <Route path="/multimedia/fotos" element={<Fotos />} />
           <Route path="/multimedia/audios" element={<Audios />} /> 
-          <Route path="/multimedia/photos" element={<PhotosPage />} />
+          <Route path="/multimedia/fotos-dashboard" element={<FotosDashboard />} />
           <Route path="/multimedia/videos-dashboard" element={<VideosDashboard />} />
           <Route path="/multimedia/audios-dashboard" element={<AudiosDashboard />} />
 
@@ -91,8 +79,6 @@ const App: React.FC = () => {
           {/* Rutas protegidas */}
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<Profile />} />
-
-         
 
         </Routes>
       </AuthProvider>

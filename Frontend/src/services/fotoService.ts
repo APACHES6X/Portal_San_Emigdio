@@ -2,19 +2,19 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
-export const photoService = {
+export const fotoService = {
   getAll: async (): Promise<any[]> => {
     try {
-      const res = await axios.get(`${API_URL}/multimedia/photos`);
+      const res = await axios.get(`${API_URL}/multimedia/fotos-dashboard`);
       return res.data.data || [];
     } catch (error) {
-      console.error('Error fetching photos:', error);
+      console.error('Error fetching fotos:', error);
       throw error;
     }
   },
 
   getById: async (id: number): Promise<any> => {
-    const res = await axios.get(`${API_URL}/multimedia/photos/${id}`);
+    const res = await axios.get(`${API_URL}/multimedia/fotos-dashboard/${id}`);
     return res.data.data;
   },
 
@@ -29,7 +29,7 @@ export const photoService = {
         }
       }
     });
-    const res = await axios.post(`${API_URL}/multimedia/photos`, formData, {
+    const res = await axios.post(`${API_URL}/multimedia/fotos-dashboard`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     });
     return res.data.data;
@@ -46,13 +46,13 @@ export const photoService = {
         }
       }
     });
-    const res = await axios.put(`${API_URL}/multimedia/photos/${id}`, formData, {
+    const res = await axios.put(`${API_URL}/multimedia/fotos-dashboard/${id}`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     });
     return res.data.data;
   },
 
   delete: async (id: number): Promise<void> => {
-    await axios.delete(`${API_URL}/multimedia/photos/${id}`);
+    await axios.delete(`${API_URL}/multimedia/fotos-dashboard/${id}`);
   }
 };
