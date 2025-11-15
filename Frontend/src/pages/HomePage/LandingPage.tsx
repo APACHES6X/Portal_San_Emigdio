@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
+import { motion } from 'framer-motion';
 import logoSanEmigdio from '../../assets/images/Logo_San_Emigdio.png';
 import Navbar from '../../components/layout/Navbar';
 import ImageCarousel from '../../components/ui/ImageCarousel';
@@ -13,55 +14,110 @@ const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   
   // Mantener el hook de tema
-  usePageTheme('main-pages', 'pages-landing');
+  usePageTheme('main-pages', 'page-landing');
 
   // Imágenes del carrusel - cargadas automáticamente
   const carruselImages = getAllCarouselImages();
 
-  // Scroll to top cuando se carga la página
+  // Restaurar la posición de scroll al recargar o volver a la página
   useEffect(() => {
-    // Scroll inmediato
-    window.scrollTo(0, 0);
-    
-    // Scroll suave después de un pequeño delay
-    const timer = setTimeout(() => {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth'
-      });
-    }, 100);
+    const STORAGE_KEY = 'landing_scrollY';
 
-    // Limpiar timer al desmontar
+    const restore = () => {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const y = parseInt(saved, 10) || 0;
+        // restaurar inmediatamente y también en el próximo frame por si faltan imágenes
+        window.scrollTo({ top: y, left: 0, behavior: 'auto' });
+        requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: 'auto' }));
+      }
+    };
+
+    let debounceId: number | undefined;
+    const saveDebounced = () => {
+      if (debounceId) window.clearTimeout(debounceId);
+      debounceId = window.setTimeout(() => {
+        try { sessionStorage.setItem(STORAGE_KEY, String(window.scrollY)); } catch {}
+      }, 120);
+    };
+
+    // Intentar restaurar al montar y tras una breve espera
+    restore();
+    const retryId = window.setTimeout(restore, 350);
+    window.addEventListener('load', restore);
+
+    // Guardar durante el scroll y antes de salir
+    window.addEventListener('scroll', saveDebounced, { passive: true });
+    window.addEventListener('beforeunload', saveDebounced);
+    window.addEventListener('pagehide', saveDebounced);
+
     return () => {
-      clearTimeout(timer);
+      if (debounceId) window.clearTimeout(debounceId);
+      window.clearTimeout(retryId);
+      window.removeEventListener('load', restore);
+      window.removeEventListener('scroll', saveDebounced as EventListener);
+      window.removeEventListener('beforeunload', saveDebounced as EventListener);
+      window.removeEventListener('pagehide', saveDebounced as EventListener);
     };
   }, []);
 
   return (
     <div className="min-h-screen">
       <Navbar />
+      {/* Header */}
       <section className="main-content">
         <div className="container mx-auto px-app-md">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="py-app-3xl">
-              <div className="w-[146px] h-[146px] mx-auto mb-app-lg bg-white rounded-3xl flex items-center justify-center shadow-lg">
+            <motion.div
+              className="py-app-3xl"
+              initial="hidden"
+              animate="visible"
+              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.15 } } }}
+            >
+              <motion.div
+                className="relative overflow-visible w-[180px] h-[180px] sm:w-[200px] sm:h-[200px] md:w-[220px] md:h-[220px] mx-auto mb-app-lg rounded-2xl flex items-center justify-center"
+                variants={{ hidden: { opacity: 0, y: 30, scale: 0.96 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 1.1, ease: 'easeOut' } } }}
+              >
+                <div className="pointer-events-none absolute -inset-2 rounded-[88px] bg-white/10 blur-lg"></div>
                 <img
                   src={logoSanEmigdio}
                   alt="Logo San Emigdio"
-                  className="w-[134px] h-[134px] object-contain"
-                  width={134}
-                  height={134}
+                  className="w-[168px] h-[168px] sm:w-[188px] sm:h-[188px] md:w-[208px] md:h-[208px] object-contain"
+                  width={208}
+                  height={208}
                 />
-              </div>
-              <h1 className="secciones-main-title">
+              </motion.div>
+              <motion.h1
+                className="secciones-main-title"
+                variants={{ hidden: { opacity: 0, y: 24, scale: 0.985 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: 'easeOut' } } }}
+              >
                 Portal CEA San Emigdio
-              </h1>
-              <p className="secciones-main-subtitle">
-                Centro de Educación Ambiental y Conservación
-              </p>
-            </div>
+              </motion.h1>
+              <motion.p
+                className="secciones-main-subtitle"
+                variants={{ hidden: { opacity: 0, y: 20, scale: 0.985 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.75, ease: 'easeOut' } } }}
+              >
+                Centro de Educación Ambiental San Emigdio
+              </motion.p>
+            </motion.div>
           </div>
+        </div>
+      </section>
+
+
+      {/* Carrusel de Imágenes */}
+      <section className="relative w-full pt-7 pb-12 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-35 sm:px-9 md:px-18 lg:px-12">
+          <ImageCarousel
+            images={carruselImages}
+            autoPlay={true}
+            autoPlayInterval={5000}
+            showControls={true}
+            showDots={false} /* Aqui desactiva o activa los puntos del card */
+            showMultiple={true}
+            visibleSlides={3}
+           
+          />
         </div>
       </section>
 
@@ -77,15 +133,13 @@ const LandingPage: React.FC = () => {
             </h2>
 
             <div>
-              <p className="secciones-main-subtitle">
+              <p className="text-app-lg text-gray-600 mb-app-lg leading-app-relaxed">
                 El Centro de Educación Ambiental San Emigdio nació como un proyecto de conservación 
                 y educación ambiental en el corazón de la región. Desde sus inicios, ha sido un 
                 espacio dedicado a la protección de la biodiversidad local y la formación de 
                 conciencia ambiental en la comunidad.
-                
-                <br />
-                <br />
-
+              </p>
+              <p className="text-app-lg text-gray-600 leading-app-relaxed">
                 A lo largo de los años, hemos desarrollado programas educativos, actividades de 
                 conservación y espacios de aprendizaje que conectan a las personas con la naturaleza, 
                 promoviendo un futuro más sostenible y consciente con nuestro entorno natural.
@@ -123,96 +177,9 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Pie de página */}
-      <footer className="secciones-main-title">
-        <div className="container mx-auto px-app-md">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-app-3xl">
-              {/* Columna izquierda - Información de contacto */}
-              <div>
-                <h3 className="text-app-2xl font-app-bold mb-app-lg footer-title">San Emigdio CVC</h3>
-                
-                <div className="space-y-app-sm mb-app-lg">
-                  <p className="text-app-base footer-text">
-                    Cra. 56 #11-36 Santiago de Cali<br />
-                    Valle del Cauca, Colombia
-                  </p>
-                  <p className="text-app-base footer-text">
-                    correo@sanemigdioejemplo.com
-                  </p>
-                  <p className="text-app-base footer-text">
-                    Llámanos: +57 310 4045223
-                  </p>
-                </div>
+      {/* Footer */}
+      <Footer />
 
-                {/* Iconos de redes sociales */}
-                <div className="flex space-x-app-sm">
-                  <a
-                    href="#"
-                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
-                    aria-label="Facebook"
-                  >
-                    <Facebook size={20} />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
-                    aria-label="Twitter"
-                  >
-                    <Twitter size={20} />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
-                    aria-label="Instagram"
-                  >
-                    <Instagram size={20} />
-                  </a>
-                  <a
-                    href="#"
-                    className="w-10 h-10 footer-social-bg rounded-lg flex items-center justify-center text-white hover:bg-teal-500 transition-colors duration-300"
-                    aria-label="YouTube"
-                  >
-                    <Youtube size={20} />
-                  </a>
-                </div>
-              </div>
-
-              {/* Columna derecha - Navegación */}
-              <div>
-                <h3 className="text-app-2xl font-app-bold mb-app-lg footer-title">Navega</h3>
-                
-                <nav className="space-y-app-sm">
-                  <a
-                    href="/educacion"
-                    className="block text-app-base footer-link"
-                  >
-                    Educación
-                  </a>
-                  <a
-                    href="/multimedia"
-                    className="block text-app-base footer-link"
-                  >
-                    Multimedia
-                  </a>
-                  <a
-                    href="/noticias"
-                    className="block text-app-base footer-link"
-                  >
-                    Noticias
-                  </a>
-                  <a
-                    href="/contacto"
-                    className="block text-app-base footer-link"
-                  >
-                    Contacto
-                  </a>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

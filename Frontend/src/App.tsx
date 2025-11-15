@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
-import LandingPage from './pages/LandingPage';
+import LandingPage from './pages/HomePage/LandingPage';
 import Login from './pages/auth/Login';
 import UserTypeSelect from './pages/auth/UserTypeSelect';
 import RegisterVisitante from './pages/auth/register/RegisterVisitante';
