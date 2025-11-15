@@ -57,20 +57,20 @@ export const VideoCard: React.FC<VideoCardProps> = ({ videoUrl, title, descripti
 
 
 //Tarjetas de Fotos 
-interface PhotoCardProps {
+interface FotoCardProps {
   imageUrl: string;
   title: string;
   description: string;
 }
 
-export const PhotoCard: React.FC<PhotoCardProps> = ({
+export const FotoCard: React.FC<FotoCardProps> = ({
   imageUrl,
   title,
   description,
 }) => {
   return (
-    <div className="photo-card">
-      <img className="photo-img" src={imageUrl} alt={title} />
+    <div className="foto-card">
+      <img className="foto-img" src={imageUrl} alt={title} />
 
       {title && <h3 className="video-title">{title}</h3>}
       {description && <p className="video-description">{description}</p>}

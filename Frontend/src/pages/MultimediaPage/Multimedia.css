@@ -166,7 +166,7 @@
 }
 
 /* Tarjeta individual de foto */
-.photo-card {
+.foto-card {
   background: #ffffff;
   border-radius: 18px;
   padding: 14px;
@@ -180,13 +180,13 @@
 }
 
 /* Hover en tarjeta de foto */
-.photo-card:hover {
+.foto-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 6px 22px rgba(0,0,0,0.20);
 }
 
 /* Imagen dentro de la tarjeta */
-.photo-img {
+.foto-img {
   width: 100%;             /* ocupa todo el ancho de la tarjeta */
   aspect-ratio: 16 / 9;    /* proporción de 16:9 */
   border-radius: 12px;     /* esquinas redondeadas */
@@ -210,11 +210,11 @@
     padding: 0 12px;
   }
 
-  .photo-card {
+  .foto-card {
     max-width: 100%;            /* tarjeta ocupa todo el ancho */
   }
 
-  .photo-img {
+  .foto-img {
     border-radius: 10px;        /* esquinas ligeramente menores */
   }
 }

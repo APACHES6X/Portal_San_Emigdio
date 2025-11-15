@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Button from "../../components/Button/Button";
-import MultimediaCard, { VideoCard, PhotoCard} from "./MultimediaCard";
+import MultimediaCard, { VideoCard, FotoCard} from "./MultimediaCard";
 import Footer from "../../components/footer/footer";
 
 function MultimediaPage() {
@@ -66,9 +66,9 @@ function MultimediaPage() {
           </div>
 
           <div className="fotos-container">
-            <PhotoCard imageUrl="https://i.guim.co.uk/img/static/sys-images/Technology/Pix/pictures/2011/12/9/1323423965401/Minecraft-007.jpg?width=465&dpr=1&s=none&crop=none" title="Jardines" description="Belleza natural 🌿" />
-            <PhotoCard imageUrl="https://weekend-bucket.s3.amazonaws.com/small_Parque_San_Pio_9_3b12bf5652.jpg" title="Sendero" description="Conectando vida 🌱" />
-            <PhotoCard imageUrl="https://cvc.gov.co/sites/default/files/2020-04/094%20%20%285%29.jpg" title="Zona Picnic" description="Familia 🍃" />
+            <FotoCard imageUrl="https://i.guim.co.uk/img/static/sys-images/Technology/Pix/pictures/2011/12/9/1323423965401/Minecraft-007.jpg?width=465&dpr=1&s=none&crop=none" title="Jardines" description="Belleza natural 🌿" />
+            <FotoCard imageUrl="https://weekend-bucket.s3.amazonaws.com/small_Parque_San_Pio_9_3b12bf5652.jpg" title="Sendero" description="Conectando vida 🌱" />
+            <FotoCard imageUrl="https://cvc.gov.co/sites/default/files/2020-04/094%20%20%285%29.jpg" title="Zona Picnic" description="Familia 🍃" />
           </div>
         </div>
 

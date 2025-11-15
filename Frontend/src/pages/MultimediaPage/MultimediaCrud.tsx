@@ -6,10 +6,10 @@ import { usePageTheme } from '../../hooks/usePageTheme';
 import { MultimediaItem } from '../../types/multimedia';
 import { MultimediaService } from '../../services/multimediaService';
 import { MultimediaModal } from '../../components/multimedia/MultimediaModal';
-import styles from './MultimediaPage.module.css';
+import styles from './MultimediaCrud.module.css';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 
-const MultimediaPageCRUD: React.FC = () => {
+const MultimediaCrud: React.FC = () => {
   const [multimedia, setMultimedia] = useState<MultimediaItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalLoading, setModalLoading] = useState(false);
@@ -240,4 +240,4 @@ const MultimediaPageCRUD: React.FC = () => {
   );
 };
 
-export default MultimediaPageCRUD;
+export default MultimediaCrud;
