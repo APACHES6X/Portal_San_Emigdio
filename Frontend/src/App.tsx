@@ -23,6 +23,9 @@ import Capacitaciones from './pages/EducationPage/Capacitaciones';
 
 import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
 
+
+import MultimediaPageCRUD from './pages/MultimediaPage/MultimediaPageCRUD';
+
 import Videos from './pages/MultimediaPage/Videos';
 import VideosDashboard from './pages/MultimediaPage/VideosDashboard';
 
@@ -68,6 +71,7 @@ const App: React.FC = () => {
 
           {/* Rutas de Multimedia */}
           <Route path="/multimedia" element={<MultimediaPage />} />
+          <Route path="/multimedia/admin" element={<MultimediaPageCRUD />} />
           <Route path="/multimedia/videos" element={<Videos />} />
           <Route path="/multimedia/fotos" element={<Fotos />} />
           <Route path="/multimedia/audios" element={<Audios />} /> 

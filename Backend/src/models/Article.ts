@@ -13,6 +13,13 @@ export const getArticleById = async (id: number) => {
   return result.rows[0];
 };
 
+export const getArticleDestacado = async () => {
+  const result = await pool.query(
+    `SELECT * FROM articulo_cientifico WHERE destacada = true ORDER BY articuloid ASC`
+  );
+  return result.rows;
+}
+
 // Crear un nuevo artículo
 export const createArticle = async (data: any) => {
   const { titulo, resumen, palabrasclave, revista, urlarchivo, tipoarchivo, estado } = data;
