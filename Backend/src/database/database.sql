@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict hWhNPXrgZoiLNh2H3l6KIh5nvm27nQB5GJeg6Ud3ua3jaPnZ6Zfaout6VBaSToJ
+\restrict tdHwz2bmgeaSIHG06Fs8e9ESgALAprRO5jS4gMRWi2udqcy2kGNonLRQ1XfSWVA
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.6
 
--- Started on 2025-11-14 00:48:44
+-- Started on 2025-11-15 13:23:58
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -1238,10 +1238,8 @@ ALTER TABLE ONLY public.usuario ALTER COLUMN usuarioid SET DEFAULT nextval('publ
 --
 
 COPY public.actividad (actividadid, nombre, descripcion, fecha, hora, cupomaximo, estado, destacada) FROM stdin;
-1	Taller de compostaje	Aprender a transformar residuos orgánicos en compost para jardines y huertos	2025-11-01	10:00:00	20	Pendiente	f
 2	Ruta de observación de aves	Recorrido guiado para identificar aves locales y su comportamiento	2025-11-02	08:30:00	15	Pendiente	f
-3	Charla sobre conservación de ecosistemas	Conocer la importancia de proteger bosques y humedales	2025-11-03	19:00:00	50	Pendiente	f
-4	Taller de reciclaje creativo	Transformar materiales reciclables en objetos útiles y decorativos	2025-11-04	14:00:00	30	Pendiente	f
+1	Taller de compota	Aprender a transformar residuos orgánicos en compost para jardines y huertos	2025-11-25	10:00:00	5	Cancelada	f
 \.
 
 
@@ -1264,7 +1262,6 @@ COPY public.actividadmultimedia (id, actividadid, multimediaid) FROM stdin;
 COPY public.articulo_cientifico (articuloid, titulo, resumen, palabrasclave, revista, fechasubida, urlarchivo, tipoarchivo, estado, destacada) FROM stdin;
 1	Impacto de la contaminación plástica en ríos locales	Estudio sobre cómo los desechos plásticos afectan la fauna y flora de ríos de la región.	plásticos, contaminación, ríos, biodiversidad	Revista de Ciencias Ambientales	2025-10-23 09:00:00	https://ejemplo.org/articulos/plasticos_rio.pdf	PDF	Pendiente	f
 2	Reforestación urbana: efectos en la biodiversidad y calidad del aire	Análisis de los beneficios de plantar árboles en zonas urbanas para la fauna local y reducción de CO2.	reforestación, biodiversidad, aire, urbanismo	Revista de Ecología Urbana	2025-10-23 11:00:00	https://ejemplo.org/articulos/reforestacion_urbana.pdf	PDF	Pendiente	f
-3	Educación ambiental en escuelas: estrategias y resultados	Informe sobre programas de educación ambiental en colegios y su impacto en hábitos sostenibles de los estudiantes.	educación ambiental, escuelas, sostenibilidad, hábitos	Revista de Educación y Medio Ambiente	2025-10-23 13:00:00	https://ejemplo.org/articulos/educacion_ambiental.pdf	PDF	Pendiente	f
 \.
 
 
@@ -1896,6 +1893,10 @@ COPY public.eps (epsid, nombreeps, estado) FROM stdin;
 --
 
 COPY public.faq (id, pregunta, respuesta, fecha_creacion) FROM stdin;
+1	¿Cómo puedo recuperar mi contraseña?	Puedes recuperar tu contraseña haciendo clic en el enlace "¿Olvidaste tu contraseña?" en la página de inicio de sesión.	2025-11-15 09:44:47.731472
+2	¿Dónde puedo ver el estado de mi solicitud?	Puedes ver el estado desde tu panel de usuario, en la sección "Mis solicitudes".	2025-11-15 09:44:47.731472
+3	¿Cómo contacto con soporte técnico?	Puedes enviar un mensaje al correo soporte@example.com o usar el chat en vivo disponible en la plataforma.	2025-11-15 09:44:47.731472
+4	¿Puedo actualizar mis datos personales?	Sí, puedes actualizar tu información desde el menú "Perfil", en la sección de configuración.	2025-11-15 09:44:47.731472
 \.
 
 
@@ -1919,10 +1920,10 @@ COPY public.genero (generoid, nombregenero) FROM stdin;
 --
 
 COPY public.material_educativo (materialid, usuarioid, titulo, descripcion, tipo, urlarchivo, destacada) FROM stdin;
-1	\N	Guía de reciclaje doméstico	Manual práctico para enseñar a niños y adultos a separar y reciclar residuos en casa.	PDF	https://ejemplo.org/materiales/reciclaje_domestico.pdf	f
 2	\N	Fichas de biodiversidad local	Conjunto de fichas ilustrativas sobre la flora y fauna del Valle del Cauca.	Imagen/PDF	https://ejemplo.org/materiales/biodiversidad_local.pdf	f
 3	\N	Taller virtual sobre compostaje	Video educativo que enseña cómo convertir restos orgánicos en compost de manera sencilla.	Video	https://ejemplo.org/materiales/compostaje_taller.mp4	f
 4	\N	Cartilla de ahorro de agua	Material didáctico para escuelas sobre la importancia del uso responsable del agua y estrategias para conservarla.	PDF	https://ejemplo.org/materiales/ahorro_agua.pdf	f
+1	\N	Guía de aguapanela	Manual práctico para enseñar a niños y adultos a separar y reciclar residuos en casa.	PDF	https://ejemplo.org/materiales/reciclaje_domestico.pdf	f
 \.
 
 
@@ -2093,6 +2094,9 @@ COPY public.reserva_detalle (reservadetalleid, reservaid, personaid, estado) FRO
 --
 
 COPY public.testimonios (id, nombre_usuario, correo, mensaje, fecha, aprobado) FROM stdin;
+1	Carlos Gómez	carlosg@example.com	Excelente servicio, quedé muy satisfecho.	2025-11-15 09:43:24.287046	t
+2	María Rodríguez	marodri@example.com	La atención fue buena pero podría mejorar en tiempos de respuesta.	2025-11-15 09:43:24.287046	f
+3	Juan Pérez	juanp@example.com	Muy recomendado, rápido y confiable.	2025-11-15 09:43:24.287046	t
 \.
 
 
@@ -2296,7 +2300,7 @@ SELECT pg_catalog.setval('public.persona_personaid_seq', 3, true);
 -- Name: preguntas_frecuentes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.preguntas_frecuentes_id_seq', 1, false);
+SELECT pg_catalog.setval('public.preguntas_frecuentes_id_seq', 4, true);
 
 
 --
@@ -2323,7 +2327,7 @@ SELECT pg_catalog.setval('public.reserva_reservaid_seq', 1, false);
 -- Name: testimonios_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.testimonios_id_seq', 1, false);
+SELECT pg_catalog.setval('public.testimonios_id_seq', 3, true);
 
 
 --
@@ -2821,11 +2825,11 @@ ALTER TABLE ONLY public.reserva
     ADD CONSTRAINT reserva_usuario_fk FOREIGN KEY (usuarioid) REFERENCES public.usuario(usuarioid);
 
 
--- Completed on 2025-11-14 00:48:44
+-- Completed on 2025-11-15 13:23:59
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict hWhNPXrgZoiLNh2H3l6KIh5nvm27nQB5GJeg6Ud3ua3jaPnZ6Zfaout6VBaSToJ
+\unrestrict tdHwz2bmgeaSIHG06Fs8e9ESgALAprRO5jS4gMRWi2udqcy2kGNonLRQ1XfSWVA
 
