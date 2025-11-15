@@ -8,11 +8,14 @@ import { ActivityModal } from '../../components/activities/ActivityModal';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 
 interface Actividad {
-  id: string;
-  titulo: string;
+  actividadid: number;
+  nombre: string;
   descripcion: string;
-  tipoActividad: string;
-  archivo: string;
+  fecha?: string;
+  hora?: string;
+  cupomaximo?: number;
+  estado?: string;
+  destacada?: boolean;
 }
 
 const Activities: React.FC = () => {
@@ -31,16 +34,10 @@ const Activities: React.FC = () => {
     try {
       setLoading(true);
       const data = await ActivityService.getAllActivities();
-      const actividadesTransformadas = (data as any[]).map((a: any) => ({
-        id: a.actividadid?.toString() || a.id?.toString() || '',
-        titulo: a.nombre || a.titulo || '',
-        descripcion: a.descripcion || '',
-        tipoActividad: a.tipo || 'Actividad',
-        archivo: a.urlarchivo || ''
-      }));
-      setActividades(actividadesTransformadas);
+      console.log('✅ Activities loaded:', data);
+      setActividades(data as any);
     } catch (err) {
-      console.error(err);
+      console.error('❌ Error loading activities:', err);
       message.error('Error al cargar actividades');
     } finally {
       setLoading(false);
@@ -51,10 +48,12 @@ const Activities: React.FC = () => {
   const [modalMode, setModalMode] = useState<'create' | 'edit' | 'view'>('create');
   const [selectedActividad, setSelectedActividad] = useState<Actividad | null>(null);
   const [formData, setFormData] = useState({
-    titulo: '',
+    nombre: '',
     descripcion: '',
-    tipoActividad: '',
-    archivo: ''
+    fecha: '',
+    hora: '',
+    cupomaximo: 0,
+    estado: 'Pendiente'
   });
 
   const handleOpenModal = (mode: 'create' | 'edit' | 'view', actividad?: Actividad) => {
@@ -62,13 +61,15 @@ const Activities: React.FC = () => {
     if (actividad) {
       setSelectedActividad(actividad);
       setFormData({
-        titulo: actividad.titulo,
+        nombre: actividad.nombre,
         descripcion: actividad.descripcion,
-        tipoActividad: actividad.tipoActividad,
-        archivo: actividad.archivo
+        fecha: actividad.fecha || '',
+        hora: actividad.hora || '',
+        cupomaximo: actividad.cupomaximo || 0,
+        estado: actividad.estado || 'Pendiente'
       });
     } else {
-      setFormData({ titulo: '', descripcion: '', tipoActividad: '', archivo: '' });
+      setFormData({ nombre: '', descripcion: '', fecha: '', hora: '', cupomaximo: 0, estado: 'Pendiente' });
     }
     setShowModal(true);
   };
@@ -76,28 +77,24 @@ const Activities: React.FC = () => {
   const handleCloseModal = () => {
     setShowModal(false);
     setSelectedActividad(null);
-    setFormData({ titulo: '', descripcion: '', tipoActividad: '', archivo: '' });
+    setFormData({ nombre: '', descripcion: '', fecha: '', hora: '', cupomaximo: 0, estado: 'Pendiente' });
   };
 
-  const handleSubmit = async (values: any) => {
-    if (!values.titulo || !values.descripcion || !values.tipoActividad || !values.archivo) {
-      message.error('Por favor complete todos los campos');
+  const handleSubmit = async () => {
+    if (!formData.nombre || !formData.descripcion) {
+      message.error('Por favor complete los campos obligatorios (Nombre y Descripción)');
       return;
     }
 
     setModalLoading(true);
     try {
       if (modalMode === 'create') {
-        const newActividad: Actividad = {
-          id: Date.now().toString(),
-          ...values
-        };
-        setActividades([...actividades, newActividad]);
+        await ActivityService.createActivity(formData);
+        await loadActividades();
         message.success('Actividad creada exitosamente');
       } else if (modalMode === 'edit' && selectedActividad) {
-        setActividades(actividades.map(a => 
-          a.id === selectedActividad.id ? { ...a, ...values } : a
-        ));
+        await ActivityService.updateActivity(selectedActividad.actividadid, formData);
+        await loadActividades();
         message.success('Actividad actualizada exitosamente');
       }
       handleCloseModal();
@@ -109,9 +106,10 @@ const Activities: React.FC = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: number) => {
     try {
-      setActividades(actividades.filter(a => a.id !== id));
+      await ActivityService.deleteActivity(id);
+      await loadActividades();
       message.success('Actividad eliminada exitosamente');
     } catch (error) {
       console.error('Error:', error);
@@ -161,26 +159,42 @@ const Activities: React.FC = () => {
           <div className="grid grid-cols-3 gap-6">
             {actividades.map((actividad) => (
               <div
-                key={actividad.id}
+                key={actividad.actividadid}
                 className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
               >
                 <div className="p-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">{actividad.titulo}</h2>
+                  <h2 className="text-xl font-bold text-gray-900 mb-4">{actividad.nombre}</h2>
                   
                   <div className="space-y-3 mb-8">
                     <div className="flex items-start">
                       <span className="text-sm font-medium text-gray-500 w-32">Descripción:</span>
                       <span className="text-sm text-gray-700 flex-1">{actividad.descripcion}</span>
                     </div>
+                    {actividad.fecha && (
+                      <div className="flex items-center">
+                        <span className="text-sm font-medium text-gray-500 w-32">Fecha:</span>
+                        <span className="text-sm text-gray-700">
+                          {new Date(actividad.fecha).toLocaleDateString('es-ES')}
+                        </span>
+                      </div>
+                    )}
+                    {actividad.hora && (
+                      <div className="flex items-center">
+                        <span className="text-sm font-medium text-gray-500 w-32">Hora:</span>
+                        <span className="text-sm text-gray-700">{actividad.hora}</span>
+                      </div>
+                    )}
+                    {actividad.cupomaximo && (
+                      <div className="flex items-center">
+                        <span className="text-sm font-medium text-gray-500 w-32">Cupo máximo:</span>
+                        <span className="text-sm text-gray-700">{actividad.cupomaximo}</span>
+                      </div>
+                    )}
                     <div className="flex items-center">
-                      <span className="text-sm font-medium text-gray-500 w-32">Tipo:</span>
+                      <span className="text-sm font-medium text-gray-500 w-32">Estado:</span>
                       <span className="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-medium">
-                        {actividad.tipoActividad}
+                        {actividad.estado || 'Pendiente'}
                       </span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-sm font-medium text-gray-500 w-32">Recurso:</span>
-                      <span className="text-sm text-gray-700 truncate flex-1">{actividad.archivo}</span>
                     </div>
                   </div>
 
@@ -201,7 +215,7 @@ const Activities: React.FC = () => {
                     <Popconfirm
                       title="¿Estás seguro de eliminar esta actividad?"
                       description="Esta acción no se puede deshacer."
-                      onConfirm={() => handleDelete(actividad.id)}
+                      onConfirm={() => handleDelete(actividad.actividadid)}
                       okText="Sí"
                       cancelText="No"
                     >
@@ -242,36 +256,52 @@ const Activities: React.FC = () => {
               {modalMode === 'view' ? (
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Título</label>
-                    <p className="text-gray-900 text-lg">{selectedActividad?.titulo}</p>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Nombre</label>
+                    <p className="text-gray-900 text-lg">{selectedActividad?.nombre}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Descripción</label>
                     <p className="text-gray-700">{selectedActividad?.descripcion}</p>
                   </div>
+                  {selectedActividad?.fecha && (
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Fecha</label>
+                      <p className="text-gray-700">
+                        {new Date(selectedActividad.fecha).toLocaleDateString('es-ES')}
+                      </p>
+                    </div>
+                  )}
+                  {selectedActividad?.hora && (
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Hora</label>
+                      <p className="text-gray-700">{selectedActividad.hora}</p>
+                    </div>
+                  )}
+                  {selectedActividad?.cupomaximo && (
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-1">Cupo Máximo</label>
+                      <p className="text-gray-700">{selectedActividad.cupomaximo}</p>
+                    </div>
+                  )}
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Tipo de Actividad</label>
+                    <label className="block text-sm font-semibold text-gray-700 mb-1">Estado</label>
                     <span className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-medium">
-                      {selectedActividad?.tipoActividad}
+                      {selectedActividad?.estado || 'Pendiente'}
                     </span>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Recurso</label>
-                    <p className="text-gray-700">{selectedActividad?.archivo}</p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-5">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Título *
+                      Nombre *
                     </label>
                     <input
                       type="text"
-                      value={formData.titulo}
-                      onChange={(e) => setFormData({ ...formData, titulo: e.target.value })}
+                      value={formData.nombre}
+                      onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                      placeholder="Ingrese el título de la actividad"
+                      placeholder="Ingrese el nombre de la actividad"
                     />
                   </div>
 
@@ -290,33 +320,56 @@ const Activities: React.FC = () => {
 
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Tipo de Actividad *
+                      Fecha
                     </label>
-                    <select
-                      value={formData.tipoActividad}
-                      onChange={(e) => setFormData({ ...formData, tipoActividad: e.target.value })}
+                    <input
+                      type="date"
+                      value={formData.fecha}
+                      onChange={(e) => setFormData({ ...formData, fecha: e.target.value })}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                    >
-                      <option value="">Seleccione un tipo</option>
-                      <option value="Taller">Taller</option>
-                      <option value="Conferencia">Conferencia</option>
-                      <option value="Excursión">Excursión</option>
-                      <option value="Seminario">Seminario</option>
-                      <option value="Práctica">Práctica</option>
-                    </select>
+                    />
                   </div>
 
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Recurso / Enlace *
+                      Hora
                     </label>
                     <input
-                      type="text"
-                      value={formData.archivo}
-                      onChange={(e) => setFormData({ ...formData, archivo: e.target.value })}
+                      type="time"
+                      value={formData.hora}
+                      onChange={(e) => setFormData({ ...formData, hora: e.target.value })}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                      placeholder="https://ejemplo.com/recurso"
                     />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Cupo Máximo
+                    </label>
+                    <input
+                      type="number"
+                      value={formData.cupomaximo}
+                      onChange={(e) => setFormData({ ...formData, cupomaximo: parseInt(e.target.value) || 0 })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                      placeholder="Ej: 30"
+                      min="0"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Estado
+                    </label>
+                    <select
+                      value={formData.estado}
+                      onChange={(e) => setFormData({ ...formData, estado: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                    >
+                      <option value="Pendiente">Pendiente</option>
+                      <option value="En Curso">En Curso</option>
+                      <option value="Finalizada">Finalizada</option>
+                      <option value="Cancelada">Cancelada</option>
+                    </select>
                   </div>
 
                   <div className="flex gap-3 pt-4">
