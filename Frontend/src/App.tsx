@@ -7,18 +7,44 @@ import RegisterVisitante from './pages/auth/register/RegisterVisitante';
 import ForgotPassword from './pages/auth/ForgotPassword';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/profile/Profile';
+
 import EducationPage from './pages/EducationPage/EducationPage';
+
 import Activities from './pages/EducationPage/Activities';
+
 import Materials from './pages/EducationPage/Materials';
+
 import ArticlesPage from './pages/ArticlesPage/ArticlesPage';
+import ArticleScientifics from './pages/EducationPage/articleScientifics';
+
+
+import Capacitaciones from './pages/EducationPage/Capacitaciones';
+
+
 import MultimediaPage from './pages/MultimediaPage/MultimediaPage';
+
+
 import MultimediaPageCRUD from './pages/MultimediaPage/MultimediaPageCRUD';
+
 import Videos from './pages/MultimediaPage/Videos';
+import VideosDashboard from './pages/MultimediaPage/VideosDashboard';
+
 import Fotos from './pages/MultimediaPage/Fotos';
-import PhotosPage from './pages/MultimediaPage/photos';
+import PhotosPage from './pages/MultimediaPage/photosDashboard';
+
 import Audios from './pages/MultimediaPage/Audios';
+import AudiosDashboard from './pages/MultimediaPage/AudiosDashboard';
+
 import NoticiaPage from './pages/NoticiaPage/NoticiaPage';
+import AmbientalDashboard from './pages/NoticiaPage/AmbientalDashboard';
+import EventosDashboard from './pages/NoticiaPage/EventosDashboard';
+import ComunidadDashboard from './pages/NoticiaPage/ComunidadDashboard';
+
+
+
 import Deshboard from './pages/Dashboard';
+import MetricasAmbiental from './pages/EstadisticaAmbiental/MetricasAmbiental';
+
 
 
 import './App.css';
@@ -40,6 +66,8 @@ const App: React.FC = () => {
           <Route path="/education/activities" element={<Activities />} />
           <Route path="/education/materials" element={<Materials />} />
           <Route path="/education/articles" element={<ArticlesPage />} />
+          <Route path="/education/articuloscientificos" element={<ArticleScientifics />} />
+          <Route path="/education/capacitaciones" element={<Capacitaciones />} />
 
           {/* Rutas de Multimedia */}
           <Route path="/multimedia" element={<MultimediaPage />} />
@@ -48,13 +76,24 @@ const App: React.FC = () => {
           <Route path="/multimedia/fotos" element={<Fotos />} />
           <Route path="/multimedia/audios" element={<Audios />} /> 
           <Route path="/multimedia/photos" element={<PhotosPage />} />
+          <Route path="/multimedia/videos-dashboard" element={<VideosDashboard />} />
+          <Route path="/multimedia/audios-dashboard" element={<AudiosDashboard />} />
 
           {/* Rutas de Noticias */}
           <Route path="/noticias" element={<NoticiaPage />} />
+          <Route path="/noticias/ambiental-dashboard" element={<AmbientalDashboard />} />
+          <Route path="/noticias/eventos-dashboard" element={<EventosDashboard />} />
+          <Route path="/noticias/comunidad-dashboard" element={<ComunidadDashboard />} />
+
+           {/* Ruta de métrica ambiental */}
+          <Route path="/estadistica-ambiental/metricas" element={<MetricasAmbiental />} />
 
           {/* Rutas protegidas */}
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<Profile />} />
+
+         
+
         </Routes>
       </AuthProvider>
     </Router>

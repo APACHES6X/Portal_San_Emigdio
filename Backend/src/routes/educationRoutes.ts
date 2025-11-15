@@ -39,9 +39,9 @@ const router = Router();
 
 router.get('/activities', getAllActivities);
 router.get('/activities/:id', getActivity);
-router.post('/activities', authMiddleware, createNewActivity);
-router.put('/activities/:id', authMiddleware, updateActivityById);
-router.delete('/activities/:id', authMiddleware, deleteActivityById);
+router.post('/activities', createNewActivity);
+router.put('/activities/:id',  updateActivityById);
+router.delete('/activities/:id',  deleteActivityById);
 
 
 
