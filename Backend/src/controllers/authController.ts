@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { User, LoginCredentials, RegisterData } from '../types';
 import { query } from '../database';
+import { bloodTypeToId, getBloodTypeErrorMessage } from '../utils/bloodTypeMapper';
 
 export const login = async (req: Request<{}, {}, LoginCredentials>, res: Response) => {
   try {
@@ -124,6 +125,28 @@ export const register = async (req: Request<{}, {}, RegisterData>, res: Response
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
+    // Convertir campos numéricos
+    const generoidInt = parseInt(generoid as any);
+    const tipodocumentoidInt = parseInt(tipodocumentoid as any);
+    const ciudadidInt = parseInt(ciudadid as any);
+    const epsInt = eps ? parseInt(eps as any) : null;
+    const empresaidInt = empresaid ? parseInt(empresaid as any) : null;
+    const tipousuarioidInt = parseInt(tipousuarioid as any);
+
+    // Validar campos numéricos básicos
+    if ([generoidInt, tipodocumentoidInt, ciudadidInt, tipousuarioidInt].some(isNaN)) {
+      return res.status(400).json({ status: 'error', message: 'Campos numéricos inválidos' });
+    }
+
+    // Convertir tipo de sangre usando el helper
+    const tiposangreInt = bloodTypeToId(tiposangre);
+    
+    if (tiposangreInt === null) {
+      return res.status(400).json({
+        status: 'error',
+        message: getBloodTypeErrorMessage(tiposangre)
+      });
+    }
 
     // Crear nueva persona
     const personaInsert = `
@@ -132,25 +155,12 @@ export const register = async (req: Request<{}, {}, RegisterData>, res: Response
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
       RETURNING personaid
     `;
-
-    const generoidInt = parseInt(generoid as any);
-    const tipodocumentoidInt = parseInt(tipodocumentoid as any);
-    const ciudadidInt = parseInt(ciudadid as any);
-    const epsInt = eps ? parseInt(eps as any) : null;
-    const empresaidInt = empresaid ? parseInt(empresaid as any) : null;
-    const tipousuarioidInt = parseInt(tipousuarioid as any);
-
-    // Validar
-    if ([generoidInt, tipodocumentoidInt, ciudadidInt, tipousuarioidInt].some(isNaN)) {
-      return res.status(400).json({ status: 'error', message: 'Campos numéricos inválidos' });
-    }
-
         
     const personaResult = await query(personaInsert, [
       nombres,
       apellidos,
       fechanacimiento,
-      tiposangre,
+      tiposangreInt, // Ahora usa el ID numérico
       epsInt,
       generoidInt,
       tipodocumentoidInt,
@@ -168,7 +178,7 @@ export const register = async (req: Request<{}, {}, RegisterData>, res: Response
       RETURNING usuarioid, email
     `;
     
-    const userResult = await query(userInsert, [personaId, tipousuarioid, email, hashedPassword]);
+    const userResult = await query(userInsert, [personaId, tipousuarioidInt, email, hashedPassword]);
     const newUser = userResult.rows[0];
 
     // Generar token
