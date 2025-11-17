@@ -9,7 +9,7 @@
 FRONTEND (http://localhost:5173)
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                                                                              │
-│  1. Usuario accede a /register/visitante                                    │
+│  1. Usuario accede a /register/visitante  hola                                  │
 │     ↓                                                                        │
 │  2. RegisterVisitante.tsx muestra formulario (5 pasos)                      │
 │     ├─ Paso 1: Información Personal                                         │
