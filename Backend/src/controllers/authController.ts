@@ -61,10 +61,19 @@ export const login = async (req: Request<{}, {}, LoginCredentials>, res: Respons
       { expiresIn: '24h' }
     );
 
+    // Configurar cookie HTTP-only
+    res.cookie('authToken', token, {
+      httpOnly: true,           // No accesible via JavaScript
+      secure: process.env.NODE_ENV === 'production', // Solo HTTPS en producción
+      sameSite: 'lax',         // Protección CSRF
+      maxAge: 24 * 60 * 60 * 1000, // 24 horas en milisegundos
+      path: '/'                // Cookie disponible en toda la app
+    });
+
+    // NO enviar token en el body, solo datos del usuario
     res.json({
       status: 'success',
       data: { 
-        token, 
         user: { 
           id: user.usuarioid,
           name: `${user.nombres} ${user.apellidos}`.trim(),
@@ -192,10 +201,19 @@ export const register = async (req: Request<{}, {}, RegisterData>, res: Response
       { expiresIn: '24h' }
     );
 
+    // Configurar cookie HTTP-only
+    res.cookie('authToken', token, {
+      httpOnly: true,           // No accesible via JavaScript
+      secure: process.env.NODE_ENV === 'production', // Solo HTTPS en producción
+      sameSite: 'lax',         // Protección CSRF
+      maxAge: 24 * 60 * 60 * 1000, // 24 horas en milisegundos
+      path: '/'                // Cookie disponible en toda la app
+    });
+
+    // NO enviar token en el body, solo datos del usuario
     res.status(201).json({
       status: 'success',
       data: { 
-        token, 
         user: { 
           id: newUser.usuarioid,
           name: nombres + ' ' + apellidos,
@@ -219,6 +237,73 @@ export const verifyEmail = async (req: Request, res: Response) => {
     status: 'error',
     message: 'Not implemented'
   });
+};
+
+export const logout = async (req: Request, res: Response) => {
+  try {
+    // Limpiar cookie de autenticación
+    res.clearCookie('authToken', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/'
+    });
+
+    res.json({
+      status: 'success',
+      message: 'Sesión cerrada correctamente'
+    });
+  } catch (error) {
+    console.error('Error en logout:', error);
+    res.status(500).json({
+      status: 'error',
+      message: 'Error al cerrar sesión'
+    });
+  }
+};
+
+export const checkAuth = async (req: Request & { user?: any }, res: Response) => {
+  try {
+    // El middleware authMiddleware ya validó el token
+    // Buscar información completa del usuario
+    const userQuery = `
+      SELECT u.usuarioid, u.email, u.personaid, u.tipousuarioid,
+            t.nombretipo as usertype, p.nombres, p.apellidos
+      FROM usuario u
+      LEFT JOIN tipousuario t ON u.tipousuarioid = t.tipousuarioid
+      LEFT JOIN persona p ON u.personaid = p.personaid
+      WHERE u.usuarioid = $1
+    `;
+
+    const userResult = await query(userQuery, [req.user?.id]);
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Usuario no encontrado'
+      });
+    }
+
+    const user = userResult.rows[0];
+
+    res.json({
+      status: 'success',
+      data: {
+        user: {
+          id: user.usuarioid,
+          name: `${user.nombres} ${user.apellidos}`.trim(),
+          email: user.email,
+          usertype: user.usertype || 'visitante'
+        }
+      }
+    });
+  } catch (error) {
+    console.error('Error en checkAuth:', error);
+    res.status(500).json({
+      status: 'error',
+      message: 'Error al verificar autenticación'
+    });
+  }
 };
 
 export const forgotPassword = async (req: Request, res: Response) => {
