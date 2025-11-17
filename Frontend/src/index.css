@@ -1,0 +1,891 @@
+/* ============================================
+ * PORTAL CEA SAN EMIGDIO - GLOBAL STYLES
+ * Sistema de diseño unificado basado en el sistema de auth
+ * ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+/* =============================================================================
+ * TIPOGRAFIA / ESTILOS DE SECCIONES (EDUCACIÓN, MULTIMEDIA, NOTICIAS, CONTACTO)===============================================================================*/
+
+:root{
+
+  /*Estilos del Boton de las secciones ()*/
+  --button-bg: #ffffff;
+  --button-color: #333333;
+  --button-radius: 20px;
+  --button-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  --button-hover-bg: #f0f0f0;
+  
+  
+  /* Variables globales para disposición flex */
+  --flex-display: flex;
+  --flex-justify: center;
+  --flex-gap: 2rem; /* equivale a gap-8 */
+
+  
+  /*Fondo degradado de la pagina de incio y secciones*/
+  /*Estilos del Boton de las secciones */
+    --button-bg: #ffffff;
+    --button-color: #333333;
+    --button-radius: 20px;
+    --button-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    --button-hover-bg: #f0f0f0;
+    
+    
+    /* Variables globales para disposición flex */
+    --flex-display: flex;
+    --flex-justify: center;
+    --flex-gap: 2rem; /* equivale a gap-8 */
+  
+    /*Fondo degradado de la pagina de incio y secciones*/
+
+  --secciones-bg-gradient:linear-gradient(135deg, 
+    #0D4D2A 0%,
+    #1E6E3C 25%,
+    #2E8B57 50%,
+    #3DAF5E 75%,
+    #7DC890 100%
+  );
+
+
+  /*Botón del navbar usa el mismo gradiente del fondo*/
+  --navbar-button-color: var(--secciones-bg-gradient);
+
+  /* === Título del encabezado === */
+  --secciones-title-gradient:  linear-gradient(135deg, #000000 0%, #202020 100%);
+  --secciones-font-family: "Verdana";
+  --secciones-font-weight: 700;
+  --secciones-title-size: 4.8rem;
+  --secciones-letter-spacing: -0.5px;
+  --secciones-line-height: 1.2;
+  --secciones-title-spacing: 20px;
+  --secciones-subtitle-align: center;
+
+
+
+
+  /* === Subtítulo del encabezado === */
+  --secciones-subtitle-gradient:  #000000;
+  --secciones-subtitle-weight: 600;
+  --secciones-subtitle-size: 1.4rem;
+  --secciones-subtitle-align: center;
+  --secciones-font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+}
+
+
+/*Estilos del Boton de las secciones (Educación, Multimedia, Noticias, Contacto)*/
+
+.section-button {
+  background-color: var(--button-bg);
+  color: var(--button-color);
+  border: none;
+  border-radius: var(--button-radius);
+  padding: 15px 15px;
+  font-size: 14px;
+  font-weight: 500; 
+  box-shadow: var(--button-shadow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 180px;
+  text-align: center;
+
+}
+
+/* Contenedor de los botones */
+.section-buttons {
+  margin-top: 60px;
+  display: var(--flex-display);
+  justify-content: var(--flex-justify);
+  gap: var(--flex-gap);
+}
+
+.section-button:hover {
+  background-color: var(--button-hover-bg);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+
+/* Botón del Navbar usando el gradiente definido */
+@layer components {
+  .navbar-button {
+    background: var(--navbar-button-color);
+    color: #ffffff;
+    border-radius: 0.75rem; /* similar a rounded-xl */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem; /* px-6 py-3 */
+    font-weight: 600; /* font-semibold */
+    font-size: 0.875rem; /* text-sm */
+    position: relative;
+    overflow: hidden;
+    transition: transform 300ms var(--app-ease-in-out), filter 200ms var(--app-ease-in-out), box-shadow 500ms var(--app-ease-in-out);
+  }
+
+  .navbar-button:hover {
+    transform: translateY(-2px) scale(1.05);
+    filter: brightness(1.05);
+    box-shadow: 0 20px 30px rgba(16, 185, 129, 0.25);
+  }
+
+  .navbar-button:active {
+    transform: translateY(0) scale(0.95);
+  }
+
+  .navbar-button:focus-visible {
+    outline: 2px solid rgba(16, 185, 129, 0.7); /* verde */
+    outline-offset: 2px;
+  }
+
+  /* Enlaces del Navbar con hover sutil y premium (sin cambiar color) */
+  .nav-link {
+    transition: transform 200ms var(--app-ease-out), filter 200ms var(--app-ease-out), letter-spacing 200ms var(--app-ease-out);
+  }
+
+  .nav-link:hover {
+    transform: translateY(-1px) scale(1.02);
+    letter-spacing: 0.015em;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.08));
+  }
+}
+
+
+.secciones-main-title {
+  background: var(--secciones-title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-align: var(--secciones-title-align);
+  font-family: var(--secciones-font-family);
+  font-weight: var(--secciones-font-weight);
+  font-size: var(--secciones-title-size);
+  letter-spacing: var(--secciones-letter-spacing);
+  line-height: var(--secciones-line-height);
+  padding-bottom: var(--secciones-title-spacing);
+  text-align: var(--secciones-subtitle-align);
+}
+
+.secciones-main-subtitle {
+  background: var(--secciones-subtitle-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-align: var(--secciones-subtitle-align);
+  font-weight: var(--secciones-subtitle-weight);
+  font-size: var(--secciones-subtitle-size);
+  font-family: var(--secciones-font-family);
+
+  /* Opcional para mejorar apariencia */
+  margin: 0 auto;
+  max-width: 900px; /* evita que se estire demasiado */
+  line-height: 1.6;
+  display: block;
+}
+
+.section-button {
+  background-color: var(--button-bg);
+  color: var(--button-color);
+  border: none;
+  border-radius: var(--button-radius);
+  padding: 15px 15px;
+  font-size: 14px;
+  font-weight: 500; 
+  box-shadow: var(--button-shadow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 180px;
+  text-align: center;
+
+}
+
+/* Contenedor de los botones */
+.section-buttons {
+  margin-top: 60px;
+  display: var(--flex-display);
+  justify-content: var(--flex-justify);
+  gap: var(--flex-gap);
+}
+
+.section-button:hover {
+  background-color: var(--button-hover-bg);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+ * DESIGN TOKENS GLOBALES - Sistema de Auth
+ * Tokens de diseño unificados para toda la aplicación
+ * ============================================ */
+
+:root {
+  
+  /* === BACKGROUND COLORS / COLORES DE FONDO === */
+  --app-bg-white: #043312;
+  --app-bg-disabled: #f5f5f5;
+  --app-bg-secondary: #f8fafc;
+  --app-bg-tertiary: rgba(255, 255, 255, 0.98);
+  --app-bg-box: linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.96));
+  --app-bg-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  --app-bg-accent: linear-gradient(90deg, #415dfc, #2440db);
+  
+  /* === SPACING SCALE / ESCALA DE ESPACIADO === */
+  --app-spacing-xs: 0.25rem;
+  --app-spacing-sm: 0.5rem;
+  --app-spacing-md: 1rem;
+  --app-spacing-lg: 1.5rem;
+  --app-spacing-xl: 2rem;
+  --app-spacing-2xl: 3rem;
+  --app-spacing-3xl: 4rem;
+  
+  /* === TYPOGRAPHY / TIPOGRAFÍA === */
+  /* --app-font-family: 'Google Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; Por si la letyra de abajo lo les gusta*/ 
+  --app-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --app-font-size-xs: 0.75rem;
+  --app-font-size-sm: 0.875rem;
+  --app-font-size-base: 1rem;
+  --app-font-size-lg: 1.125rem;
+  --app-font-size-xl: 1.25rem;
+  --app-font-size-2xl: 1.5rem;
+  --app-font-size-3xl: 1.875rem;
+  --app-font-size-4xl: 2.25rem;
+  
+  --app-font-weight-normal: 400;
+  --app-font-weight-medium: 500;
+  --app-font-weight-semibold: 501;
+  --app-font-weight-bold: 600;
+  --app-font-weight-extrabold: 700;
+  
+  --app-line-height-tight: 1.25;
+  --app-line-height-base: 1.5;
+  --app-line-height-relaxed: 1.75;
+  
+  --app-letter-spacing-tight: -0.5px;
+  --app-letter-spacing-base: -0.3px;
+  --app-letter-spacing-wide: 0.01em;
+  
+  /* === BORDER RADIUS / RADIO DE BORDE === */
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+  --app-radius-xl: 20px;
+  --app-radius-2xl: 24px;
+  --app-radius-3xl: 30px;
+  --app-radius-full: 50%;
+  
+  /* === BORDER WIDTH / ANCHO DE BORDE === */
+  --app-border-thin: 1px;
+  --app-border-base: 1.5px;
+  --app-border-thick: 2px;
+  
+  /* === TRANSITIONS / TRANSICIONES === */
+  --app-transition-fast: 0.15s ease-in-out;
+  --app-transition-base: 0.2s ease;
+  --app-transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --app-transition-slower: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --app-ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --app-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --app-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  
+  /* === SHADOWS / SOMBRAS === */
+  --app-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --app-shadow-base: 0 4px 8px rgba(65, 93, 252, 0.08);
+  --app-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --app-shadow-lg: 0 8px 20px rgba(121, 114, 255, 0.36);
+  --app-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+  --app-shadow-card: 0 16px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --app-shadow-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.95);
+  --app-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  --app-shadow-focus: 0 0 0 3px rgba(65, 93, 252, 0.15);
+  
+  --app-blur-sm: 12px;
+  --app-blur-base: 12px;
+  --app-blur-md: 16px;
+  --app-blur-lg: 24px;
+  
+  /* === Z-INDEX / ÍNDICE Z === */
+  --app-z-base: 1;
+  --app-z-overlay: 2;
+  --app-z-modal: 10;
+  --app-z-tooltip: 20;
+  --app-z-header: 10;
+  --app-z-dropdown: 100;
+  --app-z-skiplink: 1700;
+
+
+/* ============================================
+ * LOGIN STRUCTURE - Estructura de login
+ * ============================================ */
+  --login-vertical-padding: var(--login-spacing-xl);
+  --login-card-vh: 96svh;
+}
+
+/* Fallbacks for environments that don't support svh/dvh */
+@supports not (height: 1svh) {
+  :root { --login-card-vh: 96dvh; }
+}
+@supports not (height: 1dvh) {
+  :root { --login-card-vh: 96vh; }
+}
+
+@layer base {
+  /* ============================================
+   * BASE STRUCTURE - Estructura base
+   * ============================================ */
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--app-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  /* Prevenir scroll restoration del navegador */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Asegurar que la página siempre inicie en el top */
+  body {
+    scroll-behavior: smooth;
+  }
+  
+  /* ============================================
+   * GLOBAL GLASS BACKGROUND - Fondo glass global
+   * Este fondo se aplica a TODA la aplicación
+   * ============================================ */
+  body {
+    @apply antialiased text-slate-900;
+    color: var(--app-text-primary);
+    
+    /* Fondo con imagen del parque */
+    background-image: url('./assets/images/Parque_San_Emigdio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #ffffff; /* Fallback si la imagen no carga */
+    
+    /* Overlay glass effect */
+    position: relative;
+  }
+  
+  /* Glass overlay para todas las páginas */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: var(--app-z-base);
+    pointer-events: none;
+  }
+  
+  /* Asegurar que el contenido esté por encima del blur */
+  body > * {
+    position: relative;
+    z-index: var(--app-z-overlay);
+  }
+
+  /* ============================================
+   * TEMA VERDE - PÁGINAS PRINCIPALES
+   * Aplica solo a páginas principales (no auth)
+   * ============================================ */
+  /* Reset para todas las páginas */
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  /* Estilo para páginas de autenticación */
+  body:not(.main-page) {
+    background-image: url('./assets/images/Parque_San_Emigdio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  /* Fondo degradado verde para páginas de navegación */
+  body.main-pages {
+    background: var(--secciones-bg-gradient);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+  /* Fondo gris para Activities - sin verde, sin imagen */
+  body.activities-page {
+    background: #f3f4f6;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Ocultar el overlay de blur en activities-page */
+  body.activities-page::before {
+    display: none;
+  }
+
+  /* Asegurar que no haya imagen de fondo en las páginas principales */
+  body.main-page::before {
+    display: none;
+  }
+
+
+  /* Contenedor principal para páginas con tema verde */
+  .main-content {
+    @apply w-full py-24;
+    /* Removido el background-color para usar el degradado global */
+  }
+
+  /* Títulos para páginas principales */
+  .main-title {
+    @apply text-4xl font-bold mb-6 text-center pt-8;
+    color: var(--app-text-primary);
+  }
+
+  /* Subtítulos para páginas principales */
+  .main-subtitle {
+    @apply text-lg text-center px-4 mb-16;
+    color: var(--app-text-secondary);
+  }
+
+
+  
+  /* ============================================
+   * LANDING PAGE - Sin fondo borroso
+   * Quitar el fondo glass solo de la landing page
+   * ============================================ */
+  .landing-page-no-blur {
+    background: none !important;
+    background-image: none !important;
+    position: relative;
+    z-index: 9999;
+  }
+  
+  .landing-page-no-blur::before {
+    display: none !important;
+  }
+  
+  /* Sobrescribir el fondo del body cuando está en landing page */
+  body.landing-page-active {
+    background: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  
+  body.landing-page-active::before {
+    display: none !important;
+    content: none !important;
+  }
+  
+  /* Asegurar que no haya fondo borroso en landing page */
+  body.landing-page-active * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  /* ============================================
+   * UTILITY CLASSES FOR GLOBAL STYLE CONTROL
+   * Clases de utilidad para controlar estilos globales
+   * ============================================ */
+  .no-blur-bg {
+    background: none !important;
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  
+  .no-blur-bg::before {
+    display: none !important;
+    content: none !important;
+  }
+  
+  .no-blur-bg * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  .glass-bg {
+    background-image: url('./assets/images/Parque_San_Emigdio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .glass-bg::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--app-bg-overlay);
+    backdrop-filter: blur(var(--app-blur-base));
+    -webkit-backdrop-filter: blur(var(--app-blur-base));
+    z-index: var(--app-z-base);
+    pointer-events: none;
+  }
+  
+  /* ============================================
+   * FOOTER STYLES - Estilos del pie de página
+   * Colores optimizados para fondo blanco verdoso
+   * ============================================ */
+  .footer-text {
+    color: #1a472a !important; /* Verde oscuro para contraste */
+  }
+  
+  .footer-text-secondary {
+    color: #2d5a40 !important; /* Verde medio para texto secundario */
+  }
+  
+  .footer-title {
+    color: #1a472a !important; /* Verde oscuro para títulos */
+    font-weight: 600;
+  }
+  
+  .footer-link {
+    color: #2d5a40 !important; /* Verde medio para enlaces */
+    transition: color 0.3s ease;
+  }
+  
+  .footer-link:hover {
+    color: #1a472a !important; /* Verde más oscuro al hacer hover */
+  }
+  
+  .footer-social-bg {
+    background-color: #2d5a40 !important; /* Verde medio para iconos */
+  }
+  
+  .footer-social-bg:hover {
+    background-color: #1a472a !important; /* Verde más oscuro al hacer hover */
+  }
+  
+  /* ============================================
+   * FOOTER BACKGROUND - Fondo del pie de página
+   * Gradiente blanco verdoso consistente
+   * ============================================ */
+  .footer-gradient-bg {
+    background: linear-gradient(to bottom, #f0fdf4, #ecfdf5, #f0fdfa) !important;
+  }
+  
+  /* ============================================
+   * TYPOGRAPHY GLOBAL - Tipografía global
+   * ============================================ */
+  h1 { 
+    @apply text-4xl md:text-5xl font-extrabold leading-tight;
+    color: var(--app-text-primary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-bold);
+    letter-spacing: var(--app-letter-spacing-tight);
+    line-height: var(--app-line-height-tight);
+  }
+  
+  h2 {
+    color: var(--app-text-primary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-semibold);
+    letter-spacing: var(--app-letter-spacing-tight);
+    line-height: var(--app-line-height-tight);
+  }
+  
+  h3 {
+    color: var(--app-text-primary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-medium);
+    letter-spacing: var(--app-letter-spacing-base);
+    line-height: var(--app-line-height-base);
+  }
+  
+  p {
+    color: var(--app-text-secondary);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-normal);
+    line-height: var(--app-line-height-base);
+  }
+  
+  a {
+    color: var(--app-text-link);
+    font-family: var(--app-font-family);
+    font-weight: var(--app-font-weight-medium);
+    text-decoration: none;
+    transition: color var(--app-transition-base);
+  }
+  
+  a:hover {
+    color: var(--app-text-link-hover);
+  }
+}
+
+@layer utilities {
+  .min-h-screen { min-height: 100vh; }
+  
+  /* ============================================
+   * UTILITY CLASSES - Clases de utilidad
+   * ============================================ */
+  .app-glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--app-radius-3xl);
+    box-shadow: var(--app-shadow-card), var(--app-shadow-inset), var(--app-shadow-border);
+    transform: translateZ(0);
+    transition: transform var(--app-transition-slow);
+    position: relative;
+    z-index: var(--app-z-overlay);
+  }
+  
+  .app-glass-card:hover {
+    transform: scale(1.001);
+  }
+  
+  .app-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0.75rem var(--app-spacing-md);
+    color: var(--app-primary);
+    font-family: var(--app-font-family);
+    font-size: var(--app-font-size-sm);
+    font-weight: var(--app-font-weight-semibold);
+    border-radius: var(--app-radius-lg);
+    border: none;
+    cursor: pointer;
+    transition: all var(--app-transition-base);
+    background: var(--app-primary-focus);
+    box-shadow: var(--app-shadow-base);
+    transform: translateX(0);
+    position: relative;
+    text-decoration: none;
+  }
+  
+  .app-primary-button:hover:not(:disabled) {
+    background: var(--app-primary-focus);
+    transform: translateX(4px);
+    box-shadow: 0 6px 12px #9BC8A0;
+    color: #9BC8A0;
+  }
+  
+  .app-primary-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  
+  .app-primary-button:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
+  }
+  
+  .app-input-field {
+    width: 100%;
+    height: 54px;
+    padding: 13px 15px;
+    font-size: var(--app-font-size-base);
+    color: var(--app-text-primary);
+    background-color: var(--app-bg-white);
+    border: var(--app-border-base) solid var(--app-border-primary);
+    border-radius: var(--app-radius-lg);
+    outline: none;
+    transition: all var(--app-transition-base);
+    font-family: var(--app-font-family);
+  }
+  
+  .app-input-field:focus {
+    border-color: var(--app-border-focus);
+    background-color: var(--app-bg-white);
+    box-shadow: 0 0 0 1px var(--app-border-focus);
+  }
+  
+  .app-input-field.error {
+    border-color: var(--app-border-error);
+    box-shadow: 0 0 0 1px var(--app-border-error);
+    background-color: var(--app-error-bg);
+  }
+  
+  .app-title-with-accent::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--app-bg-accent);
+    margin: var(--app-spacing-sm) auto 0;
+    border-radius: var(--app-radius-sm);
+    opacity: 0.9;
+  }
+
+  /* ============================================
+   * HERO BUTTONS - Botones hero mejorados
+   * ============================================ */
+  .hero-button-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-button-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  .hero-button-glow:hover::before {
+    left: 100%;
+  }
+
+  /* Utility: visually hidden (accessible) - use when element must be present for tests but
+     should not be visible or focusable for screen readers by default. */
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* Efecto de partículas para botones hero */
+  .hero-button-particles {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-button-particles::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+  }
+
+  .hero-button-particles:hover::after {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@layer components {
+  /* ============================================
+   * GLASS CARD - Tarjeta con efecto glass
+   * Componente opcional para tarjetas/cards
+   * ============================================ */
+  .glass-card {
+    background: var(--app-bg-box);
+    border: 1px solid var(--app-border-primary);
+    backdrop-filter: blur(var(--app-blur-base)) saturate(120%);
+    -webkit-backdrop-filter: blur(var(--app-blur-base)) saturate(120%);
+    border-radius: var(--app-radius-2xl);
+    box-shadow: var(--app-shadow-card);
+  }
+  
+  /* ============================================
+   * ANIMATIONS - Animaciones globales
+   * ============================================ */
+  .app-card-entrance {
+    animation: appCardEntrance var(--app-transition-slower);
+  }
+  
+  @keyframes appCardEntrance {
+    from { 
+      transform: translateY(12px) scale(0.995);
+      opacity: 0;
+    }
+    to { 
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+  
+  /* ============================================
+   * RESPONSIVE DESIGN - Diseño responsivo
+   * ============================================ */
+  @media (min-width: 480px) {
+    .app-glass-card {
+      padding: var(--app-spacing-lg);
+    }
+  }
+  
+  @media (min-width: 640px) {
+    .app-glass-card {
+      padding: var(--app-spacing-3xl) var(--app-spacing-2xl);
+      border-radius: var(--app-radius-2xl);
+    }
+  }
+  
+  @media (min-width: 768px) {
+    body {
+      background-attachment: fixed;
+    }
+  }
+  
+  /* ============================================
+   * ACCESSIBILITY - Accesibilidad
+   * ============================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  @media (prefers-contrast: high) {
+    .app-glass-card {
+      border: 2px solid var(--app-text-primary);
+    }
+    
+    .app-primary-button {
+      border: 2px solid var(--app-primary);
+    }
+    
+    .app-input-field {
+      border-width: var(--app-border-thick);
+    }
+  }
+}

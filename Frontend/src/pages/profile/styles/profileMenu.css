@@ -1,0 +1,599 @@
+/*
+ * ============================================
+ * PROFILE MENU - COMPONENT STYLES
+ * MENÚ DE PERFIL - ESTILOS DE COMPONENTES
+ * Portal CEA San Emigdio
+ * ============================================
+ * 
+ * METHODOLOGY / METODOLOGÍA:
+ * - Naming Convention: camelCase
+ * - Architecture Pattern: SMACSS (Scalable and Modular Architecture)
+ * - Design Pattern: OOCSS (Object-Oriented CSS)
+ * - Component Pattern: Component-Driven Design
+ * 
+ * PRINCIPLES / PRINCIPIOS:
+ * - Mobile-First Approach
+ * - Progressive Enhancement
+ * - Graceful Degradation
+ * - DRY (Don't Repeat Yourself)
+ * - Atomic Design Principles
+ * 
+ * PERFORMANCE / RENDIMIENTO:
+ * - GPU Acceleration (transform: translateZ(0))
+ * - Hardware Acceleration (backface-visibility: hidden)
+ * - Will-change optimization
+ * - Smooth transitions with cubic-bezier
+ * 
+ * COMPATIBILITY / COMPATIBILIDAD:
+ * - Cross-browser: Chrome, Firefox, Safari, Edge
+ * - Responsive: 320px → 8K (7680px)
+ * - Touch devices: iOS, Android
+ * - Screen readers: WCAG 2.1 AA
+ * 
+ * ============================================ */
+
+/* ============================================
+ * CSS CUSTOM PROPERTIES / VARIABLES CSS
+ * Design tokens inherited from register.css
+ * ============================================ */
+
+:root {
+  /* === PRIMARY COLORS / COLORES PRINCIPALES === */
+  --profile-primary: #415dfc;
+  --profile-primary-hover: #2440db;
+  --profile-primary-light: rgba(65, 93, 252, 0.08);
+  
+  /* === STATE COLORS / COLORES DE ESTADO === */
+  --profile-success: #10b981;
+  --profile-error: #ef4444;
+  --profile-error-bg: #ffebee;
+  --profile-warning: #f59e0b;
+  
+  /* === TEXT COLORS / COLORES DE TEXTO === */
+  --profile-text-primary: #1a1f36;
+  --profile-text-secondary: #5f6368;
+  --profile-text-tertiary: #9ca3af;
+  --profile-text-dark: #202124;
+  
+  /* === BACKGROUND COLORS / COLORES DE FONDO === */
+  --profile-bg-white: #ffffff;
+  --profile-bg-secondary: #f8fafc;
+  --profile-bg-hover: #f1f5f9;
+  --profile-bg-disabled: #f5f5f5;
+  
+  /* === BORDER COLORS / COLORES DE BORDE === */
+  --profile-border-primary: #dadce0;
+  --profile-border-secondary: #e5e7eb;
+  --profile-border-focus: #415dfc;
+  
+  /* === SPACING SCALE / ESCALA DE ESPACIADO === */
+  --profile-spacing-xs: 0.25rem;
+  --profile-spacing-sm: 0.5rem;
+  --profile-spacing-md: 1rem;
+  --profile-spacing-lg: 1.5rem;
+  --profile-spacing-xl: 2rem;
+  
+  /* === TYPOGRAPHY / TIPOGRAFÍA === */
+  --profile-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --profile-font-size-xs: 0.75rem;
+  --profile-font-size-sm: 0.875rem;
+  --profile-font-size-base: 1rem;
+  --profile-font-size-lg: 1.125rem;
+  
+  --profile-font-weight-normal: 400;
+  --profile-font-weight-medium: 500;
+  --profile-font-weight-semibold: 600;
+  --profile-font-weight-bold: 700;
+  
+  /* === BORDER RADIUS / RADIO DE BORDE === */
+  --profile-radius-sm: 8px;
+  --profile-radius-md: 12px;
+  --profile-radius-lg: 16px;
+  --profile-radius-xl: 20px;
+  --profile-radius-full: 50%;
+  
+  /* === TRANSITIONS / TRANSICIONES === */
+  --profile-transition-fast: 0.15s ease-in-out;
+  --profile-transition-base: 0.2s ease;
+  --profile-transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* === SHADOWS / SOMBRAS === */
+  --profile-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --profile-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --profile-shadow-lg: 0 8px 20px rgba(121, 114, 255, 0.36);
+  --profile-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+  --profile-shadow-dropdown: 0 12px 32px rgba(0, 0, 0, 0.12);
+  
+  /* === Z-INDEX / ÍNDICE Z === */
+  --profile-z-dropdown: 100;
+}
+
+/* ============================================
+ * PROFILE MENU CONTAINER / CONTENEDOR DEL MENÚ
+ * Main container for the profile menu
+ * Contenedor principal del menú de perfil
+ * ============================================ */
+
+.profileMenuContainer {
+  position: relative;
+  display: inline-block;
+  font-family: var(--profile-font-family);
+}
+
+/* ============================================
+ * PROFILE MENU TRIGGER / BOTÓN DISPARADOR
+ * Button that opens/closes the profile menu
+ * Botón que abre/cierra el menú de perfil
+ * ============================================ */
+
+.profileMenuTrigger {
+  display: flex;
+  align-items: center;
+  gap: var(--profile-spacing-sm);
+  padding: var(--profile-spacing-sm) var(--profile-spacing-lg);
+  border-radius: var(--profile-radius-lg);
+  background-color: var(--profile-bg-white);
+  border: 1.5px solid var(--profile-border-primary);
+  cursor: pointer;
+  font-family: var(--profile-font-family);
+  font-size: var(--profile-font-size-base);
+  font-weight: var(--profile-font-weight-medium);
+  color: var(--profile-text-primary);
+  outline: none;
+  transition: all var(--profile-transition-base);
+  will-change: border-color, box-shadow, background-color;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hover state / Estado hover */
+.profileMenuTrigger:hover {
+  border-color: var(--profile-primary);
+  box-shadow: 0 0 0 1px var(--profile-primary), 
+              0 2px 8px rgba(65, 93, 252, 0.12);
+  background-color: rgba(65, 93, 252, 0.02);
+}
+
+/* Focus state / Estado de foco */
+.profileMenuTrigger:focus {
+  border-color: var(--profile-primary);
+  box-shadow: 0 0 0 3px rgba(65, 93, 252, 0.15);
+  outline: none;
+}
+
+/* Active state / Estado activo */
+.profileMenuTrigger[aria-expanded="true"] {
+  border-color: var(--profile-primary);
+  background-color: rgba(65, 93, 252, 0.04);
+  box-shadow: 0 0 0 1px var(--profile-primary);
+}
+
+/* ============================================
+ * PROFILE AVATAR / AVATAR DEL PERFIL
+ * Avatar circle with user initial
+ * Círculo de avatar con inicial del usuario
+ * ============================================ */
+
+.profileAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--profile-radius-full);
+  background: linear-gradient(135deg, #415dfc 0%, #2440db 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: var(--profile-font-weight-bold);
+  color: var(--profile-bg-white);
+  font-size: var(--profile-font-size-sm);
+  box-shadow: 0 2px 4px rgba(65, 93, 252, 0.2);
+}
+
+.profileAvatarInitial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+ * PROFILE MENU LABEL / ETIQUETA DEL MENÚ
+ * User name display in trigger button
+ * Visualización del nombre del usuario en botón
+ * ============================================ */
+
+.profileMenuLabel {
+  color: var(--profile-text-primary);
+  font-size: var(--profile-font-size-base);
+  font-weight: var(--profile-font-weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+/* ============================================
+ * PROFILE CHEVRON / CHEVRON DEL PERFIL
+ * Dropdown indicator icon
+ * Ícono indicador de dropdown
+ * ============================================ */
+
+.profileChevron {
+  color: var(--profile-text-secondary);
+  transition: transform var(--profile-transition-base);
+  flex-shrink: 0;
+}
+
+.profileChevron.open {
+  transform: rotate(180deg);
+}
+
+/* ============================================
+ * PROFILE DROPDOWN / DROPDOWN DEL PERFIL
+ * Menu dropdown container
+ * Contenedor del menú dropdown
+ * ============================================ */
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  background-color: var(--profile-bg-white);
+  border: 1px solid var(--profile-border-secondary);
+  border-radius: var(--profile-radius-lg);
+  box-shadow: var(--profile-shadow-dropdown);
+  z-index: var(--profile-z-dropdown);
+  overflow: hidden;
+  animation: profileDropdownFadeIn var(--profile-transition-slow) forwards;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ============================================
+ * PROFILE DROPDOWN FADE-IN ANIMATION
+ * Smooth entrance animation for dropdown
+ * Animación suave de entrada para dropdown
+ * ============================================ */
+
+@keyframes profileDropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================
+ * PROFILE DROPDOWN HEADER / ENCABEZADO DEL DROPDOWN
+ * User info section at top of dropdown
+ * Sección de información del usuario en la parte superior
+ * ============================================ */
+
+.profileDropdownHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--profile-spacing-md);
+  padding: var(--profile-spacing-lg);
+  background-color: var(--profile-bg-secondary);
+  border-bottom: 1px solid var(--profile-border-secondary);
+}
+
+/* ============================================
+ * PROFILE DROPDOWN AVATAR / AVATAR DEL DROPDOWN
+ * Larger avatar in dropdown header
+ * Avatar más grande en encabezado del dropdown
+ * ============================================ */
+
+.profileDropdownAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--profile-radius-full);
+  background: linear-gradient(135deg, #415dfc 0%, #2440db 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: var(--profile-font-weight-bold);
+  color: var(--profile-bg-white);
+  font-size: var(--profile-font-size-lg);
+  box-shadow: 0 4px 8px rgba(65, 93, 252, 0.25);
+}
+
+.profileDropdownAvatarInitial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+ * PROFILE DROPDOWN INFO / INFORMACIÓN DEL DROPDOWN
+ * User name and email in dropdown header
+ * Nombre y email del usuario en encabezado
+ * ============================================ */
+
+.profileDropdownInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.profileDropdownName {
+  margin: 0;
+  padding: 0;
+  font-size: var(--profile-font-size-base);
+  font-weight: var(--profile-font-weight-semibold);
+  color: var(--profile-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileDropdownEmail {
+  margin: 4px 0 0 0;
+  padding: 0;
+  font-size: var(--profile-font-size-sm);
+  color: var(--profile-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================
+ * PROFILE DROPDOWN DIVIDER / SEPARADOR DEL DROPDOWN
+ * Visual separator between sections
+ * Separador visual entre secciones
+ * ============================================ */
+
+.profileDropdownDivider {
+  height: 1px;
+  background-color: var(--profile-border-secondary);
+  margin: 0;
+}
+
+/* ============================================
+ * PROFILE DROPDOWN ITEM / ELEMENTO DEL DROPDOWN
+ * Menu item button
+ * Botón de elemento del menú
+ * ============================================ */
+
+.profileDropdownItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--profile-spacing-md);
+  width: 100%;
+  padding: var(--profile-spacing-md) var(--profile-spacing-lg);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--profile-font-family);
+  font-size: var(--profile-font-size-base);
+  color: var(--profile-text-primary);
+  text-align: left;
+  transition: all var(--profile-transition-fast);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hover state / Estado hover */
+.profileDropdownItem:not(:disabled):hover {
+  background-color: var(--profile-bg-hover);
+  color: var(--profile-primary);
+}
+
+/* Focus state / Estado de foco */
+.profileDropdownItem:not(:disabled):focus {
+  background-color: var(--profile-primary-light);
+  outline: 2px solid var(--profile-primary);
+  outline-offset: -2px;
+}
+
+/* Active state / Estado activo */
+.profileDropdownItem:not(:disabled):active {
+  background-color: rgba(65, 93, 252, 0.12);
+}
+
+/* Disabled state / Estado deshabilitado */
+.profileDropdownItem:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: var(--profile-text-tertiary);
+}
+
+.profileDropdownItem:disabled .profileDropdownIcon {
+  color: var(--profile-text-tertiary);
+}
+
+/* Logout variant / Variante de cerrar sesión */
+.profileDropdownItem.logout:not(:disabled):hover {
+  background-color: rgba(239, 68, 68, 0.08);
+  color: var(--profile-error);
+}
+
+.profileDropdownItem.logout:not(:disabled):focus {
+  background-color: rgba(239, 68, 68, 0.12);
+  outline-color: var(--profile-error);
+}
+
+.profileDropdownItem.logout:not(:disabled):active {
+  background-color: rgba(239, 68, 68, 0.16);
+}
+
+/* ============================================
+ * PROFILE DROPDOWN ICON / ÍCONO DEL ELEMENTO
+ * Icon for menu item
+ * Ícono para elemento del menú
+ * ============================================ */
+
+.profileDropdownIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--profile-text-secondary);
+  transition: color var(--profile-transition-fast);
+  margin-top: 2px;
+}
+
+.profileDropdownItem:not(:disabled):hover .profileDropdownIcon {
+  color: var(--profile-primary);
+}
+
+.profileDropdownItem.logout:not(:disabled):hover .profileDropdownIcon {
+  color: var(--profile-error);
+}
+
+/* ============================================
+ * PROFILE DROPDOWN ITEM CONTENT / CONTENIDO DEL ELEMENTO
+ * Text content wrapper for menu item
+ * Envoltorio de contenido de texto para elemento del menú
+ * ============================================ */
+
+.profileDropdownItemContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.profileDropdownItemLabel {
+  display: block;
+  font-size: var(--profile-font-size-base);
+  font-weight: var(--profile-font-weight-medium);
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileDropdownItemDesc {
+  display: block;
+  font-size: var(--profile-font-size-sm);
+  color: var(--profile-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileDropdownItem:not(:disabled):hover .profileDropdownItemDesc {
+  color: var(--profile-text-secondary);
+}
+
+.profileDropdownItem.logout:not(:disabled):hover .profileDropdownItemDesc {
+  color: var(--profile-text-secondary);
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN / DISEÑO RESPONSIVO
+ * Mobile-first approach
+ * Enfoque mobile-first
+ * ============================================ */
+
+/* Tablets and larger screens / Tablets y pantallas más grandes */
+@media (min-width: 768px) {
+  .profileMenuLabel {
+    max-width: 150px;
+  }
+
+  .profileDropdown {
+    width: 300px;
+  }
+}
+
+/* Large screens / Pantallas grandes */
+@media (min-width: 1024px) {
+  .profileMenuLabel {
+    max-width: 180px;
+  }
+
+  .profileDropdown {
+    width: 320px;
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY / ACCESIBILIDAD
+ * WCAG 2.1 AA compliance
+ * Cumplimiento WCAG 2.1 AA
+ * ============================================ */
+
+/* High contrast mode / Modo de alto contraste */
+@media (prefers-contrast: more) {
+  .profileMenuTrigger {
+    border-width: 2px;
+  }
+
+  .profileDropdown {
+    border-width: 2px;
+  }
+
+  .profileDropdownDivider {
+    height: 2px;
+  }
+}
+
+/* Reduced motion / Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .profileMenuTrigger,
+  .profileChevron,
+  .profileDropdownItem {
+    transition: none;
+  }
+
+  @keyframes profileDropdownFadeIn {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Dark mode support / Soporte para modo oscuro */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --profile-bg-white: #1e293b;
+    --profile-bg-secondary: #0f172a;
+    --profile-bg-hover: #334155;
+    --profile-text-primary: #f1f5f9;
+    --profile-text-secondary: #cbd5e1;
+    --profile-border-primary: #475569;
+    --profile-border-secondary: #334155;
+  }
+
+  .profileMenuTrigger:hover {
+    background-color: rgba(65, 93, 252, 0.1);
+  }
+
+  .profileMenuTrigger[aria-expanded="true"] {
+    background-color: rgba(65, 93, 252, 0.12);
+  }
+
+  .profileDropdown {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ============================================
+ * PRINT STYLES / ESTILOS DE IMPRESIÓN
+ * Hide interactive elements when printing
+ * Ocultar elementos interactivos al imprimir
+ * ============================================ */
+
+@media print {
+  .profileMenuContainer {
+    display: none;
+  }
+}

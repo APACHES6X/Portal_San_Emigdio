@@ -1,0 +1,1934 @@
+/*
+ * ============================================
+ * REGISTER FORM - COMPONENT STYLES
+ * FORMULARIO DE REGISTRO - ESTILOS DE COMPONENTES
+ * Portal CEA San Emigdio
+ * Form components, inputs, buttons, and interactions
+ * Componentes de formulario, entradas, botones e interacciones
+ * ============================================
+ */
+
+/* ============================================
+ * CSS ARCHITECTURE - 2025+ METHODOLOGY
+ * ARQUITECTURA CSS - METODOLOGÍA 2025+
+ * ============================================
+ * 
+ * METHODOLOGY / METODOLOGÍA:
+ * - Naming Convention: camelCase
+ * - Architecture Pattern: SMACSS (Scalable and Modular Architecture)
+ * - Design Pattern: OOCSS (Object-Oriented CSS)
+ * - Component Pattern: Component-Driven Design
+ * 
+ * PRINCIPLES / PRINCIPIOS:
+ * - Mobile-First Approach
+ * - Progressive Enhancement
+ * - Graceful Degradation
+ * - DRY (Don't Repeat Yourself)
+ * - Atomic Design Principles
+ * 
+ * PERFORMANCE / RENDIMIENTO:
+ * - GPU Acceleration (transform: translateZ(0))
+ * - Hardware Acceleration (backface-visibility: hidden)
+ * - Will-change optimization
+ * - Form validation optimization
+ * 
+ * COMPATIBILITY / COMPATIBILIDAD:
+ * - Cross-browser: Chrome, Firefox, Safari, Edge, IE11+
+ * - Responsive: 320px → 8K (7680px)
+ * - Touch devices: iOS, Android
+ * - Screen readers: WCAG 2.1 AA
+ * 
+ * TOKENS:
+ * - Design Tokens: CSS Custom Properties (--register-*)
+ * - Inherited from register.css
+ * - Component-specific overrides
+ * 
+ * ============================================ */
+
+/* ============================================
+ * FORM CONTAINER / CONTENEDOR DE FORMULARIO
+ * Multi-step form main container
+ * Contenedor principal del formulario multi-paso
+ * Absolute positioning for step transitions
+ * Posicionamiento absoluto para transiciones de pasos
+ * ============================================ */
+
+.registerForm {
+  width: 100%;                                 /* Full width / Ancho completo */
+  min-height: 450px;                           /* Minimum container height / Altura mínima del contenedor */
+  z-index: 1;                                  /* Stacking order / Orden de apilamiento */
+  isolation: isolate;                          /* Create new stacking context / Crear nuevo contexto de apilamiento */
+}
+
+/* ============================================
+ * FORM STEP / PASO DEL FORMULARIO
+ * Individual step container
+ * Contenedor de paso individual
+ * Hidden by default, visible when active
+ * Oculto por defecto, visible cuando está activo
+ * ============================================ */
+
+.registerFormStep {
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  width: 100%;                                 /* Full width / Ancho completo */
+  min-height: 450px;                           /* Minimum step height / Altura mínima del paso */
+  margin-bottom: 0;                            /* No bottom margin / Sin margen inferior */
+  margin-top: 0;                               /* No top margin / Sin margen superior */
+  padding-bottom: 80px;                        /* Bottom padding for buttons / Relleno inferior para botones */
+  opacity: 0;                                  /* Hidden by default / Oculto por defecto */
+  visibility: hidden;                          /* Not visible / No visible */
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
+  pointer-events: none;                        /* Disable interactions when hidden / Deshabilitar interacciones cuando está oculto */
+  will-change: opacity, transform;             /* Optimize performance / Optimizar rendimiento */
+  transform: translateZ(0);                    /* GPU acceleration / Aceleración GPU */
+  backface-visibility: hidden;                 /* Hardware acceleration / Aceleración hardware */
+}
+
+/* ============================================
+ * ACTIVE STEP STATE / ESTADO DE PASO ACTIVO
+ * Currently visible step
+ * Paso actualmente visible
+ * ============================================ */
+
+.registerFormStep.active {
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  opacity: 1;                                  /* Fully visible / Completamente visible */
+  visibility: visible;                         /* Visible / Visible */
+  pointer-events: auto;                        /* Enable interactions when visible / Habilitar interacciones cuando está visible */
+}
+
+/* Smooth fade-in animation for step transitions */
+/* Animación suave de aparición para transiciones de pasos */
+.registerFormStep.active {
+  animation: registerStepFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; /* Smooth entrance animation / Animación de entrada suave */
+}
+
+/* ============================================
+ * STEP FADE-IN ANIMATION / ANIMACIÓN DE ENTRADA DE PASO
+ * Forward step transition animation
+ * Animación de transición de paso hacia adelante
+ * Material Design ease-out curve for natural motion
+ * Curva ease-out de Material Design para movimiento natural
+ * ============================================ */
+
+@keyframes registerStepFadeIn {
+  from {
+    opacity: 0;                                /* Start transparent / Comenzar transparente */
+    transform: translateY(8px) scale(0.98);    /* Start slightly below and smaller / Comenzar ligeramente abajo y más pequeño */
+  }
+  to {
+    opacity: 1;                                /* End opaque / Terminar opaco */
+    transform: translateY(0) scale(1);         /* End at normal position and size / Terminar en posición y tamaño normal */
+  }
+}
+
+/* ============================================
+ * REVERSE STEP ANIMATION / ANIMACIÓN DE PASO INVERSO
+ * Backward step transition animation
+ * Animación de transición de paso hacia atrás
+ * Subtle upward motion for backward navigation
+ * Movimiento sutil hacia arriba para navegación hacia atrás
+ * ============================================ */
+
+.registerFormStep.active.reverse {
+  animation: registerStepFadeInReverse 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; /* Smooth reverse animation / Animación inversa suave */
+}
+
+@keyframes registerStepFadeInReverse {
+  from {
+    opacity: 0;                                /* Start transparent / Comenzar transparente */
+    transform: translateY(-8px) scale(0.98);   /* Start slightly above and smaller / Comenzar ligeramente arriba y más pequeño */
+  }
+  to {
+    opacity: 1;                                /* End opaque / Terminar opaco */
+    transform: translateY(0) scale(1);         /* End at normal position and size / Terminar en posición y tamaño normal */
+  }
+}
+
+/* ============================================
+ * STEP TITLE / TÍTULO DEL PASO
+ * Section heading with icon
+ * Encabezado de sección con ícono
+ * Flex layout for icon and text alignment
+ * Diseño flex para alineación de ícono y texto
+ * ============================================ */
+
+.registerFormStep h2 {
+  color: var(--register-text-primary);         /* Primary text color / Color de texto principal */
+  font-size: var(--register-font-size-lg);     /* Large font size / Tamaño de fuente grande */
+  font-weight: var(--register-font-weight-medium); /* Medium font weight / Peso de fuente medio */
+  margin-bottom: 40px;                         /* Bottom spacing / Espaciado inferior */
+  text-align: left;                            /* Left text alignment / Alineación de texto a la izquierda */
+  letter-spacing: var(--register-letter-spacing-base); /* Base letter spacing / Espaciado de letras base */
+  line-height: var(--register-line-height-tight); /* Tight line height / Altura de línea ajustada */
+  position: relative;                          /* Relative positioning for accent line / Posicionamiento relativo para línea de acento */
+  padding-bottom: 0;                           /* No bottom padding / Sin relleno inferior */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  align-items: flex-start;                     /* Align items to top / Alinear elementos arriba */
+  gap: var(--register-spacing-sm);             /* Space between icon and text / Espacio entre ícono y texto */
+}
+
+/* ============================================
+ * STEP ICON / ÍCONO DEL PASO
+ * Icon for step title
+ * Ícono para título del paso
+ * ============================================ */
+
+.registerStepIcon {
+  color: var(--register-primary);              /* Primary color / Color primario */
+  flex-shrink: 0;                              /* Prevent icon from shrinking / Evitar que el ícono se encoja */
+  margin-top: 1px;                             /* Align with text baseline / Alinear con línea base del texto */
+  width: 20px;                                 /* Icon width / Ancho del ícono */
+  height: 20px;                                /* Icon height / Altura del ícono */
+  position: relative;                          /* Position context for accent line / Contexto de posición para línea de acento */
+}
+
+/* ============================================
+ * SECTION TITLE ACCENT LINE / LÍNEA DE ACENTO DEL TÍTULO
+ * Decorative underline for section titles
+ * Subrayado decorativo para títulos de sección
+ * ============================================ */
+
+.registerFormStep h2::after {
+  content: '';                                 /* Empty content for pseudo-element / Contenido vacío para pseudo-elemento */
+  display: block;                              /* Block display / Visualización en bloque */
+  width: 18px;                                 /* Line width / Ancho de línea */
+  height: 3px;                                 /* Line height / Altura de línea */
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  bottom: -12px;                               /* Position below title / Posición debajo del título */
+  left: 1px;                                     /* Align to left / Alinear a la izquierda */
+  background: var(--register-bg-accent);       /* Gradient background / Fondo degradado */
+  margin: var(--register-spacing-sm) 0 0;      /* Top margin / Margen superior */
+  border-radius: var(--register-radius-sm);    /* Rounded corners / Esquinas redondeadas */
+  opacity: 0.6;                                /* Slight transparency / Ligera transparencia */
+}
+
+/* ============================================
+ * INPUT GROUP / GRUPO DE ENTRADA
+ * Input field container with label
+ * Contenedor de campo de entrada con etiqueta
+ * Includes space for error messages
+ * Incluye espacio para mensajes de error
+ * ============================================ */
+
+.registerInputGroup {
+  position: relative;                          /* Relative positioning for label / Posicionamiento relativo para etiqueta */
+  margin-bottom: 1rem;                         /* Space between fields / Espacio entre campos */
+  min-height: 80px;                            /* Base height for single-line error messages / Altura base para mensajes de error de una línea */
+  will-change: opacity, transform;             /* Performance hint / Sugerencia de rendimiento */
+  transform: translateZ(0);                    /* GPU acceleration / Aceleración de GPU */
+}
+
+/* ============================================
+ * INPUT FIELD / CAMPO DE ENTRADA
+ * Text input styling
+ * Estilo de entrada de texto
+ * With focus states and transitions
+ * Con estados de foco y transiciones
+ * ============================================ */
+
+.registerInputField {
+  width: 100%;                                 /* Full width / Ancho completo */
+  height: 54px;                                /* Input height / Altura de entrada */
+  padding: 13px 15px;                          /* Internal padding / Relleno interno */
+  font-size: var(--register-font-size-base);   /* Base font size / Tamaño de fuente base */
+  color: var(--register-text-dark);            /* Dark text color / Color de texto oscuro */
+  background-color: var(--register-bg-white);  /* White background / Fondo blanco */
+  border: var(--register-border-base) solid var(--register-border-primary); /* Primary border / Borde primario */
+  border-radius: var(--register-radius-lg);    /* Large rounded corners / Esquinas muy redondeadas */
+  outline: none;                               /* Remove default outline / Quitar contorno predeterminado */
+  transition: all var(--register-transition-base); /* Smooth transitions / Transiciones suaves */
+  will-change: border-color, box-shadow, background-color; /* Performance hint / Sugerencia de rendimiento */
+  transform: translateZ(0);                    /* GPU acceleration / Aceleración de GPU */
+  backface-visibility: hidden;                 /* Performance optimization / Optimización de rendimiento */
+}
+
+/* Input focus state / Estado de foco de entrada */
+.registerInputField:focus {
+  border-color: var(--register-border-focus);  /* Focus border color / Color de borde en foco */
+  background-color: var(--register-bg-white);  /* White background / Fondo blanco */
+  box-shadow: 0 0 0 1px var(--register-border-focus); /* Focus shadow / Sombra de foco */
+}
+
+/* Input disabled state / Estado deshabilitado de entrada */
+.registerInputField:disabled {
+  background-color: var(--register-bg-disabled); /* Disabled background / Fondo deshabilitado */
+  color: #9e9e9e;                              /* Gray text color / Color de texto gris */
+  cursor: not-allowed;                         /* Not-allowed cursor / Cursor no permitido */
+  opacity: 0.6;                                /* Reduced opacity / Opacidad reducida */
+}
+
+/* ============================================
+ * FLOATING LABEL / ETIQUETA FLOTANTE
+ * Animated label that moves when input is focused or filled
+ * Etiqueta animada que se mueve cuando la entrada está enfocada o llena
+ * ============================================ */
+
+.registerInputLabel {
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  left: 16px;                                  /* Left position / Posición izquierda */
+  top: 17px;                                   /* Top position / Posición superior */
+  font-size: var(--register-font-size-base);   /* Base font size / Tamaño de fuente base */
+  font-weight: 400;                            /* Normal weight by default / Peso normal por defecto */
+  color: var(--register-text-secondary);       /* Secondary text color / Color de texto secundario */
+  pointer-events: none;                        /* Ignore pointer events / Ignorar eventos de puntero */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth Material Design transition / Transición suave Material Design */
+  background-color: transparent;               /* Transparent background / Fondo transparente */
+  padding: 0;                                  /* No padding / Sin relleno */
+  will-change: top, left, font-size, color, font-weight; /* Optimize performance / Optimizar rendimiento */
+  transform: translateZ(0);                    /* GPU acceleration / Aceleración GPU */
+}
+
+/* Float label when focused or filled / Flotar etiqueta cuando está enfocado o lleno */
+.registerInputField:focus + .registerInputLabel,
+.registerInputField:not(:placeholder-shown) + .registerInputLabel,
+.registerInputField:not(:focus):not(:placeholder-shown) + .registerInputLabel {
+  top: -9px;                                   /* Move up / Mover arriba */
+  left: 12px;                                  /* Adjust left position / Ajustar posición izquierda */
+  font-size: var(--register-font-size-sm);     /* Smaller font / Fuente más pequeña */
+  font-weight: var(--register-font-weight-medium); /* Medium weight when floated / Peso medio al flotar */
+  padding: 0 6px;                              /* Horizontal padding / Relleno horizontal */
+  color: var(--register-primary);              /* Primary color / Color primario */
+  background-color: rgba(255, 255, 255, 0.98); /* Semi-transparent background / Fondo semi-transparente */
+}
+
+/* ============================================
+ * ERROR MESSAGES / MENSAJES DE ERROR
+ * Input validation error display
+ * Visualización de errores de validación
+ * Positioned below input fields
+ * Posicionado debajo de los campos de entrada
+ * ============================================ */
+
+.registerErrorMessage {
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  align-items: center;                         /* Align items to center / Alinear elementos al centro */
+  gap: 6px;                                    /* Gap between icon and text / Espacio entre ícono y texto */
+  padding: 6px 10px;                           /* Container padding / Relleno del contenedor */
+  background-color: var(--register-error-bg);     /* Error background / Fondo de error */
+  color: var(--register-border-error);             /* Error text color / Color de texto de error */
+  border-left: 3px solid var(--register-border-error); /* Error left border / Borde izquierdo de error */
+  border-radius: var(--register-radius-md);       /* Rounded corners / Esquinas redondeadas */
+  font-size: 12.5px;                             /* Small font size / Tamaño de fuente pequeño */
+  line-height: 1.5;                            /* Line height / Altura de línea */
+  animation: registerErrorSlideIn var(--register-transition-base); /* Slide-in animation / Animación de deslizamiento */
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  left: 0;                                     /* Left position / Posición izquierda */
+  right: 0;                                    /* Right position / Posición derecha */
+  bottom: -8px;                                /* Bottom position / Posición inferior */
+  z-index: 2;                                  /* Stacking order / Orden de apilamiento */
+  pointer-events: none;                        /* Ignore pointer events / Ignorar eventos de puntero */
+}
+
+/* ============================================
+ * ERROR ICON / ÍCONO DE ERROR
+ * Icon for error messages
+ * Ícono para mensajes de error
+ * ============================================ */
+
+.registerErrorIcon {
+  width: 16px;                                 /* Icon width / Ancho del ícono */
+  height: 16px;                                /* Icon height / Altura del ícono */
+  flex-shrink: 0;                              /* Prevent icon from shrinking / Evitar que el ícono se encoja */
+}
+
+/* ============================================
+ * MULTILINE ERROR MESSAGE / MENSAJE DE ERROR MULTILÍNEA
+ * Styles for long error messages that wrap
+ * Estilos para mensajes de error largos que se ajustan
+ * Independent positioning from single-line errors
+ * Posicionamiento independiente de errores de una línea
+ * ============================================ */
+
+.registerErrorMessage.multiline {
+  align-items: flex-start;                     /* Align icon to top for multiline / Alinear ícono arriba para multilínea */
+  line-height: 1.2;                            /* Better line height for multiline / Mejor altura de línea para multilínea */
+  padding: 8px 10px;                           /* More padding for multiline / Más relleno para multilínea */
+  max-width: 100%;                             /* Ensure it doesn't overflow / Asegurar que no se desborde */
+  word-wrap: break-word;                       /* Break long words / Romper palabras largas */
+  white-space: normal;                         /* Allow text wrapping / Permitir ajuste de texto */
+  bottom: -24px;                               /* Independent position for long messages / Posición independiente para mensajes largos */
+}
+
+/* Icon adjustment for multiline / Ajuste de ícono para multilínea */
+.registerErrorMessage.multiline .registerErrorIcon {
+  margin-top: 7.5px;                           /* Adjust icon position for multiline / Ajustar posición del ícono para multilínea */
+}
+
+/* ============================================
+ * INPUT ERROR STATE / ESTADO DE ERROR DE ENTRADA
+ * Error styling for input fields
+ * Estilo de error para campos de entrada
+ * ============================================ */
+
+.registerInputField.error {
+  border-color: var(--register-border-error);  /* Error border color / Color de borde de error */
+  box-shadow: 0 0 0 1px var(--register-border-error); /* Error shadow / Sombra de error */
+  background-color: var(--register-error-bg);  /* Error background / Fondo de error */
+}
+
+/* ============================================
+ * DATE INPUT ERROR STATE / ESTADO DE ERROR DE ENTRADA DE FECHA
+ * Error styling for date fields using data attribute
+ * Estilo de error para campos de fecha usando atributo data
+ * ============================================ */
+
+.registerDateInput[data-error="true"] .registerInputField,
+.registerDateInput[data-error="true"] .customSelectTrigger {
+  border-color: var(--register-border-error);  /* Error border color / Color de borde de error */
+  box-shadow: 0 0 0 1px var(--register-border-error); /* Error shadow / Sombra de error */
+  background-color: var(--register-error-bg);  /* Error background / Fondo de error */
+}
+
+/* Focus state for date fields with error / Estado de foco para campos de fecha con error */
+.registerDateInput[data-error="true"] .registerInputField:focus,
+.registerDateInput[data-error="true"] .customSelectTrigger:focus {
+  box-shadow: 0 0 0 1px var(--register-border-error); /* Error focus shadow / Sombra de foco de error */
+}
+
+/* Input error focus state / Estado de foco de error de entrada */
+.registerInputField.error:focus {
+  box-shadow: 0 0 0 1px var(--register-border-error); /* Error focus shadow / Sombra de foco de error */
+}
+
+/* ============================================
+ * ERROR SLIDE-IN ANIMATION / ANIMACIÓN DE DESLIZAMIENTO DE ERROR
+ * Animation for error message appearance
+ * Animación para aparición de mensaje de error
+ * ============================================ */
+
+@keyframes registerErrorSlideIn {
+  from {
+    opacity: 0;                                /* Start transparent / Comenzar transparente */
+    transform: translateY(-10px);              /* Slide from slightly above / Deslizar desde arriba */
+  }
+  to {
+    opacity: 1;                                /* End opaque / Terminar opaco */
+    transform: translateY(0);                  /* End at normal position / Terminar en posición normal */
+  }
+}
+
+/* ============================================
+ * LAYOUT GRID / CUADRÍCULA DE DISEÑO
+ * Responsive grid for form fields
+ * Cuadrícula responsiva para campos de formulario
+ * Mobile-first: one column by default
+ * Mobile primero: una columna por defecto
+ * ============================================ */
+
+.registerInputRow {
+  display: grid;                               /* Grid layout / Diseño de cuadrícula */
+  gap: var(--register-spacing-md);             /* Gap between grid items / Espacio entre elementos de cuadrícula */
+  margin-bottom: var(--register-spacing-md);   /* Bottom margin / Margen inferior */
+  width: 100%;                                 /* Full width / Ancho completo */
+  grid-template-columns: 1fr;                  /* One column by default (mobile-first) / Una columna por defecto (mobile-first) */
+}
+
+/* ============================================
+ * TWO-COLUMN LAYOUT / DISEÑO DE DOS COLUMNAS
+ * Grid switches to two columns on larger screens
+ * La cuadrícula cambia a dos columnas en pantallas más grandes
+ * ============================================ */
+
+@media (min-width: 480px) {
+  .registerInputRow {
+    grid-template-columns: 1fr 1fr;            /* Two equal columns / Dos columnas iguales */
+  }
+  
+  /* Remove bottom margin for each input group in two-column layout */
+  /* Eliminar margen inferior para cada grupo de entrada en diseño de dos columnas */
+  .registerInputRow .registerInputGroup {
+    margin-bottom: 0;                          /* Remove bottom margin / Eliminar margen inferior */
+  }
+
+  /* Special layout for name row: three columns when there is a phone field */
+  .registerInputRow.registerNameRow {
+    grid-template-columns: 1fr 1fr 1fr;       /* Three equal columns for name/document/phone */
+    align-items: start;                        /* Align items at top */
+  }
+}
+
+/* ============================================
+ * DATE INPUT SECTION / SECCIÓN DE ENTRADA DE FECHA
+ * Birth date input section container
+ * Contenedor de sección de entrada de fecha de nacimiento
+ * ============================================ */
+
+.registerBirthDateSection {
+  margin-bottom: var(--register-spacing-md);   /* Bottom margin / Margen inferior */
+  padding: 0;                                  /* No padding / Sin relleno */
+  margin-top: 0;                               /* No top margin / Sin margen superior */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+}
+
+/* ============================================
+ * DATE HEADER / ENCABEZADO DE FECHA
+ * Header container for date label
+ * Contenedor de encabezado para etiqueta de fecha
+ * ============================================ */
+
+.registerDateHeader {
+  margin-bottom: var(--register-spacing-xl);   /* Extra large bottom margin / Margen inferior extra grande */
+}
+
+/* ============================================
+ * DATE LABEL / ETIQUETA DE FECHA
+ * Label for birth date section with icon
+ * Etiqueta para sección de fecha de nacimiento con ícono
+ * ============================================ */
+
+.registerDateLabel {
+  font-size: var(--register-font-size-base);   /* Base font size / Tamaño de fuente base */
+  color: var(--register-text-primary);         /* Primary text color / Color de texto principal */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  align-items: center;                         /* Center items vertically / Centrar elementos verticalmente */
+  gap: var(--register-spacing-sm);             /* Space between elements / Espacio entre elementos */
+  font-weight: var(--register-font-weight-medium); /* Medium font weight / Peso de fuente medio */
+  text-align: left;                            /* Left text alignment / Alineación de texto a la izquierda */
+  letter-spacing: -0.01em;                     /* Tight letter spacing / Espaciado de letras ajustado */
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth Material Design color transition / Transición suave de color Material Design */
+}
+
+/* ============================================
+ * DATE HEADER ACCENT LINE / LÍNEA DE ACENTO DEL ENCABEZADO DE FECHA
+ * Decorative line below date header
+ * Línea decorativa debajo del encabezado de fecha
+ * ============================================ */
+
+.registerDateHeader::after {
+  content: '';                                 /* Empty content for pseudo-element / Contenido vacío para pseudo-elemento */
+  display: block;                              /* Block display / Visualización en bloque */
+  width: 16px;                                 /* Line width / Ancho de línea */
+  height: 3.5px;                               /* Line height / Altura de línea */
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  top: 22px;                                   /* Top position / Posición superior */
+  left: 0;                                     /* Left position / Posición izquierda */
+  background: var(--register-bg-accent);       /* Gradient background / Fondo degradado */
+  margin: var(--register-spacing-sm) 0 0;      /* Top margin / Margen superior */
+  border-radius: var(--register-radius-sm);    /* Rounded corners / Esquinas redondeadas */
+  opacity: 0.6;                                /* Slight transparency / Ligera transparencia */
+}
+
+/* ============================================
+ * CALENDAR ICON / ÍCONO DE CALENDARIO
+ * Icon for date label
+ * Ícono para etiqueta de fecha
+ * ============================================ */
+
+.registerCalendarIcon {
+  color: var(--register-primary);              /* Primary color / Color primario */
+  margin-top: -1px;                            /* Slight top adjustment / Ligero ajuste superior */
+}
+
+/* ============================================
+ * BIRTH DATE CONTAINER / CONTENEDOR DE FECHA DE NACIMIENTO
+ * Container for date input fields
+ * Contenedor para campos de entrada de fecha
+ * Mobile-first: vertical stack
+ * Mobile primero: apilamiento vertical
+ * ============================================ */
+
+.registerBirthDateContainer {
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  flex-direction: column;                      /* Mobile-first: stack vertically / Mobile primero: apilar verticalmente */
+  gap: var(--register-spacing-md);             /* Gap between items / Espacio entre elementos */
+  margin-top: var(--register-spacing-sm);      /* Top margin / Margen superior */
+  align-items: flex-start;                     /* Align items to start / Alinear elementos al inicio */
+  padding: 0px;                                /* No padding / Sin relleno */
+}
+
+/* Contenedor del teléfono dentro de la sección de fecha
+   Por defecto (móvil) ocupa 100% y se coloca debajo del bloque de fecha.
+   En pantallas >= 768px se sitúa a la derecha del bloque de fecha y conserva ancho fijo. */
+.registerPhoneContainer {
+  width: 100%;
+  margin-top: var(--register-spacing-md);
+}
+
+@media (min-width: 768px) {
+  .registerPhoneContainer {
+    flex: 0 0 34%;               /* Ocupa ~34% del ancho a la derecha */
+    max-width: 360px;           /* Ancho máximo razonable */
+    margin-top: 0;              /* Ajustar alineación con el bloque de fecha */
+    margin-left: var(--register-spacing-lg);
+    align-self: flex-start;     /* Alinear al tope del contenedor */
+  }
+}
+
+/* ============================================
+ * DATE FIELDS / CAMPOS DE FECHA
+ * Container for day, month, year inputs
+ * Contenedor para entradas de día, mes, año
+ * ============================================ */
+
+.registerDateFields {
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  gap: var(--register-spacing-sm);             /* Gap between fields / Espacio entre campos */
+  flex: 1;                                     /* Flex grow / Crecimiento flex */
+  width: 100%;                                 /* Full width / Ancho completo */
+  flex-wrap: wrap;                             /* Wrap on small screens / Envolver en pantallas pequeñas */
+  align-content: flex-start;                   /* Align content to start / Alinear contenido al inicio */
+}
+
+/* ============================================
+ * DATE INPUT / ENTRADA DE FECHA
+ * Individual date field (day, month, year)
+ * Campo de fecha individual (día, mes, año)
+ * ============================================ */
+
+.registerDateInput {
+  flex: 1;                                     /* Flex grow equally / Crecimiento flex igual */
+  min-width: 0;                                /* Allow shrinking / Permitir encogimiento */
+}
+
+/* Date input field styling / Estilo de campo de entrada de fecha */
+.registerDateInput .inputField {
+  padding: var(--register-spacing-sm) var(--register-spacing-md); /* Field padding / Relleno del campo */
+  font-size: var(--register-font-size-base) !important; /* Base font size - fixed / Tamaño de fuente base - fijo */
+}
+
+/* Date input field - prevent font size changes on interaction / Evitar cambios de tamaño al interactuar */
+.registerDateInput .registerInputField {
+  font-size: var(--register-font-size-base) !important; /* Base font size - fixed / Tamaño de fuente base - fijo */
+}
+
+
+/* ============================================
+ * PASSWORD TOGGLE / INTERRUPTOR DE CONTRASEÑA
+ * Show/hide password button
+ * Botón para mostrar/ocultar contraseña
+ * Positioned inside password input
+ * Posicionado dentro de la entrada de contraseña
+ * ============================================ */
+
+.registerPasswordToggle {
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  right: 15px;                                 /* Right position / Posición derecha */
+  top: 36%;                                    /* Vertical position / Posición vertical */
+  transform: translateY(-50%);                 /* Center vertically / Centrar verticalmente */
+  background: transparent;                     /* Transparent background / Fondo transparente */
+  border: none;                                /* No border / Sin borde */
+  cursor: pointer;                             /* Pointer cursor / Cursor de puntero */
+  color: var(--register-text-secondary);       /* Secondary text color / Color de texto secundario */
+  border-radius: var(--register-radius-sm);    /* Rounded corners / Esquinas redondeadas */
+  padding: var(--register-spacing-sm);         /* Button padding / Relleno del botón */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  align-items: center;                         /* Center vertically / Centrar verticalmente */
+  justify-content: center;                     /* Center horizontally / Centrar horizontalmente */
+  transition: color var(--register-transition-base); /* Smooth color transition / Transición suave de color */
+  z-index: 1;                                  /* Stacking order / Orden de apilamiento */
+}
+
+/* Password toggle icon / Ícono del interruptor de contraseña */
+.registerPasswordToggle svg {
+  width: 20px;                                 /* Icon width / Ancho del ícono */
+  height: 20px;                                /* Icon height / Altura del ícono */
+}
+
+/* Password toggle hover state / Estado hover del interruptor de contraseña */
+.registerPasswordToggle:hover {
+  color: #4b5563;                              /* Darker color / Color más oscuro */
+  background-color: rgba(107, 114, 128, 0.1);  /* Light background / Fondo claro */
+}
+
+/* Password toggle focus state / Estado de foco del interruptor de contraseña */
+.registerPasswordToggle:focus-visible {
+  outline: 2px solid var(--register-primary);  /* Focus outline / Contorno de foco */
+  outline-offset: 2px;                         /* Outline offset / Desplazamiento del contorno */
+  border-radius: var(--register-radius-sm);    /* Rounded corners / Esquinas redondeadas */
+}
+
+/* ============================================
+ * PASSWORD INPUT FIELD / CAMPO DE ENTRADA DE CONTRASEÑA
+ * Extra padding for toggle button
+ * Relleno extra para botón de toggle
+ * ============================================ */
+
+#password.registerInputField {
+  padding-right: 50px;                         /* Space for toggle button / Espacio para botón de toggle */
+}
+
+/* ============================================
+ * PASSWORD REQUIREMENTS / REQUISITOS DE CONTRASEÑA
+ * Password strength requirements display
+ * Visualización de requisitos de fortaleza de contraseña
+ * ============================================ */
+
+.registerPasswordRequirements {
+  margin-top: var(--register-spacing-md);      /* Top margin / Margen superior */
+  padding: var(--register-spacing-md);         /* Container padding / Relleno del contenedor */
+  background: var(--register-bg-secondary);    /* Secondary background / Fondo secundario */
+  border-radius: var(--register-radius-md);    /* Rounded corners / Esquinas redondeadas */
+  border: var(--register-border-thin) solid var(--register-border-primary); /* Thin border / Borde delgado */
+}
+
+/* ============================================
+ * REQUIREMENTS TITLE / TÍTULO DE REQUISITOS
+ * Title for password requirements section
+ * Título para sección de requisitos de contraseña
+ * ============================================ */
+
+.registerRequirementsTitle {
+  font-size: var(--register-font-size-sm);     /* Small font size / Tamaño de fuente pequeño */
+  font-weight: var(--register-font-weight-medium); /* Medium font weight / Peso de fuente medio */
+  color: var(--register-text-primary);         /* Primary text color / Color de texto principal */
+  margin-bottom: var(--register-spacing-sm);   /* Bottom margin / Margen inferior */
+}
+
+/* ============================================
+ * REQUIREMENTS LIST / LISTA DE REQUISITOS
+ * List of password requirements
+ * Lista de requisitos de contraseña
+ * ============================================ */
+
+.registerRequirementsList {
+  list-style: none;                            /* Remove list bullets / Eliminar viñetas de lista */
+  padding: 0;                                  /* No padding / Sin relleno */
+  margin: 0;                                   /* No margin / Sin margen */
+}
+
+/* ============================================
+ * REQUIREMENT ITEM / ELEMENTO DE REQUISITO
+ * Individual password requirement item
+ * Elemento individual de requisito de contraseña
+ * With circle indicator that changes when met
+ * Con indicador circular que cambia cuando se cumple
+ * ============================================ */
+
+.registerRequirementsList li {
+  font-size: var(--register-font-size-sm);     /* Small font size / Tamaño de fuente pequeño */
+  color: var(--register-text-secondary);       /* Secondary text color / Color de texto secundario */
+  padding: var(--register-spacing-xs) 0;       /* Vertical padding / Relleno vertical */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  align-items: center;                         /* Center vertically / Centrar verticalmente */
+  gap: var(--register-spacing-sm);             /* Gap between icon and text / Espacio entre ícono y texto */
+  transition: color var(--register-transition-base); /* Smooth color transition / Transición suave de color */
+}
+
+/* Requirement indicator - empty circle / Indicador de requisito - círculo vacío */
+.registerRequirementsList li::before {
+  content: '○';                                /* Empty circle / Círculo vacío */
+  color: var(--register-text-tertiary);        /* Tertiary text color / Color de texto terciario */
+  font-weight: var(--register-font-weight-bold); /* Bold weight / Peso negrita */
+  transition: all var(--register-transition-base); /* Smooth transitions / Transiciones suaves */
+}
+
+/* ============================================
+ * REQUIREMENT MET STATE / ESTADO DE REQUISITO CUMPLIDO
+ * Styling when requirement is satisfied
+ * Estilo cuando el requisito está satisfecho
+ * ============================================ */
+
+.registerRequirementsList li.met {
+  color: var(--register-success);              /* Success color / Color de éxito */
+  font-weight: var(--register-font-weight-medium); /* Medium weight / Peso medio */
+}
+
+/* Requirement indicator - filled circle / Indicador de requisito - círculo lleno */
+.registerRequirementsList li.met::before {
+  content: '●';                                /* Filled circle / Círculo lleno */
+  color: var(--register-success);              /* Success color / Color de éxito */
+}
+
+/* ============================================
+ * FORM NAVIGATION / NAVEGACIÓN DEL FORMULARIO
+ * Container for previous/next/submit buttons
+ * Contenedor para botones anterior/siguiente/enviar
+ * Positioned at bottom of form
+ * Posicionado en la parte inferior del formulario
+ * ============================================ */
+
+.registerFormNavigation {
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  justify-content: space-between;              /* Space between buttons / Espacio entre botones */
+  gap: var(--register-spacing-sm);             /* Gap between buttons / Espacio entre botones */
+  flex-direction: column;                      /* Mobile-first: stack buttons / Mobile primero: apilar botones */
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  bottom: 20px;                                /* Bottom position / Posición inferior */
+  left: 24px;                                 /* Left position / Posición izquierda */
+  right: 24px;                                /* Right position / Posición derecha */
+  padding: 0 var(--register-spacing-md);       /* Horizontal padding / Relleno horizontal */
+  z-index: 1;                                  /* Lower z-index / Z-index menor */
+}
+
+/* ============================================
+ * NAVIGATION BUTTONS / BOTONES DE NAVEGACIÓN
+ * Previous, Next, and Submit button styling
+ * Estilo de botones Anterior, Siguiente y Enviar
+ * Consistent styling across all navigation buttons
+ * Estilo consistente en todos los botones de navegación
+ * ============================================ */
+
+.registerPrevBtn,
+.registerNextBtn,
+.registerSubmitBtn {
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  margin-top: 10px;                         /* Top margin / Margen superior */
+  align-items: center;                         /* Center vertically / Centrar verticalmente */
+  justify-content: center;                     /* Center horizontally / Centrar horizontalmente */
+  height: 46px;                                /* Button height / Altura del botón */
+  gap: var(--register-spacing-sm);             /* Gap between icon and text / Espacio entre ícono y texto */
+  max-width: 150px;                            /* Maximum button width / Ancho máximo del botón */
+  padding: 0.75rem var(--register-spacing-md); /* Button padding / Relleno del botón */
+  color: var(--register-primary);              /* Primary color / Color primario */
+  font-size: var(--register-font-size-sm);     /* Small font size / Tamaño de fuente pequeño */
+  font-weight: var(--register-font-weight-semibold); /* Semibold weight / Peso semi-negrita */
+  border-radius: var(--register-radius-lg);    /* Large rounded corners / Esquinas muy redondeadas */
+  cursor: pointer;                             /* Pointer cursor / Cursor de puntero */
+  transition: all var(--register-transition-base); /* Smooth transitions / Transiciones suaves */
+  background: var(--register-primary-light-hover);   /* Primary focus background / Fondo de foco primario */
+  box-shadow: var(--register-shadow-base);     /* Base shadow / Sombra base */
+  transform: translateX(0);                    /* Initial transform / Transformación inicial */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  width: 100%;                                 /* Mobile-first: full width / Mobile primero: ancho completo */
+}
+
+/* ============================================
+ * BUTTON HOVER STATE / ESTADO HOVER DE BOTÓN
+ * Hover effects for navigation buttons
+ * Efectos hover para botones de navegación
+ * ============================================ */
+
+.registerPrevBtn:hover:not(:disabled) {
+  background: var(--register-primary-dark-hover);   /* Primary focus background / Fondo de foco primario */
+  transform: translateX(-6px) scale(1.0);                 /* Slide left / Deslizar a la izquierda */
+  box-shadow: 0 6px 12px rgba(65, 93, 252, 0.12); /* Enhanced shadow / Sombra mejorada */
+}
+
+/* Next and Submit buttons slide right / Botones Siguiente y Enviar deslizan a la derecha */
+.registerNextBtn:hover:not(:disabled) {
+  transform: translateX(6px)  scale(1.0);                  /* Slide right / Deslizar a la derecha */
+  box-shadow: 0 6px 12px rgba(65, 93, 252, 0.12); /* Enhanced shadow / Sombra mejorada */
+  background: var(--register-primary-dark-hover);   /* Primary focus background / Fondo de foco primario */
+}
+
+.registerSubmitBtn:hover:not(:disabled) {
+  transform: translateY(-4px)  scale(1.0);                  /* Slide right / Deslizar a la derecha */
+  box-shadow: 0 6px 12px rgba(65, 93, 252, 0.12); /* Enhanced shadow / Sombra mejorada */
+  background: var(--register-primary-dark-hover);   /* Primary focus background / Fondo de foco primario */
+}
+
+
+/* ============================================
+ * ARROW ICON / ÍCONO DE FLECHA
+ * Icon for navigation buttons
+ * Ícono para botones de navegación
+ * ============================================ */
+
+.registerArrowIcon {
+  width: 20px;                                 /* Icon width / Ancho del ícono */
+  height: 20px;                                /* Icon height / Altura del ícono */
+  display: inline-block;                       /* Inline block display / Visualización en bloque en línea */
+  vertical-align: middle;                      /* Vertical alignment / Alineación vertical */
+}
+
+/* ============================================
+ * LOADING SPINNER / SPINNER DE CARGA
+ * Spinner for submit button loading state
+ * Spinner para estado de carga del botón de envío
+ * ============================================ */
+
+.registerSpinner {
+  display: inline-block;                       /* Inline block display / Visualización en bloque en línea */
+  width: 16px;                                 /* Spinner width / Ancho del spinner */
+  height: 16px;                                /* Spinner height / Altura del spinner */
+  border: 2px solid rgba(255, 255, 255, 0.3);  /* Light border / Borde claro */
+  border-top-color: white;                     /* White top border / Borde superior blanco */
+  border-radius: var(--register-radius-full);  /* Full circle / Círculo completo */
+  animation: registerSpin 0.6s linear infinite; /* Spin animation / Animación de giro */
+}
+
+/* Spinner rotation animation / Animación de rotación del spinner */
+@keyframes registerSpin {
+  to {
+    transform: rotate(360deg);                 /* Full rotation / Rotación completa */
+  }
+}
+
+/* ============================================
+ * PHONE DROPDOWN ANIMATIONS / ANIMACIONES DE DROPDOWN DE TELÉFONO
+ * Optimized animations for country dropdown
+ * Animaciones optimizadas para dropdown de países
+ * ============================================ */
+
+/* Slide up and fade in animation / Animación de deslizamiento hacia arriba y desvanecimiento */
+@keyframes slideUpIn {
+  0% {
+    opacity: 0;                                /* Start transparent / Comenzar transparente */
+    transform: translateY(8px) scale(0.97);    /* Start below and smaller / Comenzar abajo y más pequeño */
+  }
+  50% {
+    opacity: 0.8;                              /* Half visible / Medio visible */
+  }
+  100% {
+    opacity: 1;                                /* Fully visible / Completamente visible */
+    transform: translateY(0) scale(1);         /* End at normal position / Terminar en posición normal */
+  }
+}
+
+/* Simple fade in animation / Animación simple de desvanecimiento */
+@keyframes fadeIn {
+  from {
+    opacity: 0;                                /* Start transparent / Comenzar transparente */
+  }
+  to {
+    opacity: 1;                                /* End opaque / Terminar opaco */
+  }
+}
+
+/* Subtle entrance animation for phone dropdown: very small translate + fade-in */
+@keyframes gentleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.997);
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ============================================
+  * PHONE INPUT FIELD / CAMPO DE ENTRADA DE TELÉFONO
+ * ============================================ */
+/* PHONE INPUT - specific overrides to position the floating label to the right
+   so the flag + country code (left) remains visually outside the label area. */
+.phoneInputGroup .registerInputLabel {
+  /* Default (empty) state: push label to the right so the divider/button appears to the left */
+  left: 100px; /* increased to match wider selector so text doesn't overlap */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth Material Design transition / Transición suave Material Design */
+  will-change: top, left, font-size, color, font-weight; /* Optimize performance / Optimizar rendimiento */
+}
+
+/* Country selector button positioned: visual divider is implemented separately */
+.phoneInputGroup .countrySelectorButton {
+  position: absolute;
+  left: 0px; /* keep the selector at the left edge */
+  width: 37%; /* increased selector width so 3-digit codes fit comfortably */
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: flex-start; /* ensure left alignment inside the selector */
+  align-items: center;
+  gap: 0px;
+  padding: 0 8px;
+  cursor: pointer;
+  z-index: 3; /* above divider so clicks register */
+  height: calc(100% - 4px);
+}
+
+.phoneInputGroup .countrySelectorButton[disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Flecha del selector de países - ChevronDown icon */
+.phoneInputGroup .countrySelectorButton .countrySelectorArrow {
+  display: inline-flex; /* Flex para centrar el SVG */
+  position: absolute;
+  margin-left: 64px;
+  top: 50%;
+  color: #666; /* Mismo color que CustomSelect */
+  flex-shrink: 0; /* Evitar que se encoja */
+  transition: transform var(--register-transition-base); /* Transición suave igual que CustomSelect */
+  transform: translateY(-50%); /* Posición inicial igual que CustomSelect */
+}
+
+/* Rotate icon when open - Misma animación que CustomSelect */
+.phoneInputGroup .countrySelectorButton[data-state = 'open'] .countrySelectorArrow {
+  transform: translateY(-50%) rotate(180deg); /* Misma transformación que CustomSelect */
+  color: #415dfc; /* Color primario cuando está abierto */
+}
+
+/* Independent vertical divider between selector and input */
+.phone-divider {
+  position: absolute;
+  left: 90px; /* selector left (0) + selector width (128) */
+  top: 1px;
+  bottom: 12px;
+  width: 1px;
+  height: 97%;
+  background: rgba(0,0,0,0.12);
+  border-radius: 1px;
+  z-index: 2; /* below button but above input background */
+  pointer-events: none; /* allow clicks to pass to selector/input */
+}
+
+/* Ensure the input text starts to the right of the divider */
+.phoneInputGroup .registerInputField {
+  padding-left: 95px !important; /* Optimizado: divider left + gap; !important to win specificity */
+  padding-right: 8px !important; /* Más espacio a la derecha para números largos */
+  text-align: left; /* ensure text starts at left of input area */
+  box-sizing: border-box;
+  font-size: 16px; /* Tamaño de fuente ligeramente más pequeño para acomodar más dígitos */
+}
+
+/* ----- Selector-specific small elements: keep selector visuals independent from dropdown list ----- */
+/* ----- Elementos pequeños específicos del selector: mantener los elementos visuales del selector independientes de la lista desplegable ----- */
+
+.phoneInputGroup .countrySelectorButton .selectorFlagWrapper {
+  width: 34px; /* fixed space for the flag */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.phoneInputGroup .countrySelectorButton .selectorFlagWrapper .phone-country-flag,
+.phoneInputGroup .countrySelectorButton .selectorFlagWrapper img {                                /* Flag width / Ancho de bandera */
+  height: 19px;                                /* Flag height / Altura de bandera */
+  min-height: 10px;
+  flex-shrink: 0;
+  top: 0px;
+  border-radius: 6px;
+  margin-left: -10px;
+  bottom: 20px;
+}
+
+/* Código de país dentro del botón del selector */
+.phoneInputGroup .countrySelectorButton .selectorCountryCode {
+  font-size: 14px;
+  font-weight: 500;
+  top: 30%;
+  transform: translateX(-4px);
+  margin-left: 32px;
+  color: var(--register-text-secondary);
+  white-space: nowrap; /* keep +XXX together */
+  width: 10px;
+  height: auto;
+  min-width: 30px;
+  max-width: 30px;
+  display: inline-block;
+  text-align: right;   /* align the plus/number to the right within the area */
+  will-change: transform; /* hint for smoother transforms */
+  position: absolute;
+}
+
+
+/* ============================================
+ * PHONE COUNTRY DROPDOWN - ELITE PREMIUM DESIGN
+ * DROPDOWN DE PAÍS DE TELÉFONO - DISEÑO ELITE PREMIUM
+ * Matching CustomSelect design for consistency
+ * Diseño idéntico a CustomSelect para consistencia
+ * Positioned above input field
+ * Posicionado sobre el campo de entrada
+ * ============================================ */
+
+.phone-country-dropdown {
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  top: auto;                                   /* Auto top / Superior automático */
+  bottom: 100%;                                /* Position above input / Posicionar sobre entrada */
+  left: -2px;                                     /* Align to left / Alinear a la izquierda */
+  width: 180px;                                  /* 80% width / 80% de ancho */
+  min-width: 100px; /* Ancho mínimo para legibilidad */
+  max-width: 280px; /* Ancho máximo para evitar excesos */
+  margin-bottom: 8px;                          /* Bottom spacing / Espaciado inferior */
+  flex-shrink: 0;                           /* Prevent shrinking / Prevenir encogimiento */
+  max-height: 280px;                           /* Maximum height / Altura máxima */
+  overflow: hidden;                            /* Hide overflow / Ocultar desbordamiento */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  flex-direction: column;                      /* Vertical layout / Diseño vertical */
+  animation: gentleFadeIn 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  will-change: opacity, transform;
+  /* Match CustomSelect content: gradient, border and radius for consistent card look */
+  background: linear-gradient(
+    to bottom,
+    #f0f2ff 0%,
+    #f8f9ff 8%,
+    #ffffff 15%,
+    #ffffff 100%
+  );
+  z-index: 1000;                               /* High z-index for visibility / Z-index alto para visibilidad */
+  transform-origin: bottom left;               /* Transform origin / Origen de transformación */
+  transform: translateZ(0);                    /* Force GPU composition / Forzar composición de GPU */
+  border-radius: 12px;                         /* Rounded corners / Esquinas redondeadas */
+  border: 1.5px solid #e0e3e9;                 /* Match CustomSelect border thickness/color */
+  /* Shadow matched to CustomSelect (.customSelectContent) for visual consistency */
+  box-shadow: 0 4px 12px rgba(65, 93, 252, 0.20), 
+              0 2px 6px rgba(65, 93, 252, 0.15),
+              0 14px 32px rgba(65, 93, 252, 0.15) !important;
+}
+
+/* ============================================
+ * PHONE COUNTRY DROPDOWN VIEWPORT / VIEWPORT DEL DROPDOWN DE PAÍS
+ * Scrollable container for country options
+ * Contenedor desplazable para opciones de países
+ * This element scrolls / Este elemento se desplaza
+ * ============================================ */
+
+.phone-country-dropdown-viewport {
+  max-height: 300px;                           /* Maximum height / Altura máxima */
+  overflow-y: auto;                            /* Vertical scroll / Desplazamiento vertical */
+  overflow-x: hidden;                          /* Hide horizontal scroll / Ocultar desplazamiento horizontal */
+  scroll-behavior: smooth;                     /* Smooth scrolling / Desplazamiento suave */
+  padding-right: 8px;                          /* Right padding for scrollbar / Relleno derecho para scrollbar */
+  margin-top: 6px;
+}
+
+/* ============================================
+ * PHONE COUNTRY DROPDOWN SCROLLBAR - OPTIMIZED
+ * SCROLLBAR DEL DROPDOWN DE PAÍS - OPTIMIZADO
+ * Custom scrollbar styling
+ * Estilo personalizado de scrollbar
+ * More subtle and professional
+ * Más sutil y profesional
+ * ============================================ */
+
+/* Scrollbar track / Pista del scrollbar */
+.phone-country-dropdown-viewport::-webkit-scrollbar {
+  width: 8px;                                  /* Scrollbar width / Ancho del scrollbar */
+  height: 8px;                                 /* Scrollbar height / Altura del scrollbar */
+  display: block;                              /* Block display / Visualización en bloque */
+}
+
+/* Scrollbar track background / Fondo de la pista del scrollbar */
+.phone-country-dropdown-viewport::-webkit-scrollbar-track {
+  background: linear-gradient(
+    to right,
+    rgba(248, 249, 255, 0.6) 0%,
+    rgba(240, 242, 255, 0.4) 100%
+  );
+  border-radius: 10px;                         /* Rounded track / Pista redondeada */
+  margin: 8px 0;                               /* Vertical margin / Margen vertical */
+  box-shadow: inset 1px 0 2px rgba(74, 107, 252, 0.05); /* Inset shadow / Sombra interior */
+  border: none;                                /* No border / Sin borde */
+}
+
+/* Scrollbar thumb / Pulgar del scrollbar */
+.phone-country-dropdown-viewport::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(74, 107, 252, 0.85) 0%,
+    rgba(90, 118, 252, 0.95) 50%,
+    rgba(74, 107, 252, 0.85) 100%
+  );
+  border-radius: 10px;                         /* Rounded thumb / Pulgar redondeado */
+  border: 1.5px solid rgba(255, 255, 255, 0.9); /* White border / Borde blanco */
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
+  box-shadow: 
+    0 2px 6px rgba(74, 107, 252, 0.2),         /* Main shadow / Sombra principal */
+    0 1px 3px rgba(0, 0, 0, 0.08),             /* Secondary shadow / Sombra secundaria */
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);    /* Inner highlight / Resaltado interior */
+  min-height: 40px;                            /* Minimum thumb height / Altura mínima del pulgar */
+}
+
+/* Scrollbar thumb hover state / Estado hover del pulgar del scrollbar */
+.phone-country-dropdown-viewport::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(65, 93, 252, 0.95) 0%,
+    rgba(80, 108, 252, 1) 50%,
+    rgba(65, 93, 252, 0.95) 100%
+  );
+  box-shadow: 
+    0 3px 8px rgba(65, 93, 252, 0.3),          /* Enhanced shadow / Sombra mejorada */
+    0 1px 4px rgba(0, 0, 0, 0.1),              /* Secondary shadow / Sombra secundaria */
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);    /* Inner highlight / Resaltado interior */
+  transform: scaleX(1.15);                     /* Expand horizontally / Expandir horizontalmente */
+}
+
+
+/* ============================================
+  * PHONE COUNTRY OPTION / OPCIÓN DE PAÍS DE TELÉFONO
+  * Base styling for country options
+  * Estilo base para opciones de países
+ * ============================================ */
+
+.phone-country-option .phone-country-code {
+  flex-shrink: 0;                              /* Prevent shrinking / Prevenir encogimiento */
+  font-size: 17px;                             /* Font size / Tamaño de fuente */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  overflow: hidden;                            /* Prevent overflow / Prevenir desbordamiento */
+  font-weight: 600;                            /* Bold font / Fuente negrita */
+  max-height: 30px;                           /* Maximum height / Altura máxima */
+  height: 23px;
+  text-align: center;                          /* Center text / Centrar texto */
+  padding-right: 30px;                        /* Less space before scrollbar / Menos espacio antes del scrollbar */
+
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth color transition / Transición suave de color */
+}
+
+
+/* ============================================
+ * BANDERA DE lA LISTA DESPLEGABLE DE PAÍS DE TELÉFONO
+ * Flag styling for phone dropdown list
+ * Estilo de bandera para la lista desplegable de países de teléfono
+ * ============================================ */
+
+.phone-country-option .phone-country-flag {
+  width: 24px;                                 /* Flag width / Ancho de bandera */
+  height: 20px;                                /* Flag height / Altura de bandera */
+  min-width: 30px;
+  min-height: 10px;
+  border-radius: 6px;                          /* Rounded corners / Esquinas redondeadas */
+  flex-shrink: 0;                              /* Prevent shrinking / Prevenir encogimiento */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions / Transiciones suaves */
+  position: relative;                          /* Relative positioning for pseudo-element / Posicionamiento relativo para pseudo-elemento */
+  overflow: hidden;                            /* Contain gradient / Contener degradado */
+  text-align: center;
+  transform: translateX(0px);
+  bottom: 2px;
+}
+
+
+/* ============================================
+  * PHONE COUNTRY OPTION / OPCIÓN DE PAÍS DE TELÉFONO
+  * Base styling for country options
+ * ============================================ */
+ .phone-country-option {
+  z-index: 1; 
+  box-sizing: border-box;                      /* Border box sizing / Tamaño de caja de borde */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  align-items: center;                         /* Center vertically / Centrar verticalmente */
+  justify-content: space-between;              /* Space between items / Espacio entre elementos */
+  width: 160px;                                 /* Full width / Ancho completo */
+  padding: 14px 20px 8px 10px;                  /* Reduced vertical padding / Relleno vertical reducido */
+  height: 47px;                                /* Fixed height for consistency / Altura fija para consistencia */
+  line-height: 1.2;                            /* Line height / Altura de línea */
+  color: #424242;                              /* Dark text color / Color de texto oscuro */
+  cursor: pointer;                             /* Pointer cursor / Cursor de puntero */
+  user-select: none;                           /* Prevent text selection / Prevenir selección de texto */
+  border-radius: 16px;                         /* Rounded corners / Esquinas redondeadas */
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-bottom: 8px;                          /* Space between options / Espacio entre opciones */
+  position: relative;                          /* Relative positioning for check / Posicionamiento relativo para check */
+  margin-left: 2px;                            /* Slight left margin / Margen izquierdo ligero */
+}
+
+/* Country option hover state / Estado hover de opción de país */
+.phone-country-option:hover {
+    background: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  );
+  color: #415dfc;
+  font-weight: 500;
+  outline: none;
+  transform: translateX(3px) scale(1.0);        /* Slide right / Deslizar a la derecha */
+}
+
+.phone-country-option .phone-country-flag
+{
+  transform: translateX(3px);                  /* Compensate flag movement / Compensar movimiento de bandera */
+}
+
+/* Selected country option / Opción de país seleccionada */
+.phone-country-option.selected {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 107, 252, 0.15) 0%,
+    rgba(99, 128, 252, 0.1) 50%,
+    rgba(74, 107, 252, 0.12) 100%
+  );
+  border: 3px solid rgba(0, 47, 255, 0.35);  /* Primary border / Borde primario */
+  font-weight: 600;                            /* Bold font / Fuente negrita */
+  color: #415dfc;                              /* Primary color / Color primario */
+  position: relative;                          /* Relative positioning / Posicionamiento relativo */
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-left: 4px;
+}
+
+/* Compensar el movimiento del contenedor para que el contenido permanezca en su lugar */
+.phone-country-option.selected .phone-country-flag {
+  /* Mover el contenido a la derecha para compensar el movimiento del contenedor */
+  transform: translateX(-2px);
+}
+
+/* Selected option hover state / Estado hover de opción seleccionada */
+.phone-country-option.selected:hover {
+  background: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  );
+  transform: translateX(3px) scale(1.0);                  /* Slide right / Deslizar a la derecha */    /* Enhanced outer shadow / Sombra exterior mejorada */
+}
+
+
+/* ============================================
+ * CHECK ICON FOR SELECTED OPTION / ÍCONO DE VERIFICACIÓN PARA OPCIÓN SELECCIONADA
+ * SVG icon from Lucide React (same as CustomSelect)
+ * Ícono SVG de Lucide React (igual que CustomSelect)
+ * ============================================ */
+
+/* 🎯 Mismo estilo del check que CustomSelect (SVG de Lucide React) */
+.phone-country-check-icon {
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  top: 33%;                                   /* Top position / Posición superior */
+  font-size: 18px;
+  right: 10px;                                 /* Right position (igual que CustomSelect) / Posición derecha */
+  color: #415dfc;                              /* 🎯 Color azul primario */
+  display: inline-flex;                        /* 🎯 Flex para centrado perfecto */
+  align-items: center;                         /* 🎯 Alinear verticalmente */
+  justify-content: center;                     /* 🎯 Centrar horizontalmente */
+  pointer-events: none;                        /* Ignore pointer events / Ignorar eventos de puntero */
+}
+
+
+/* ============================================
+ * SUMMARY SECTION / SECCIÓN DE RESUMEN
+ * Form data summary display
+ * Visualización de resumen de datos del formulario
+ * Final step before submission
+ * Paso final antes del envío
+ * ============================================ */
+
+.registerSummary {
+  background-color: var(--register-bg-secondary); /* Secondary background / Fondo secundario */
+  border-radius: var(--register-radius-md);    /* Rounded corners / Esquinas redondeadas */
+  padding: var(--register-spacing-lg);         /* Container padding / Relleno del contenedor */
+  border: var(--register-border-base) solid var(--register-border-primary); /* Primary border / Borde primario */
+}
+
+/* Summary heading / Encabezado de resumen */
+.registerSummary h3 {
+  color: var(--register-text-primary);         /* Primary text color / Color de texto principal */
+  font-size: var(--register-font-size-lg);     /* Large font size / Tamaño de fuente grande */
+  font-weight: var(--register-font-weight-medium); /* Medium font weight / Peso de fuente medio */
+  margin-bottom: var(--register-spacing-md);   /* Bottom margin / Margen inferior */
+}
+
+/* Summary paragraph / Párrafo de resumen */
+.registerSummary p {
+  color: var(--register-text-secondary);       /* Secondary text color / Color de texto secundario */
+  margin-bottom: var(--register-spacing-md);   /* Bottom margin / Margen inferior */
+  font-size: var(--register-font-size-sm);     /* Small font size / Tamaño de fuente pequeño */
+  line-height: var(--register-line-height-base); /* Base line height / Altura de línea base */
+}
+
+/* Summary strong text / Texto en negrita de resumen */
+.registerSummary p strong {
+  color: var(--register-text-primary);         /* Primary text color / Color de texto principal */
+  font-weight: var(--register-font-weight-medium); /* Medium font weight / Peso de fuente medio */
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN - SMALL DEVICES (≥480px)
+ * DISEÑO RESPONSIVO - DISPOSITIVOS PEQUEÑOS (≥480px)
+ * Landscape phones / Teléfonos horizontales
+ * ============================================ */
+
+@media (min-width: 480px) {
+  /* Form navigation adjustments / Ajustes de navegación del formulario */
+  .registerFormNavigation {
+    flex-direction: row;                       /* Horizontal layout / Diseño horizontal */
+  }
+  
+  /* Button adjustments / Ajustes de botones */
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    width: auto;                               /* Auto width / Ancho automático */
+    flex: 1;                                   /* Flex grow / Crecimiento flex */
+  }
+  
+  /* Two-column layout confirmed / Diseño de dos columnas confirmado */
+  .registerInputRow {
+    grid-template-columns: 1fr 1fr;            /* Two equal columns / Dos columnas iguales */
+  }
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN - MEDIUM DEVICES (≥640px)
+ * DISEÑO RESPONSIVO - DISPOSITIVOS MEDIANOS (≥640px)
+ * Tablets portrait / Tabletas verticales
+ * ============================================ */
+
+@media (min-width: 640px) {
+  /* Two-column layout maintained / Diseño de dos columnas mantenido */
+  .registerInputRow {
+    grid-template-columns: 1fr 1fr;            /* Two equal columns / Dos columnas iguales */
+    gap: var(--register-spacing-lg);           /* Large gap / Espacio grande */
+  }
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN - LARGE DEVICES (≥768px)
+ * DISEÑO RESPONSIVO - DISPOSITIVOS GRANDES (≥768px)
+ * Tablets landscape / Tabletas horizontales
+ * ============================================ */
+
+@media (min-width: 768px) {
+  /* Two-column layout with larger gap / Diseño de dos columnas con espacio mayor */
+  .registerInputRow {
+    grid-template-columns: 1fr 1fr;            /* Two equal columns / Dos columnas iguales */
+    gap: var(--register-spacing-xl);           /* Extra large gap / Espacio extra grande */
+  }
+  
+  /* Birth date container adjustments / Ajustes de contenedor de fecha de nacimiento */
+  .registerBirthDateContainer {
+    flex-direction: row;                       /* Horizontal layout / Diseño horizontal */
+  }
+  
+  /* Date fields adjustments / Ajustes de campos de fecha */
+  .registerDateFields {
+    flex: 2;                                   /* Larger flex grow / Mayor crecimiento flex */
+    align-items: flex-start;                   /* Align date inputs to top */
+  }
+  
+  /* Phone input adjustments / Ajustes de entrada de teléfono */
+  .registerPhoneInput {
+    flex: 2;                                   /* Larger flex grow / Mayor crecimiento flex */
+    display: flex;                             /* Flex container so we can align its content */
+    align-items: flex-start;                   /* Align phone input to top to match date fields */
+  }
+
+  /* Ensure the phone input field uses same sizing as other inputs */
+  .registerPhoneInput .registerInputField,
+  .registerPhoneInput .inputField {
+    height: 54px;                              /* Match input height */
+    padding: 13px 15px;                        /* Match input padding */
+    box-sizing: border-box;
+  }
+
+  /* Align the date column and phone column to top in the row */
+  .registerInputRow.registerBirthDateContent {
+    align-items: flex-start;
+  }
+
+  /* Remove extra top margin from date container on larger screens so both columns start at same baseline */
+  .registerBirthDateContainer {
+    margin-top: 0;
+  }
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN - EXTRA LARGE DEVICES (≥1024px)
+ * DISEÑO RESPONSIVO - DISPOSITIVOS EXTRA GRANDES (≥1024px)
+ * Desktops / Escritorios
+ * ============================================ */
+
+@media (min-width: 1024px) {
+  /* Button hover enhancements / Mejoras de hover de botones */
+  .registerPrevBtn:hover:not(:disabled),
+  .registerNextBtn:hover:not(:disabled),
+  .registerSubmitBtn:hover:not(:disabled) {
+    box-shadow: var(--register-shadow-md);     /* Medium shadow / Sombra media */
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY - SCREEN READER ONLY
+ * ACCESIBILIDAD - SOLO PARA LECTORES DE PANTALLA
+ * Hidden content for screen readers
+ * Contenido oculto para lectores de pantalla
+ * ============================================ */
+
+.srOnly {
+  position: absolute;                          /* Absolute positioning / Posicionamiento absoluto */
+  width: 1px;                                  /* Minimal width / Ancho mínimo */
+  height: 1px;                                 /* Minimal height / Altura mínima */
+  padding: 0;                                  /* No padding / Sin relleno */
+  margin: -1px;                                /* Negative margin / Margen negativo */
+  overflow: hidden;                            /* Hide overflow / Ocultar desbordamiento */
+  clip: rect(0, 0, 0, 0);                      /* Clip content / Recortar contenido */
+  white-space: nowrap;                         /* No wrap text / No ajustar texto */
+  border-width: 0;                             /* No border / Sin borde */
+}
+
+/* ============================================
+ * BROWSER COMPATIBILITY - CSS GRID FALLBACK
+ * COMPATIBILIDAD DE NAVEGADOR - RESPALDO DE CSS GRID
+ * Progressive enhancement fallbacks
+ * Respaldos de mejora progresiva
+ * Flexbox fallback for older browsers
+ * Respaldo de flexbox para navegadores antiguos
+ * ============================================ */
+
+/* Fallback for browsers without CSS Grid */
+/* Respaldo para navegadores sin CSS Grid */
+@supports not (display: grid) {
+  .inputRow {
+    display: flex;                             /* Flexbox layout / Diseño flexbox */
+    flex-wrap: wrap;                           /* Wrap items / Envolver elementos */
+  }
+  
+  .inputRow > * {
+    flex: 1 1 100%;                            /* Full width items / Elementos de ancho completo */
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY PREFERENCES - REDUCED MOTION
+ * PREFERENCIAS DE ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+ * Respects user's motion preferences
+ * Respeta las preferencias de movimiento del usuario
+ * ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Disable animations for users with motion sensitivity */
+  /* Deshabilitar animaciones para usuarios con sensibilidad al movimiento */
+  .registerForm,
+  .registerForm *,
+  .registerForm *::before,
+  .registerForm *::after {
+    animation-duration: 0.01ms !important;     /* Minimal animation / Animación mínima */
+    animation-iteration-count: 1 !important;   /* Single iteration / Una sola iteración */
+    transition-duration: 0.01ms !important;    /* Minimal transition / Transición mínima */
+    scroll-behavior: auto !important;          /* Auto scroll / Desplazamiento automático */
+  }
+}
+
+/* ============================================
+ * ULTRA SMALL DEVICES (≤320px)
+ * DISPOSITIVOS ULTRA PEQUEÑOS (≤320px)
+ * Very old phones and smartwatches
+ * Teléfonos muy antiguos y smartwatches
+ * ============================================ */
+
+@media (max-width: 320px) {
+  /* Step title adjustments / Ajustes de título de paso */
+  .registerFormStep h2 {
+    font-size: 15px;                           /* Smaller font / Fuente más pequeña */
+    margin-bottom: var(--register-spacing-lg); /* Large margin / Margen grande */
+  }
+  
+  /* Input field adjustments / Ajustes de campo de entrada */
+  .registerInputField {
+    height: 48px;                              /* Smaller height / Altura más pequeña */
+    font-size: 14px;                           /* Smaller font / Fuente más pequeña */
+    padding: 11px 13px;                        /* Reduced padding / Relleno reducido */
+  }
+  
+  /* Input label adjustments / Ajustes de etiqueta de entrada */
+  .registerInputLabel {
+    font-size: 13px;                           /* Smaller font / Fuente más pequeña */
+  }
+  
+  /* Button adjustments / Ajustes de botones */
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    height: 42px;                              /* Smaller height / Altura más pequeña */
+    font-size: 13px;                           /* Smaller font / Fuente más pequeña */
+    padding: 0.625rem var(--register-spacing-sm); /* Reduced padding / Relleno reducido */
+  }
+  
+  /* Form navigation adjustments / Ajustes de navegación del formulario */
+  .registerFormNavigation {
+    bottom: 40px;                              /* Adjusted bottom position / Posición inferior ajustada */
+    left: -12px;                               /* Adjusted left position / Posición izquierda ajustada */
+    right: -12px;                              /* Adjusted right position / Posición derecha ajustada */
+    padding: 0 var(--register-spacing-sm);     /* Reduced padding / Relleno reducido */
+  }
+  
+  /* Date label adjustments / Ajustes de etiqueta de fecha */
+  .registerDateLabel {
+    font-size: 14px;                           /* Smaller font / Fuente más pequeña */
+  }
+  
+  /* Error message adjustments / Ajustes de mensaje de error */
+  .registerErrorMessage {
+    font-size: 11px;                           /* Smaller font / Fuente más pequeña */
+    padding: 5px 8px;                          /* Reduced padding / Relleno reducido */
+  }
+}
+
+/* ============================================
+ * ULTRA WIDE MONITORS (≥2560px)
+ * MONITORES ULTRA ANCHOS (≥2560px)
+ * 4K and ultra-wide displays
+ * Pantallas 4K y ultra anchas
+ * ============================================ */
+
+@media (min-width: 2560px) {
+  /* Step title adjustments / Ajustes de título de paso */
+  .registerFormStep h2 {
+    font-size: 24px;                           /* Larger font / Fuente más grande */
+  }
+  
+  /* Input field adjustments / Ajustes de campo de entrada */
+  .registerInputField {
+    height: 58px;                              /* Larger height / Altura más grande */
+    font-size: 18px;                           /* Larger font / Fuente más grande */
+    padding: 15px 18px;                        /* Larger padding / Relleno más grande */
+  }
+  
+  /* Input label adjustments / Ajustes de etiqueta de entrada */
+  .registerInputLabel {
+    font-size: 16px;                           /* Larger font / Fuente más grande */
+  }
+  
+  /* Button adjustments / Ajustes de botones */
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    height: 52px;                              /* Larger height / Altura más grande */
+    font-size: 17px;                           /* Larger font / Fuente más grande */
+    max-width: 180px;                          /* Larger max width / Ancho máximo más grande */
+  }
+  
+  /* Date label adjustments / Ajustes de etiqueta de fecha */
+  .registerDateLabel {
+    font-size: 18px;                           /* Larger font / Fuente más grande */
+  }
+  
+  /* Error message adjustments / Ajustes de mensaje de error */
+  .registerErrorMessage {
+    font-size: 14px;                           /* Larger font / Fuente más grande */
+  }
+}
+
+/* ============================================
+ * LANDSCAPE ORIENTATION (Mobile/Tablet)
+ * ORIENTACIÓN HORIZONTAL (Móvil/Tableta)
+ * Horizontal orientation optimization
+ * Optimización de orientación horizontal
+ * ============================================ */
+
+@media (max-width: 768px) and (orientation: landscape) {
+  /* Form adjustments / Ajustes del formulario */
+  .registerForm {
+    min-height: 350px;                         /* Reduced minimum height / Altura mínima reducida */
+  }
+  
+  /* Form step adjustments / Ajustes de paso del formulario */
+  .registerFormStep {
+    min-height: 350px;                         /* Reduced minimum height / Altura mínima reducida */
+    padding-bottom: 60px;                      /* Reduced bottom padding / Relleno inferior reducido */
+  }
+  
+  /* Step title adjustments / Ajustes de título de paso */
+  .registerFormStep h2 {
+    font-size: var(--register-font-size-base); /* Base font size / Tamaño de fuente base */
+    margin-bottom: var(--register-spacing-lg); /* Large margin / Margen grande */
+  }
+  
+  /* Input group adjustments / Ajustes de grupo de entrada */
+  .registerInputGroup {
+    margin-bottom: 0.75rem;                    /* Reduced margin / Margen reducido */
+    min-height: 75px;                          /* Reduced minimum height / Altura mínima reducida */
+  }
+  
+  /* Input field adjustments / Ajustes de campo de entrada */
+  .registerInputField {
+    height: 48px;                              /* Reduced height / Altura reducida */
+  }
+  
+  /* Form navigation adjustments / Ajustes de navegación del formulario */
+  .registerFormNavigation {
+    bottom: 36px;                              /* Adjusted bottom position / Posición inferior ajustada */
+  }
+  
+  /* Birth date container adjustments / Ajustes de contenedor de fecha de nacimiento */
+  .registerBirthDateContainer {
+    flex-direction: row;                       /* Horizontal layout / Diseño horizontal */
+    gap: var(--register-spacing-sm);           /* Small gap / Espacio pequeño */
+  }
+}
+
+/* ============================================
+ * FIREFOX SPECIFIC OPTIMIZATIONS
+ * OPTIMIZACIONES ESPECÍFICAS PARA FIREFOX
+ * Browser-specific adjustments
+ * Ajustes específicos del navegador
+ * ============================================ */
+
+@-moz-document url-prefix() {
+  /* Input field padding adjustment / Ajuste de relleno de campo de entrada */
+  .registerInputField {
+    padding: 13px 15px;                        /* Standard padding / Relleno estándar */
+  }
+  
+  /* Phone dropdown background / Fondo del dropdown de teléfono */
+  .phone-country-dropdown {
+    background: rgba(255, 255, 255, 0.98);     /* Opaque background / Fondo opaco */
+  }
+}
+
+/* ============================================
+ * SAFARI SPECIFIC OPTIMIZATIONS
+ * OPTIMIZACIONES ESPECÍFICAS PARA SAFARI
+ * Webkit backdrop-filter support
+ * Soporte de backdrop-filter para webkit
+ * ============================================ */
+
+@supports (-webkit-backdrop-filter: blur(12px)) {
+  /* Safari backdrop-filter support / Soporte de backdrop-filter para Safari */
+  .phone-country-dropdown {
+    -webkit-backdrop-filter: blur(8px);        /* Webkit blur / Desenfoque webkit */
+    backdrop-filter: blur(8px);                /* Standard blur / Desenfoque estándar */
+  }
+}
+
+/* ============================================
+ * EDGE/IE FALLBACKS
+ * RESPALDOS PARA EDGE/IE
+ * Fallbacks for older browsers
+ * Respaldos para navegadores antiguos
+ * ============================================ */
+
+@supports not (backdrop-filter: blur(12px)) {
+  /* Backdrop-filter not supported / Backdrop-filter no compatible */
+  .phone-country-dropdown {
+    background: rgba(255, 255, 255, 0.98);     /* Opaque background / Fondo opaco */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15); /* Enhanced shadow / Sombra mejorada */
+  }
+}
+
+/* ============================================
+ * TOUCH DEVICE OPTIMIZATIONS
+ * OPTIMIZACIONES PARA DISPOSITIVOS TÁCTILES
+ * Touch-friendly interactions
+ * Interacciones amigables para táctil
+ * ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  /* Touch target size / Tamaño de objetivo táctil */
+  .registerInputField,
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn,
+  .registerPasswordToggle,
+  .phone-country-option {
+    min-height: 44px;                          /* Minimum touch target / Objetivo táctil mínimo */
+    min-width: 44px;                           /* Minimum touch target / Objetivo táctil mínimo */
+  }
+  
+  /* Button padding adjustments / Ajustes de relleno de botones */
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    padding: 0.875rem var(--register-spacing-lg); /* Larger padding / Relleno más grande */
+  }
+  
+  /* Remove hover effects on touch devices / Eliminar efectos hover en dispositivos táctiles */
+  .registerPrevBtn:hover,
+  .registerNextBtn:hover,
+  .registerSubmitBtn:hover {
+    transform: none;                           /* No transform / Sin transformación */
+  }
+  
+  /* Add active state for touch feedback / Agregar estado activo para retroalimentación táctil */
+  .registerPrevBtn:active:not(:disabled),
+  .registerNextBtn:active:not(:disabled),
+  .registerSubmitBtn:active:not(:disabled) {
+    transform: scale(0.97);                    /* Scale down / Reducir escala */
+    transition: transform 0.1s ease;           /* Fast transition / Transición rápida */
+  }
+  
+  .phone-country-option:hover {
+    transform: none;                           /* No transform / Sin transformación */
+  }
+  
+  .phone-country-option:active {
+    transform: scale(0.98);                    /* Scale down / Reducir escala */
+  }
+}
+
+/* ============================================
+ * LOW PERFORMANCE DEVICES
+ * DISPOSITIVOS DE BAJO RENDIMIENTO
+ * Reduced data and performance optimization
+ * Optimización de datos y rendimiento reducido
+ * ============================================ */
+
+@media (prefers-reduced-data: reduce) {
+  /* Disable animations / Deshabilitar animaciones */
+  .registerFormStep,
+  .registerInputField,
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    animation: none !important;                /* No animations / Sin animaciones */
+    transition: none !important;               /* No transitions / Sin transiciones */
+  }
+  
+  /* Phone dropdown adjustments / Ajustes del dropdown de teléfono */
+  .phone-country-dropdown {
+    backdrop-filter: none;                     /* No blur effect / Sin efecto de desenfoque */
+    -webkit-backdrop-filter: none;             /* No webkit blur / Sin desenfoque webkit */
+    background: rgba(255, 255, 255, 1);        /* Solid background / Fondo sólido */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);  /* Simple shadow / Sombra simple */
+  }
+  
+  /* Spinner adjustments / Ajustes del spinner */
+  .registerSpinner {
+    animation: none !important;                /* No animation / Sin animación */
+  }
+}
+
+/* ============================================
+ * HIGH CONTRAST MODE
+ * MODO DE ALTO CONTRASTE
+ * Enhanced contrast for visibility
+ * Contraste mejorado para visibilidad
+ * ============================================ */
+
+@media (prefers-contrast: high) {
+  /* Input field border / Borde de campo de entrada */
+  .registerInputField {
+    border-width: 2px;                         /* Thicker border / Borde más grueso */
+  }
+  
+  /* Button border / Borde de botón */
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    border: 2px solid var(--register-primary); /* Visible border / Borde visible */
+  }
+  
+  /* Phone dropdown border / Borde del dropdown de teléfono */
+  .phone-country-dropdown {
+    border-width: 2px;                         /* Thicker border / Borde más grueso */
+  }
+  
+  /* Selected option border / Borde de opción seleccionada */
+  .phone-country-option.selected {
+    border-width: 3px;                         /* Thicker border / Borde más grueso */
+  }
+}
+
+/* ============================================
+ * HIGH RESOLUTION DISPLAYS (Retina/2K)
+ * PANTALLAS DE ALTA RESOLUCIÓN (Retina/2K)
+ * Optimizations for high DPI screens
+ * Optimizaciones para pantallas de alta DPI
+ * ============================================ */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Font smoothing / Suavizado de fuentes */
+  * {
+    -webkit-font-smoothing: antialiased;         /* Webkit font smoothing / Suavizado de fuentes webkit */
+    -moz-osx-font-smoothing: grayscale;        /* Firefox font smoothing / Suavizado de fuentes firefox */
+    text-rendering: optimizeLegibility;        /* Optimize text rendering / Optimizar renderizado de texto */
+  }
+  
+  /* GPU acceleration for inputs and buttons / Aceleración de GPU para entradas y botones */
+  .registerInputField,
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    transform: translateZ(0);                  /* GPU acceleration / Aceleración de GPU */
+    backface-visibility: hidden;               /* Hide backface / Ocultar cara posterior */
+  }
+  
+  /* Flag image optimization / Optimización de imagen de bandera */
+  .phone-country-flag {
+    image-rendering: -webkit-optimize-contrast; /* Webkit optimization / Optimización webkit */
+    image-rendering: crisp-edges;              /* Crisp edges / Bordes nítidos */
+  }
+  
+  /* SVG optimization / Optimización de SVG */
+  svg,
+  .registerErrorIcon,
+  .registerStepIcon,
+  .registerCalendarIcon,
+  .registerArrowIcon {
+    shape-rendering: geometricPrecision;       /* Geometric precision / Precisión geométrica */
+    transform: translateZ(0);                  /* GPU acceleration / Aceleración de GPU */
+  }
+}
+
+/* ============================================
+ * ULTRA HIGH RESOLUTION (4K/8K)
+ * ULTRA ALTA RESOLUCIÓN (4K/8K)
+ * Optimizations for 4K and 8K displays
+ * Optimizaciones para pantallas 4K y 8K
+ * ============================================ */
+
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 288dpi) {
+  /* Text rendering optimization / Optimización de renderizado de texto */
+  .registerInputField,
+  .registerPrevBtn,
+  .registerNextBtn,
+  .registerSubmitBtn {
+    text-rendering: geometricPrecision;        /* Geometric precision / Precisión geométrica */
+    -webkit-font-smoothing: subpixel-antialiased; /* Subpixel smoothing / Suavizado subpíxel */
+  }
+  
+  /* Flag enhanced optimization / Optimización mejorada de bandera */
+  .phone-country-flag {
+    image-rendering: -webkit-optimize-contrast; /* Webkit optimization / Optimización webkit */
+    filter: contrast(1.05) saturate(1.1);      /* Enhanced visual / Visual mejorado */
+  }
+  
+  /* SVG enhanced optimization / Optimización mejorada de SVG */
+  svg {
+    shape-rendering: geometricPrecision;       /* Geometric precision / Precisión geométrica */
+    image-rendering: -webkit-optimize-contrast; /* Webkit optimization / Optimización webkit */
+  }
+}
+
+/* ============================================
+ * CSS GRID FALLBACK / RESPALDO DE CSS GRID
+ * Flexbox fallback for older browsers
+ * Respaldo de flexbox para navegadores antiguos
+ * Progressive enhancement support
+ * Soporte de mejora progresiva
+ * ============================================ */
+
+/* Fallback for browsers without CSS Grid support / Respaldo para navegadores sin soporte de CSS Grid */
+@supports not (display: grid) {
+  /* Input row flexbox fallback / Respaldo flexbox para fila de entrada */
+  .registerInputRow {
+    display: flex;                             /* Flexbox layout / Diseño flexbox */
+    flex-wrap: wrap;                           /* Wrap items / Envolver elementos */
+    gap: var(--register-spacing-md);           /* Gap between items / Espacio entre elementos */
+  }
+  
+  /* Input group sizing / Dimensionamiento de grupo de entrada */
+  .registerInputRow .registerInputGroup {
+    flex: 1 1 calc(50% - var(--register-spacing-md)); /* Two columns with gap / Dos columnas con espacio */
+    min-width: 200px;                          /* Minimum width / Ancho mínimo */
+  }
+}
+
+/* ============================================
+ * RTL SUPPORT / SOPORTE RTL
+ * Right-to-left language support
+ * Soporte para idiomas de derecha a izquierda
+ * Arabic, Hebrew, Persian language support
+ * Soporte para idiomas árabe, hebreo, persa
+ * ============================================ */
+
+/* Input label RTL / Etiqueta de entrada RTL */
+[dir="rtl"] .registerInputLabel {
+  left: auto;                                  /* Remove left / Eliminar izquierda */
+  right: 16px;                                 /* Right position / Posición derecha */
+}
+
+/* Password toggle RTL / Toggle de contraseña RTL */
+[dir="rtl"] .registerPasswordToggle {
+  right: auto;                                 /* Remove right / Eliminar derecha */
+  left: 15px;                                  /* Left position / Posición izquierda */
+}
+
+/* Previous button RTL / Botón anterior RTL */
+[dir="rtl"] .registerPrevBtn {
+  left: auto;                                  /* Remove left / Eliminar izquierda */
+  right: 0;                                    /* Right position / Posición derecha */
+}
+
+/* Next and Submit buttons RTL / Botones siguiente y enviar RTL */
+[dir="rtl"] .registerNextBtn,
+[dir="rtl"] .registerSubmitBtn {
+  right: auto;                                 /* Remove right / Eliminar derecha */
+  left: 0;                                     /* Left position / Posición izquierda */
+}
+
+/* ============================================
+ * PRINT STYLES / ESTILOS DE IMPRESIÓN
+ * Hide form when printing
+ * Ocultar formulario al imprimir
+ * ============================================ */
+
+@media print {
+  /* Hide entire form when printing / Ocultar formulario completo al imprimir */
+  .registerForm {
+    display: none;                             /* Hidden for print / Oculto para impresión */
+  }
+}
+
+/* STEP 5 styles moved to `registerTerms.css` to keep concerns separated.
+   The visual rules for `.registerTerms*` are now managed in that file.
+   If you need to override or extend these styles, edit
+   `src/styles/auth/registerTerms.css`.
+*/

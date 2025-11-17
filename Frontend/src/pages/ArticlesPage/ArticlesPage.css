@@ -1,0 +1,202 @@
+
+.articles-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image: url('../../assets/images/Parque_San_Emigdio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.articles-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.articles-page > * {
+    position: relative;
+    z-index: 2;
+}
+
+.articles-page > :not(nav) {
+    padding: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.articles-header {
+    text-align: center;
+    margin: 4rem auto 3rem;
+    padding-top: 2rem;
+}
+
+.articles-header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #FFFFFF 0%, #E0F2F1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.articles-header p {
+    font-size: 1.1rem;
+    color: #ffffff;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.articles-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.articles-search {
+    max-width: 600px;
+    flex-grow: 1;
+}
+
+.articles-content {
+    margin-top: 2rem;
+}
+
+.articles-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+.articles-empty {
+    margin: 4rem 0;
+}
+
+/* Estilos para las tarjetas de artículos */
+.article-card-container {
+    position: relative;
+}
+
+.article-card {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.article-card .ant-card-body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card .ant-typography {
+    color: var(--app-text-primary);
+}
+
+.article-card .ant-tag {
+    background: rgba(0, 128, 0, 0.1);
+    border: 1px solid rgba(0, 128, 0, 0.2);
+    color: #ffffff;
+}
+
+.article-card .ant-btn-primary {
+    background: var(--secciones-bg-gradient);
+    border: none;
+    width: 100%;
+    margin-top: auto;
+}
+
+.article-card .ant-btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Acciones de la tarjeta */
+.article-card-actions {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.article-card-container:hover .article-card-actions {
+    opacity: 1;
+}
+
+/* Estilos del formulario */
+.article-form .ant-form-item {
+    margin-bottom: 1.5rem;
+}
+
+.article-form .ant-input,
+.article-form .ant-input-textarea {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--app-text-primary);
+}
+
+.article-form .ant-upload {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .articles-page {
+        padding: 1rem;
+    }
+
+    .articles-header h1 {
+        font-size: 2rem;
+    }
+
+    .articles-header p {
+        font-size: 1rem;
+    }
+
+    .articles-actions {
+        flex-direction: column;
+    }
+
+    .articles-search {
+        width: 100%;
+    }
+
+    .article-card-actions {
+        opacity: 1;
+        position: static;
+        margin-top: 1rem;
+        justify-content: flex-end;
+    }
+}

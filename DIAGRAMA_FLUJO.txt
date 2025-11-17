@@ -1,0 +1,299 @@
+================================================================================
+                         DIAGRAMA DEL FLUJO DE REGISTRO
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            FLUJO DE REGISTRO                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+FRONTEND (http://localhost:5173)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  1. Usuario accede a /register/visitante                                    │
+│     ↓                                                                        │
+│  2. RegisterVisitante.tsx muestra formulario (5 pasos)                      │
+│     ├─ Paso 1: Información Personal                                         │
+│     ├─ Paso 2: Datos Personales                                             │
+│     ├─ Paso 3: Ubicación                                                    │
+│     ├─ Paso 4: Cuenta (Email + Password)                                    │
+│     └─ Paso 5: Términos y Condiciones                                       │
+│     ↓                                                                        │
+│  3. Usuario llena formulario y hace clic en "Registrar"                     │
+│     ↓                                                                        │
+│  4. handleSubmit() valida con Zod schema                                    │
+│     ├─ Valida nombres, apellidos, email, password, etc.                    │
+│     ├─ Valida fechas, teléfono, dirección                                  │
+│     └─ Si hay errores, muestra mensajes                                     │
+│     ↓                                                                        │
+│  5. Construye payload con campos mapeados:                                  │
+│     {                                                                        │
+│       name: "Juan Pérez",                                                   │
+│       email: "juan@example.com",                                            │
+│       password: "Password123!",                                             │
+│       userType: "visitante",                                                │
+│       genero: "Masculino",                                                  │
+│       eps_id: 1,                                                            │
+│       tipo_sangre: "O+",                                                    │
+│       tipo_documento: "CC",                                                 │
+│       numero_documento: "1234567890",                                       │
+│       fecha_nacimiento: "1990-06-15",                                       │
+│       telefono: "573001234567",                                             │
+│       pais_id: 1,                                                           │
+│       departamento_id: 5,                                                   │
+│       ciudad_id: 123,                                                       │
+│       direccion: "Calle 123 #45-67"                                         │
+│     }                                                                        │
+│     ↓                                                                        │
+│  6. Llama a AuthContext.register(payload)                                   │
+│     ↓                                                                        │
+│  7. AuthContext llama a authService.registerUser(payload)                   │
+│     ↓                                                                        │
+│  8. authService hace POST a /api/auth/register                              │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+                            (HTTP POST REQUEST)
+                                    ↓
+BACKEND (http://localhost:3001)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  1. Recibe POST /api/auth/register                                          │
+│     ↓                                                                        │
+│  2. validationMiddleware.ts valida:                                         │
+│     ├─ Nombres y apellidos (requeridos)                                     │
+│     ├─ Fecha de nacimiento (formato válido)                                 │
+│     ├─ Tipo de sangre (requerido)                                           │
+│     ├─ Género (requerido)                                                   │
+│     ├─ Tipo de documento (requerido)                                        │
+│     ├─ Número de documento (requerido)                                      │
+│     ├─ Ciudad (requerida)                                                   │
+│     ├─ Email (formato válido)                                               │
+│     ├─ Password (mínimo 6 caracteres)                                       │
+│     └─ Tipo de usuario (requerido)                                          │
+│     ↓                                                                        │
+│  3. authController.register() procesa:                                      │
+│     ├─ Mapea campos camelCase → snake_case                                  │
+│     │  (userType → tipousuarioid, eps_id → eps, etc.)                       │
+│     ├─ Convierte tipos de datos:                                            │
+│     │  - 'visitante' → 1 (tipousuarioid)                                    │
+│     │  - 'Masculino' → 1 (generoid)                                         │
+│     │  - 'CC' → busca en tabla tipos_documento                              │
+│     ├─ Verifica si usuario ya existe:                                       │
+│     │  SELECT usuarioid FROM usuario WHERE email = ?                        │
+│     │  Si existe → Retorna error 400                                        │
+│     ├─ Hashea password con bcrypt (salt = 10)                               │
+│     ├─ INSERT en tabla persona:                                             │
+│     │  INSERT INTO persona (nombres, apellidos, fechanacimiento, ...)       │
+│     │  VALUES (?, ?, ?, ...)                                                │
+│     │  RETURNING personaid                                                  │
+│     ├─ INSERT en tabla usuario:                                             │
+│     │  INSERT INTO usuario (personaid, tipousuarioid, email, password, ...) │
+│     │  VALUES (?, ?, ?, ?, ...)                                             │
+│     │  RETURNING usuarioid, email                                           │
+│     ├─ Genera JWT token:                                                    │
+│     │  jwt.sign({                                                           │
+│     │    id: usuarioid,                                                     │
+│     │    email: email,                                                      │
+│     │    usertype: 'visitante'                                              │
+│     │  }, JWT_SECRET, { expiresIn: '24h' })                                 │
+│     └─ Retorna respuesta:                                                   │
+│        {                                                                    │
+│          status: 'success',                                                 │
+│          data: {                                                            │
+│            token: 'eyJhbGc...',                                             │
+│            user: {                                                          │
+│              id: 1,                                                         │
+│              name: 'Juan Pérez',                                            │
+│              email: 'juan@example.com',                                     │
+│              usertype: 'visitante'                                          │
+│            }                                                                │
+│          }                                                                  │
+│        }                                                                    │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+                         (HTTP RESPONSE 201)
+                                    ↓
+BASE DE DATOS (PostgreSQL - San_Emigdio)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  TABLA persona:                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │ personaid │ nombres │ apellidos │ fechanacimiento │ tiposangre │ ... │   │
+│  ├──────────────────────────────────────────────────────────────────────┤   │
+│  │     1     │  Juan   │   Pérez   │   1990-06-15    │     1     │ ... │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                                                                              │
+│  TABLA usuario:                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │ usuarioid │ personaid │ tipousuarioid │ email              │ password │   │
+│  ├──────────────────────────────────────────────────────────────────────┤   │
+│  │     1     │     1     │       1       │ juan@example.com   │ $2a$10$ │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+                         (DATOS GUARDADOS)
+                                    ↓
+FRONTEND (Respuesta)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  1. Recibe respuesta con token y user                                       │
+│     ↓                                                                        │
+│  2. authService.registerUser() guarda en localStorage:                      │
+│     localStorage.setItem('token', token)                                    │
+│     localStorage.setItem('user', JSON.stringify(user))                      │
+│     ↓                                                                        │
+│  3. AuthContext actualiza estado:                                           │
+│     setUser(userData)                                                       │
+│     ↓                                                                        │
+│  4. Limpia sessionStorage:                                                  │
+│     sessionStorage.removeItem('registroStep_visitante')                     │
+│     sessionStorage.removeItem('registroData_visitante')                     │
+│     ↓                                                                        │
+│  5. Redirige a /dashboard:                                                  │
+│     navigate('/dashboard')                                                  │
+│     ↓                                                                        │
+│  6. ProtectedRoute verifica isAuthenticated:                                │
+│     ├─ SI: Muestra Dashboard                                                │
+│     └─ NO: Redirige a /login                                                │
+│     ↓                                                                        │
+│  7. Dashboard muestra:                                                       │
+│     "Buenos días, Juan Pérez"                                               │
+│     + Estadísticas                                                          │
+│     + Acciones rápidas                                                      │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                              FLUJO DE LOGIN
+================================================================================
+
+FRONTEND
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  1. Usuario va a /login                                                     │
+│     ↓                                                                        │
+│  2. Ingresa email y password                                                │
+│     ↓                                                                        │
+│  3. Hace clic en "Iniciar Sesión"                                           │
+│     ↓                                                                        │
+│  4. authService.loginUser({ email, password })                              │
+│     ↓                                                                        │
+│  5. POST /api/auth/login                                                    │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+BACKEND
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  1. Recibe POST /api/auth/login                                             │
+│     ↓                                                                        │
+│  2. authController.login() procesa:                                         │
+│     ├─ Busca usuario por email:                                             │
+│     │  SELECT u.*, p.nombres, p.apellidos                                   │
+│     │  FROM usuario u                                                       │
+│     │  LEFT JOIN persona p ON u.personaid = p.personaid                     │
+│     │  WHERE u.email = ?                                                    │
+│     ├─ Si no existe → Retorna error 400                                     │
+│     ├─ Verifica contraseña:                                                 │
+│     │  bcrypt.compare(password, user.password)                              │
+│     ├─ Si no coincide → Retorna error 400                                   │
+│     ├─ Genera JWT token                                                     │
+│     └─ Retorna { status: 'success', data: { token, user } }                 │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+FRONTEND
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  1. Guarda token y user en localStorage                                     │
+│     ↓                                                                        │
+│  2. AuthContext actualiza estado                                            │
+│     ↓                                                                        │
+│  3. Redirige a /dashboard                                                   │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                         ACCESO A RUTAS PROTEGIDAS
+================================================================================
+
+Usuario intenta acceder a /dashboard
+                    ↓
+ProtectedRoute verifica:
+  ├─ ¿Está autenticado?
+  │  ├─ SI: Muestra Dashboard ✅
+  │  └─ NO: Redirige a /login ❌
+  ├─ ¿Tiene el tipo de usuario correcto?
+  │  ├─ SI: Muestra componente ✅
+  │  └─ NO: Redirige a /dashboard ❌
+
+================================================================================
+                            ALMACENAMIENTO
+================================================================================
+
+localStorage (Persiste entre sesiones):
+  ├─ token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  └─ user: {
+       "id": 1,
+       "email": "juan@example.com",
+       "name": "Juan Pérez",
+       "userType": "visitante",
+       "createdAt": "2025-01-15T10:30:00Z",
+       "updatedAt": "2025-01-15T10:30:00Z"
+     }
+
+sessionStorage (Se limpia al cerrar pestaña):
+  ├─ registroStep_visitante: "5"
+  └─ registroData_visitante: { ... }
+
+Base de Datos (Persistente):
+  ├─ tabla persona (12 campos)
+  └─ tabla usuario (5 campos)
+
+================================================================================
+                          SEGURIDAD
+================================================================================
+
+✅ Contraseña hasheada con bcrypt (salt = 10)
+✅ JWT token con expiración de 24 horas
+✅ CORS configurado para http://localhost:5173
+✅ Validación en middleware
+✅ Validación en controlador
+✅ Validación en frontend con Zod
+✅ Email único (no se permite duplicados)
+✅ Rutas protegidas con ProtectedRoute
+✅ Token guardado en localStorage (no en cookies)
+✅ Datos sensibles no se exponen en respuestas
+
+================================================================================
+                          CÓDIGOS DE ESTADO HTTP
+================================================================================
+
+201 Created:
+  - Registro exitoso
+  - Usuario creado en BD
+
+200 OK:
+  - Login exitoso
+  - Datos obtenidos exitosamente
+
+400 Bad Request:
+  - Email ya existe
+  - Campos requeridos faltantes
+  - Validación fallida
+  - Contraseña incorrecta
+
+401 Unauthorized:
+  - Token inválido
+  - Token expirado
+  - No autenticado
+
+500 Internal Server Error:
+  - Error en la BD
+  - Error en el servidor
+
+================================================================================
+FIN DEL DIAGRAMA
+================================================================================

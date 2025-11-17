@@ -1,0 +1,431 @@
+/*
+ * ============================================
+ * REGISTER - LAYOUT & CONTAINER STYLES
+ * REGISTRO - ESTILOS DE DISEÑO Y CONTENEDOR
+ * Portal CEA San Emigdio
+ * ============================================ */
+
+:root {
+  /* === PRIMARY COLORS / COLORES PRINCIPALES === */
+  --register-primary: #415dfc;
+  --register-primary-hover: #2440db;
+  --register-primary-light: rgba(65, 93, 252, 0.08);
+  --register-primary-light-hover: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.2) 0%,
+    rgba(99, 128, 252, 0.15) 50%,
+    rgba(74, 107, 252, 0.18) 100%
+  ); /* Hover state for light primary / Estado hover para el color primario claro */
+  --register-primary-dark-hover: linear-gradient( 135deg,
+    rgba(74, 107, 252, 0.26) 0%,
+    rgba(99, 128, 252, 0.21) 50%,
+    rgba(74, 107, 252, 0.24) 100%
+  ); /* Hover state for dark primary / Estado hover para el color primario oscuro */
+  
+  /* === STATE COLORS / COLORES DE ESTADO === */
+  --register-success: #10b981;
+  --register-error: #ef4444;
+  --register-error-bg: #ffebee;
+  --register-warning: #f59e0b;
+  --register-info: #3b82f6;
+  
+  /* === TEXT COLORS / COLORES DE TEXTO === */
+  --register-text-primary: #1a1f36;
+  --register-text-secondary: #5f6368;
+  --register-text-tertiary: #9ca3af;
+  --register-text-dark: #202124;
+  
+  /* === BACKGROUND COLORS / COLORES DE FONDO === */
+  --register-bg-white: #ffffff;
+  --register-bg-disabled: #f5f5f5;
+  --register-bg-secondary: #f8fafc;
+  --register-bg-box: linear-gradient(145deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.98));
+  --register-bg-tertiary: rgba(255, 255, 255, 0.98);
+  --register-bg-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  --register-bg-accent: linear-gradient(90deg, #415dfc, #2440db);
+  
+  /* === BORDER COLORS / COLORES DE BORDE === */
+  --register-border-primary: #dadce0;
+  --register-border-secondary: #e5e7eb;
+  --register-border-focus: #415dfc;
+  --register-border-error: #d32f2f;
+  
+  /* === SPACING SCALE / ESCALA DE ESPACIADO === */
+  --register-spacing-xs: 0.25rem;
+  --register-spacing-sm: 0.5rem;
+  --register-spacing-md: 1rem;
+  --register-spacing-lg: 1.5rem;
+  --register-spacing-xl: 2rem;
+  --register-spacing-2xl: 3rem;
+  --register-spacing-3xl: 4rem;
+  
+  /* === LAYOUT DIMENSIONS / DIMENSIONES DE DISEÑO === */
+  --register-box-max-width: 600px;
+  --register-box-min-height: 650px;
+  --register-box-padding: 1.5rem 2rem;
+  --register-box-padding-mobile: 1.5rem;
+  
+  /* === TYPOGRAPHY / TIPOGRAFÍA === */
+  --register-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --register-font-size-xs: 0.75rem;
+  --register-font-size-sm: 0.875rem;
+  --register-font-size-base: 1rem;
+  --register-font-size-lg: 1.125rem;
+  --register-font-size-xl: 1.25rem; 
+  --register-font-size-2xl: 1.5rem;
+  
+  --register-font-weight-normal: 400;
+  --register-font-weight-medium: 500;
+  --register-font-weight-semibold: 501;
+  --register-font-weight-bold: 600;
+  --register-font-weight-extrabold: 700;
+  
+  --register-line-height-tight: 1.25;
+  --register-line-height-base: 1.5;
+  --register-line-height-relaxed: 1.75;
+
+  --register-letter-spacing-tight: -0.5px;
+  --register-letter-spacing-base: -0.3px;
+  --register-letter-spacing-wide: 0.01em;
+  
+  /* === BORDER RADIUS / RADIO DE BORDE === */
+  --register-radius-sm: 8px;
+  --register-radius-md: 12px;
+  --register-radius-lg: 16px;
+  --register-radius-xl: 20px;
+  --register-radius-2xl: 24px;
+  --register-radius-3xl: 30px;
+  --register-radius-full: 50%;
+  
+  /* === BORDER WIDTH / ANCHO DE BORDE === */
+  --register-border-thin: 1px;
+  --register-border-base: 1.5px;
+  --register-border-thick: 2px;
+  
+  /* === TRANSITIONS / TRANSICIONES === */
+  --register-transition-fast: 0.15s ease-in-out;
+  --register-transition-base: 0.2s ease;
+  --register-transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --register-transition-slower: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --register-ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --register-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --register-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  
+  /* === SHADOWS / SOMBRAS === */
+  --register-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --register-shadow-base: 0 4px 8px rgba(65, 93, 252, 0.08);
+  --register-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --register-shadow-lg: 0 8px 20px rgba(121, 114, 255, 0.36);
+  --register-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+  --register-shadow-card: 0 16px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --register-shadow-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.95);
+  --register-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  --register-shadow-focus: 0 0 0 3px rgba(65, 93, 252, 0.15);
+  
+  --register-blur-sm: 12px;
+  --register-blur-base: 12px;
+  --register-blur-md: 16px;
+  --register-blur-lg: 24px;
+  
+  /* === PROGRESS SYSTEM / SISTEMA DE PROGRESO === */
+  --register-step-size: 32px;
+  --register-step-count: 4;
+  --register-progress-height: 3px;
+  
+  /* === Z-INDEX / ÍNDICE Z === */
+  --register-z-base: 1;
+  --register-z-overlay: 2;
+  --register-z-modal: 10;
+  --register-z-tooltip: 20;
+}
+
+/* ============================================
+ * GLOBAL STYLES
+ * ============================================ */
+
+body:has(.registerContainer) {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+ * MAIN CONTAINER / CONTENEDOR PRINCIPAL
+ * Full viewport register container
+ * Contenedor de registro de pantalla completa
+ * ⚠️ NOTA: El fondo glass está definido en index.css (global)
+ * ============================================ */
+.registerContainer {
+  height: 100vh;                               /* Full viewport height / Altura completa del viewport */
+  min-height: 100vh;                           /* Minimum viewport height / Altura mínima del viewport */
+  overflow: hidden;                            /* Hide overflow content / Ocultar contenido desbordado */
+  display: flex;                               /* Flexbox layout / Diseño flexbox */
+  align-items: center;                         /* Vertical centering / Centrado vertical */
+  justify-content: center;                     /* Horizontal centering / Centrado horizontal */
+  padding: var(--register-spacing-xl);         /* Container padding / Relleno del contenedor */
+  position: fixed;                             /* Fixed positioning / Posicionamiento fijo */
+  top: 0;                                      /* Align to top / Alinear arriba */
+  left: 0;                                     /* Align to left / Alinear a la izquierda */
+  right: 0;                                    /* Align to right / Alinear a la derecha */
+  bottom: 0;                                   /* Align to bottom / Alinear abajo */
+}
+
+/* ============================================
+ * REGISTER BOX
+ * ============================================ */
+
+.registerBox {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 97vh;
+  max-height: 97vh;
+  padding: 35px 40px;
+  margin: 0 auto;
+  max-width: var(--register-box-max-width);
+  background: var(--register-bg-box);
+  border-radius: var(--register-radius-3xl);
+  box-shadow: var(--register-shadow-card), var(--register-shadow-inset), var(--register-shadow-border);
+  animation: cardEntrance var(--register-transition-slower);
+  position: relative;
+  z-index: var(--register-z-overlay);
+}
+
+/* ============================================
+ * CARD ENTRANCE ANIMATION
+ * ============================================ */
+
+@keyframes cardEntrance {
+  from { 
+    transform: translateY(12px) scale(0.995);
+    opacity: 0;
+  }
+  to { 
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* ============================================
+ * PARK LOGO
+ * ============================================ */
+
+.registerLogoWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -30px auto 10px;
+}
+
+.registerLogoWrap .registerParkLogo {
+  display: block;
+  object-fit: contain;
+  width: 120px;
+  height: 120px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  transition: transform var(--register-transition-base) var(--register-ease-out);
+}
+
+.registerLogoWrap .registerParkLogo:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================
+ * TITLE
+ * ============================================ */
+
+.registerTitle {
+  font-size: var(--register-font-size-xl);
+  font-weight: var(--register-font-weight-semibold);
+  color: var(--register-text-primary);
+  text-align: center;
+  letter-spacing: var(--register-letter-spacing-tight);
+  line-height: var(--register-line-height-tight);
+  position: relative;
+}
+
+.registerTitle::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: var(--register-bg-accent);
+  margin: var(--register-spacing-sm) auto 0;
+  border-radius: var(--register-radius-sm);
+  opacity: 0.9;
+}
+
+/* ============================================
+ * PROGRESS INDICATOR
+ * Sistema de indicación de progreso
+ * ============================================ */
+
+.registerProgressContainer {
+  width: 100%;
+  padding: 0 var(--register-spacing-md);
+  margin-bottom: var(--register-spacing-sm);
+  position: relative;
+}
+
+/* ============================================
+ * PROGRESS BAR & STEPS
+ * Barra de progreso y pasos
+ * ============================================ */
+
+.registerProgressSteps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: var(--register-spacing-md) auto var(--register-spacing-lg);
+  contain: layout style paint;
+  will-change: contents;
+  isolation: isolate;
+  padding: 0 var(--register-spacing-md);
+  max-width: var(--register-box-max-width);
+  width: 100%;
+  position: relative;
+  list-style: none;
+}
+
+/* ============================================
+ * Barra de progreso y pasos
+ * ============================================ */
+
+.registerProgressSteps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--register-step-size) / 2);
+  width: calc(100% - var(--register-step-size));
+  height: var(--register-progress-height);
+  transform: translateY(-50%);
+  background: var(--register-border-secondary);
+  border-radius: var(--register-radius-sm);
+  z-index: 0;
+}
+
+.registerProgressSteps::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--register-step-size) / 2);
+  height: var(--register-progress-height);
+  transform: translateY(-50%);
+  border-radius: var(--register-radius-sm);
+  background: var(--register-primary);
+  z-index: 0;
+  transition: width var(--register-transition-slow) var(--register-ease-out);
+}
+
+.registerProgressSteps[data-current-step="1"]::after { 
+  width: 0;
+}
+
+.registerProgressSteps[data-current-step="2"]::after { 
+  width: calc((100% - var(--register-step-size)) * 0.333);
+}
+
+.registerProgressSteps[data-current-step="3"]::after { 
+  width: calc((100% - var(--register-step-size)) * 0.666);
+}
+
+.registerProgressSteps[data-current-step="4"]::after { 
+  width: calc(100% - var(--register-step-size));
+}
+
+/* ============================================
+ * STEP CIRCLE
+ * Círculo de paso
+ * ============================================ */
+
+.registerProgressStep {
+  width: var(--register-step-size);
+  height: var(--register-step-size);
+  border-radius: var(--register-radius-full);
+  background: var(--register-bg-white);
+  border-width: var(--register-border-thick);
+  border-style: solid;
+  border-color: var(--register-border-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--register-font-weight-medium);
+  font-size: var(--register-font-size-sm);
+  color: var(--register-text-tertiary);
+  position: relative;
+  z-index: var(--register-z-overlay);
+  flex-shrink: 0;
+  transition: all var(--register-transition-base) var(--register-ease-out);
+}
+
+.registerProgressStep:not(.completed)::before {
+  content: attr(data-step);
+}
+
+/* ============================================
+ * ACTIVE STEP STATE 
+ * Estado de paso activo
+ * ============================================ */
+
+.registerProgressStep.active {
+  background: var(--register-primary);
+  border-color: transparent;
+  color: var(--register-bg-white);
+  box-shadow: var(--register-shadow-base);
+}
+
+/* ============================================
+ * COMPLETED STEP STATE
+  * Estado de paso completado
+ * ============================================ */
+
+.registerProgressStep.completed {
+  background-color: var(--register-success) !important;
+  border: none !important;
+  color: transparent !important;
+}
+
+/* ============================================
+ * CHECKMARK ICON
+ * ============================================ */
+
+.registerProgressStep.completed svg {
+  width: 18px;
+  height: 18px;
+  color: var(--register-bg-white);
+  stroke-width: 3px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  animation: checkmarkAppear 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================
+ * ANIMATIONS
+ * ============================================ */
+
+@keyframes checkmarkAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15) rotate(15deg);
+  }
+  80% {
+    transform: scale(0.95) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ============================================
+ * END OF FILE
+ * ============================================ */
