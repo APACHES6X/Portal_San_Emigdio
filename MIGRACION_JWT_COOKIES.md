@@ -74,7 +74,7 @@ res.cookie('authToken', token, {
 res.json({
   status: 'success',
   data: { 
-    user: {...}  // ✅ Sin token en el body
+    user: {...}  // ✅ Sin token en el body.
   }
 });
 ```
